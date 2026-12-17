@@ -1,0 +1,38 @@
+name: php
+
+on:
+  pull_request:
+    paths: ["php/**", "spec/**", "conformance/**", "scripts/check-folder.sh", ".github/workflows/php.yml"]
+  push:
+    branches: [main]
+    paths: ["php/**", "spec/**", "conformance/**", "scripts/check-folder.sh", ".github/workflows/php.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: php ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.2", "8.3", "8.4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Cache Composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ matrix.php }}-${{ hashFiles('php/composer.json') }}
+      - name: Install
+        working-directory: php
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Format, lint and static analysis
+        run: scripts/check-folder.sh php lint
+      - name: Tests
+        run: scripts/check-folder.sh php test
