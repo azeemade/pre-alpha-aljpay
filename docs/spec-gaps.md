@@ -20,15 +20,23 @@ Where a gap mentions what `alaje-api` code does, that is a note for the API team
 
 ## Gaps
 
-### G-01: Error envelope is not described (open)
+### G-01: Error envelope is not described (workaround)
 
 The spec documents only `422` (`ValidationException`: `{message, errors: {field: [string]}}`). No `400`, `401`, `403`, `404`, `409`, `429` or `5xx` responses are declared, and the envelope those use is not in the spec.
 
-`spec/errors.json` lists the codes, types, statuses and retryability, so SDKs can take code names from there. What's missing is the response *shape*. (For the API team: `App\Support\Api\ApiErrorResponse` builds `{status: false, message, error_code, error: {type, code, message, param, details[], doc_url, request_id}, data: null, meta: {timestamp, request_id}}`, which also differs from the declared 422 shape. Neither is contract until it is in the spec.)
+`spec/errors.json` lists the codes, types, statuses and retryability. The pinned recordings in `spec/examples.json` (422 on `createCustomer`, `initializeTransaction`, `createPayout`; 404 on `retrieveCustomer`) all use one envelope that contradicts the declared 422 schema:
+
+```json
+{"status": false, "message": "…", "error_code": "VALIDATION_FAILED",
+ "error": {"type": "invalid_request_error", "code": "validation_failed", "message": "…",
+           "param": "email", "details": [{"field": "email", "code": "required", "message": "…"}],
+           "doc_url": "…", "request_id": "…"},
+ "data": null, "meta": {"timestamp": "…", "request_id": "…"}}
+```
 
 **Ask:** add a shared `ErrorResponse` component and reference it from every operation for each status it can return; make 422 use the same envelope.
 
-**Until then:** SDK error parsing is written against `errors.json` codes plus a tolerant parser that reads `error.code` if present, falls back to `error_code` lower-cased, and finally to the HTTP status. Conformance fixtures for error cases are marked `provisional` until this closes.
+**Decision (workaround):** SDKs parse the recorded envelope above, because it is what the pinned recordings show. The parser is tolerant: it reads `error.code`, falls back to `error_code` lower-cased, then to the declared `{message, errors}` 422 shape, then to the HTTP status alone. Conformance fixtures for statuses with no recording (401, 403, 409, 429, 5xx) are marked `provisional` until this closes.
 
 ### G-02: Response amounts are typed `number` (open)
 
@@ -113,3 +121,14 @@ The operation is `archiveProduct`: it stops sales and existing subscriptions kee
 Responses carry `meta.request_id`, but the spec doesn't say whether an `X-Request-ID` response header exists or whether clients may send their own.
 
 **Until then:** SDKs read the request ID from `meta.request_id` (or `error.request_id`) and never send one.
+
+### G-15: Recorded responses differ from the schemas (open)
+
+`spec/examples.json` shows fields and types the schemas don't:
+
+- Paginated `meta` also carries `links` (Laravel paginator links), which the schema omits.
+- `TransactionResource.metadata` is a JSON object in recordings but typed `array | null`; `PaymentLinkResource.metadata` likewise.
+- `TransactionResource.customer.email` is `null` on payout debits, but the schema implies a string.
+- Recordings include legacy plan operations (`createPlan`, `listPlans`, …); these are ignored (G-09).
+
+**Until then:** SDKs ignore unknown fields (`links`), model `metadata` as a JSON object map, and make the nested customer `email` and `name` nullable.
