@@ -2,5 +2,21 @@
 name = "pre-alpha-aljpay"
 version = "0.1.0"
 edition = "2024"
+# The oldest toolchain CI promises to build with (the 2024 edition needs 1.85).
+rust-version = "1.85"
+description = "Unofficial async Rust client for the Alajepay payments API. Not made or supported by Alajepay."
+license = "MIT"
+authors = ["Azeem Adenuga"]
+repository = "https://github.com/azeemade/pre-alpha-aljpay"
+homepage = "https://github.com/azeemade/pre-alpha-aljpay/tree/main/rust"
+readme = "README.md"
+keywords = ["alajepay", "payments", "nigeria", "unofficial", "sdk"]
+categories = ["api-bindings", "web-programming::http-client"]
+# Publish only what users need; keeps workspace files out of the crate.
+include = ["src/**/*.rs", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

@@ -1,0 +1,40 @@
+name: rust
+
+on:
+  pull_request:
+    paths: ["rust/**", "spec/**", "conformance/**", "scripts/check-folder.sh", ".github/workflows/rust.yml"]
+  push:
+    branches: [main]
+    paths: ["rust/**", "spec/**", "conformance/**", "scripts/check-folder.sh", ".github/workflows/rust.yml"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - name: Format and clippy
+        run: scripts/check-folder.sh rust lint
+      - name: Tests
+        run: scripts/check-folder.sh rust test
+
+  msrv:
+    name: minimum supported rust version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.85
+      - name: Build with rust-version from Cargo.toml
+        working-directory: rust
+        run: cargo check --all-features
