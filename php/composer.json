@@ -1,0 +1,11 @@
+{
+    "name": "azeemade/pre-alpha-aljpay-php",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Azeem Adenuga",
+            "email": "adenugaazeem80@gmail.com"
+        }
+    ],
+    "require": {}
+}
