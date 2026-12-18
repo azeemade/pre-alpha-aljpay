@@ -85,7 +85,7 @@ Every operation accepts optional per-request options:
 
 - JSON, UTF-8, `snake_case` field names exactly as in `spec/openapi.json`. Language models map to idiomatic names (camelCase in PHP and Go) but serialise back to the wire names.
 - **Success envelope:** `{status: true, message, data, meta}`. SDKs unwrap `data` and keep `meta.request_id` on the result (section 3.6). `message` is not exposed as data; it is human text.
-- **Unknown fields are ignored.** New API fields must never break decoding (forward compatibility). `meta.links` is one such field today (G-15).
+- **Unknown fields are ignored.** New API fields must never break decoding (forward compatibility). `meta.links` is declared but not exposed, because pagination uses page numbers.
 - **Optional versus null:** request fields that are optional are left out of the JSON when the caller doesn't set them. SDKs never send `null` unless the caller explicitly asks to clear a nullable field (only where the spec types the field as nullable).
 
 ### 3.2 Money
@@ -310,7 +310,7 @@ Rules:
 - The mock asserts each request in order: method, path, query, the listed `headers` (exact), `headers_present` (exist), and `body` (JSON equality). An unexpected extra request fails the case.
 - `expect.result` is a **subset** match against the SDK result serialised back to wire names. `expect.error` instead gives `{class, code, http_status, request_id?, field_errors?}`, with `class` from the table in section 4.2.
 - `expect.sleeps_ms` lists exact delays for `Retry-After`; `expect.sleeps_ms_range` gives `[min, max]` pairs for jittered backoff.
-- `status: "provisional"` marks fixtures built on a gap (G-01) rather than a recording. They still run and must pass; the flag only tells reviewers why the shape may change.
+- `status: "provisional"` marks fixtures built on an open gap rather than the spec or a recording. They still run and must pass; the flag only tells reviewers why the shape may change.
 - Webhook fixtures use `"operation": "webhooks.verify"` with `input: {payload, headers, secret, now, tolerance?}` and no `exchanges`.
 - Seed bodies from `spec/examples.json` where a recording exists. Fixtures contain test-mode data only, with `example.com` emails and no real keys (the key used is `sk_test_conformance`).
 
@@ -320,10 +320,10 @@ Required cases (HANDOVER.md 4.3):
 |---|---|
 | Success | one per operation in section 2.2 |
 | Validation error (422) | `transactions/initialize-422.json`, `payouts/create-422.json` |
-| Auth failure (401) | `transactions/list-401.json` (provisional) |
-| `live_mode_not_approved` (403) | `transactions/initialize-403-live-mode-not-approved.json` (provisional) |
+| Auth failure (401) | `transactions/list-401.json` |
+| `live_mode_not_approved` (403) | `transactions/initialize-403-live-mode-not-approved.json` |
 | 404 | `transactions/retrieve-404.json` |
-| 429 with `Retry-After` | `transactions/list-429-retry-after.json` (provisional) |
+| 429 with `Retry-After` | `transactions/list-429-retry-after.json` |
 | 5xx then retry | `payouts/create-503-then-201.json`; plus `payment-links/create-500-not-retried.json` (POST without idempotency: no retry) |
 | Pagination over three pages | `transactions/list-all-three-pages.json` |
 | Webhooks: valid, tampered, too old | `webhooks/valid.json`, `webhooks/tampered.json`, `webhooks/too-old.json` (blocked on G-08) |
@@ -350,7 +350,7 @@ Cross-cutting pull requests that the language milestones depend on:
 ## 11. Open questions
 
 1. **G-08 webhooks:** wait for P0-5 (timestamp header), or ship body-HMAC verification with the body's `timestamp` now?
-2. **G-10 base URL:** is `https://api.alaje.clocksurewise.com/api/v1` the long-term default?
+2. **G-10 base URL:** settled; the default is `https://api.alajepay.com/api/v1`.
 3. **G-12 extra resources:** add customers and banks (list and resolve) as optional milestones? Payouts need bank codes and account-name resolution.
 4. **Unknown key prefixes:** rejecting anything other than `sk_test_`/`sk_live_` is strict. Is that right until restricted keys exist (P0-7)?
 5. **Retry-After cap:** is 60 s the right ceiling before handing the error back to the caller?
