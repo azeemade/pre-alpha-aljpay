@@ -1,0 +1,288 @@
+{
+  "types": [
+    "invalid_request_error",
+    "authentication_error",
+    "permission_error",
+    "not_found_error",
+    "conflict_error",
+    "idempotency_error",
+    "rate_limit_error",
+    "provider_error",
+    "api_error"
+  ],
+  "codes": [
+    {
+      "code": "validation_failed",
+      "status": 422,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "One or more parameters are invalid."
+    },
+    {
+      "code": "invalid_request",
+      "status": 400,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "The request could not be processed."
+    },
+    {
+      "code": "route_not_found",
+      "status": 404,
+      "type": "not_found_error",
+      "retryable": false,
+      "message": "No endpoint matches this method and path."
+    },
+    {
+      "code": "method_not_allowed",
+      "status": 405,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "This endpoint does not support the HTTP method used."
+    },
+    {
+      "code": "payload_too_large",
+      "status": 413,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "The request body is too large."
+    },
+    {
+      "code": "missing_api_key",
+      "status": 401,
+      "type": "authentication_error",
+      "retryable": false,
+      "message": "No API key provided. Send your secret key as \"Authorization: Bearer sk_...\"."
+    },
+    {
+      "code": "invalid_api_key",
+      "status": 401,
+      "type": "authentication_error",
+      "retryable": false,
+      "message": "The API key provided is invalid."
+    },
+    {
+      "code": "api_key_revoked",
+      "status": 401,
+      "type": "authentication_error",
+      "retryable": false,
+      "message": "The API key provided has been revoked. Generate a new key from your dashboard."
+    },
+    {
+      "code": "live_key_not_allowed",
+      "status": 403,
+      "type": "permission_error",
+      "retryable": false,
+      "message": "Live secret keys cannot be used from a browser. Use a test key (sk_test_...) here, and call the API with live keys from your server only."
+    },
+    {
+      "code": "live_payouts_not_enabled",
+      "status": 403,
+      "type": "permission_error",
+      "retryable": false,
+      "message": "Live payouts through the API are not enabled for your account. Contact support to enable them; test-mode payouts are always available."
+    },
+    {
+      "code": "live_mode_not_approved",
+      "status": 403,
+      "type": "permission_error",
+      "retryable": false,
+      "message": "Your account isn’t approved for live mode yet. Finish onboarding and get approved to go live, and use your test key (sk_test_...) until then."
+    },
+    {
+      "code": "test_mode_only",
+      "status": 403,
+      "type": "permission_error",
+      "retryable": false,
+      "message": "This endpoint only works with a test secret key (sk_test_...)."
+    },
+    {
+      "code": "webhook_endpoint_missing",
+      "status": 422,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "No test webhook URL is set. Add one in the dashboard under Settings → Webhooks, then try again."
+    },
+    {
+      "code": "invalid_access_token",
+      "status": 401,
+      "type": "authentication_error",
+      "retryable": false,
+      "message": "The access token is invalid or malformed."
+    },
+    {
+      "code": "unauthenticated",
+      "status": 401,
+      "type": "authentication_error",
+      "retryable": false,
+      "message": "Authentication is required for this request."
+    },
+    {
+      "code": "invalid_credentials",
+      "status": 401,
+      "type": "authentication_error",
+      "retryable": false,
+      "message": "The credentials provided are incorrect."
+    },
+    {
+      "code": "permission_denied",
+      "status": 403,
+      "type": "permission_error",
+      "retryable": false,
+      "message": "You do not have permission to perform this action."
+    },
+    {
+      "code": "merchant_suspended",
+      "status": 403,
+      "type": "permission_error",
+      "retryable": false,
+      "message": "Your merchant account has been suspended. Please contact support."
+    },
+    {
+      "code": "merchant_deactivated",
+      "status": 403,
+      "type": "permission_error",
+      "retryable": false,
+      "message": "Your merchant account has been deactivated."
+    },
+    {
+      "code": "merchant_access_denied",
+      "status": 403,
+      "type": "permission_error",
+      "retryable": false,
+      "message": "You do not have access to this merchant account."
+    },
+    {
+      "code": "resource_not_found",
+      "status": 404,
+      "type": "not_found_error",
+      "retryable": false,
+      "message": "The requested resource was not found."
+    },
+    {
+      "code": "tenant_not_found",
+      "status": 404,
+      "type": "not_found_error",
+      "retryable": false,
+      "message": "The merchant account could not be found."
+    },
+    {
+      "code": "user_not_found",
+      "status": 404,
+      "type": "not_found_error",
+      "retryable": false,
+      "message": "The user could not be found."
+    },
+    {
+      "code": "duplicate_entry",
+      "status": 409,
+      "type": "conflict_error",
+      "retryable": false,
+      "message": "A record with these details already exists."
+    },
+    {
+      "code": "already_exists",
+      "status": 409,
+      "type": "conflict_error",
+      "retryable": false,
+      "message": "This resource already exists."
+    },
+    {
+      "code": "already_processed",
+      "status": 422,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "This request has already been processed."
+    },
+    {
+      "code": "invalid_status",
+      "status": 422,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "The resource is not in a state that allows this action."
+    },
+    {
+      "code": "insufficient_balance",
+      "status": 422,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "The available balance is not enough for this operation."
+    },
+    {
+      "code": "plan_inactive",
+      "status": 422,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "The plan is not active."
+    },
+    {
+      "code": "subscriber_limit_reached",
+      "status": 422,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "The plan has reached its subscriber limit."
+    },
+    {
+      "code": "no_bank_account_found",
+      "status": 422,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "No bank account was found for this merchant."
+    },
+    {
+      "code": "amount_greater_than_transaction_amount",
+      "status": 422,
+      "type": "invalid_request_error",
+      "retryable": false,
+      "message": "The amount is greater than the transaction amount."
+    },
+    {
+      "code": "invalid_idempotency_key",
+      "status": 400,
+      "type": "idempotency_error",
+      "retryable": false,
+      "message": "The Idempotency-Key header must be 1 to 255 visible characters."
+    },
+    {
+      "code": "idempotency_key_reused",
+      "status": 422,
+      "type": "idempotency_error",
+      "retryable": false,
+      "message": "This Idempotency-Key was already used with a different request body. Use a new key for a new request."
+    },
+    {
+      "code": "idempotency_request_in_progress",
+      "status": 409,
+      "type": "idempotency_error",
+      "retryable": true,
+      "message": "A request with this Idempotency-Key is still being processed. Retry after it completes."
+    },
+    {
+      "code": "rate_limit_exceeded",
+      "status": 429,
+      "type": "rate_limit_error",
+      "retryable": true,
+      "message": "Too many requests. Please slow down and retry after the time in the Retry-After header."
+    },
+    {
+      "code": "payment_service_unavailable",
+      "status": 503,
+      "type": "provider_error",
+      "retryable": true,
+      "message": "The payment service is temporarily unavailable. Please retry shortly."
+    },
+    {
+      "code": "external_service_error",
+      "status": 502,
+      "type": "provider_error",
+      "retryable": true,
+      "message": "An upstream service returned an error. Please retry shortly."
+    },
+    {
+      "code": "internal_error",
+      "status": 500,
+      "type": "api_error",
+      "retryable": true,
+      "message": "Something went wrong on our end. If this keeps happening, contact support with the request_id."
+    }
+  ]
+}

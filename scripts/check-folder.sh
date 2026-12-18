@@ -38,7 +38,12 @@ case "$folder:$stage" in
     composer validate --strict --no-check-publish --quiet
     [[ -d vendor ]] || composer install --no-interaction --no-progress --quiet
     composer lint
-    composer analyse
+    # PHPStan refuses to run on an empty tree; skip it until there is code.
+    if [[ -n "$(find src tests -name '*.php' -print -quit)" ]]; then
+      composer analyse
+    else
+      echo "• Skipping PHPStan: no PHP files in src/ or tests/ yet."
+    fi
     ;;
   php:test)
     [[ -d vendor ]] || composer install --no-interaction --no-progress --quiet

@@ -1,6 +1,32 @@
-vendor/
-composer.lock
-target/
+# Secrets: keys come from the environment only.
 .env
+.env.*
+!.env.example
+
+# Editors and OS
 .idea/
+.vscode/
+*.swp
 .DS_Store
+
+# PHP: libraries don't commit their lock file.
+php/vendor/
+php/composer.lock
+php/.phpunit.cache/
+php/.phpunit.result.cache
+php/.php-cs-fixer.cache
+php/build/
+
+# Go
+go/coverage.out
+mcp/coverage.out
+mcp/dist/
+mcp/pre-alpha-aljpay-mcp
+
+# Rust: Cargo.lock is not committed for a library crate.
+rust/target/
+rust/Cargo.lock
+
+# Catch-alls for anything nested
+vendor/
+target/

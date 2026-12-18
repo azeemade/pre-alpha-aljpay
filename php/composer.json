@@ -1,11 +1,49 @@
 {
     "name": "azeemade/pre-alpha-aljpay-php",
+    "description": "Unofficial PHP client for the Alajepay payments API. Not made or supported by Alajepay.",
     "type": "library",
+    "license": "MIT",
+    "keywords": ["alajepay", "payments", "nigeria", "unofficial", "sdk"],
+    "homepage": "https://github.com/azeemade/pre-alpha-aljpay",
+    "support": {
+        "issues": "https://github.com/azeemade/pre-alpha-aljpay/issues",
+        "source": "https://github.com/azeemade/pre-alpha-aljpay/tree/main/php"
+    },
     "authors": [
         {
             "name": "Azeem Adenuga",
             "email": "adenugaazeem80@gmail.com"
         }
     ],
-    "require": {}
+    "require": {
+        "php": "^8.2"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.18",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Azeemade\\PreAlphaAljpay\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Azeemade\\PreAlphaAljpay\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "format": "pint",
+        "lint": "pint --test",
+        "analyse": "phpstan analyse --memory-limit=512M",
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable"
 }
