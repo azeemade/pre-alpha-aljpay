@@ -1,0 +1,50 @@
+# Publishes the PHP package. A tag php/vX.Y.Z on main copies php/ (with its
+# history) to the read-only repo azeemade/pre-alpha-aljpay-php and tags it
+# vX.Y.Z there; Packagist watches that repo and picks the tag up.
+#
+# Needs the SPLIT_TOKEN secret: a fine-grained token with "Contents: read and
+# write" on azeemade/pre-alpha-aljpay-php only. See docs/repo-settings.md.
+name: release-php
+
+on:
+  push:
+    tags: ["php/v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-php
+  cancel-in-progress: false
+
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          scripts/check-tag.sh --strict "$TAG"
+
+      - name: Split php/ into its own history
+        run: git subtree split --prefix=php -b php-split
+
+      - name: Push to the split repo and tag it
+        env:
+          TAG: ${{ github.ref_name }}
+          SPLIT_TOKEN: ${{ secrets.SPLIT_TOKEN }}
+        run: |
+          version="${TAG#php/}"
+          remote="https://x-access-token:${SPLIT_TOKEN}@github.com/azeemade/pre-alpha-aljpay-php.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # subtree split is deterministic, so this is a fast-forward of the mirror.
+          git push "$remote" php-split:refs/heads/main
+          git tag -a "$version" php-split -m "pre-alpha-aljpay-php $version"
+          git push "$remote" "refs/tags/$version"
