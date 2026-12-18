@@ -204,4 +204,4 @@ Every SDK exception implements the marker interface `Exception\AlajepayException
 3. **Params style:** typed param objects with named arguments (proposed), arrays with PHPDoc array shapes, or both?
 4. **Timeouts with injected clients:** acceptable to document that injected PSR-18 clients bring their own timeout?
 5. **Dev dependencies:** approve `symfony/http-client`, `nyholm/psr7`, `illuminate/support` and `orchestra/testbench` (dev only)?
-6. Shared questions: [`common.md` section 11](common.md#11-open-questions) and [`spec-gaps.md`](../spec-gaps.md) (G-01, G-02, G-08, G-10, G-12).
+6. Shared questions: [`common.md` section 11](common.md#11-open-questions) and [`spec-gaps.md`](../spec-gaps.md) (G-02, G-08, G-12).
