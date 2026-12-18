@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://api.alaje.clocksurewise.com/api/v1",
+      "url": "https://api.alajepay.com/api/v1",
       "description": "Alajepay API"
     }
   ],
@@ -99,6 +99,32 @@
                         },
                         "request_id": {
                           "type": "string"
+                        },
+                        "links": {
+                          "type": "array",
+                          "description": "Links to each page, for building a pager.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "active": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "label",
+                              "active"
+                            ]
+                          }
                         }
                       },
                       "required": [
@@ -110,7 +136,8 @@
                         "total",
                         "path",
                         "timestamp",
-                        "request_id"
+                        "request_id",
+                        "links"
                       ]
                     }
                   },
@@ -123,6 +150,21 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -145,7 +187,7 @@
         },
         "responses": {
           "201": {
-            "description": "",
+            "description": "Customer created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -157,9 +199,6 @@
                     "message": {
                       "type": "string",
                       "const": "Customer created."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/CustomerResource"
@@ -183,7 +222,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -191,8 +229,23 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -216,7 +269,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Customer retrieved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -228,9 +281,6 @@
                     "message": {
                       "type": "string",
                       "const": "Customer retrieved."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/CustomerResource"
@@ -254,13 +304,30 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -292,7 +359,7 @@
         },
         "responses": {
           "200": {
-            "description": "",
+            "description": "Customer updated.",
             "content": {
               "application/json": {
                 "schema": {
@@ -304,9 +371,6 @@
                     "message": {
                       "type": "string",
                       "const": "Customer updated."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/CustomerResource"
@@ -330,7 +394,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -338,8 +401,26 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -364,6 +445,7 @@
             "example": "payout"
           }
         ],
+        "security": [],
         "responses": {
           "200": {
             "description": "The banks for the requested type.",
@@ -428,6 +510,12 @@
                 }
               }
             }
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -529,8 +617,23 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -617,6 +720,32 @@
                         },
                         "request_id": {
                           "type": "string"
+                        },
+                        "links": {
+                          "type": "array",
+                          "description": "Links to each page, for building a pager.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "active": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "label",
+                              "active"
+                            ]
+                          }
                         }
                       },
                       "required": [
@@ -628,7 +757,8 @@
                         "total",
                         "path",
                         "timestamp",
-                        "request_id"
+                        "request_id",
+                        "links"
                       ]
                     }
                   },
@@ -641,6 +771,21 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -663,7 +808,7 @@
         },
         "responses": {
           "201": {
-            "description": "",
+            "description": "Merchant virtual account created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -675,9 +820,6 @@
                     "message": {
                       "type": "string",
                       "const": "Merchant virtual account created."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/MerchantVirtualAccountResource"
@@ -701,7 +843,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -709,8 +850,29 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequestException"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -734,7 +896,7 @@
         },
         "responses": {
           "200": {
-            "description": "",
+            "description": "The simulated payment.",
             "content": {
               "application/json": {
                 "schema": {
@@ -744,15 +906,26 @@
                       "type": "boolean"
                     },
                     "message": {
-                      "type": "string",
-                      "const": "Mock payment simulated."
-                    },
-                    "error_code": {
-                      "type": "null"
+                      "type": "string"
                     },
                     "data": {
                       "type": "object",
-                      "additionalProperties": {}
+                      "properties": {
+                        "reference": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "amount": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "reference",
+                        "status",
+                        "amount"
+                      ]
                     },
                     "meta": {
                       "type": "object",
@@ -773,7 +946,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -781,8 +953,26 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequestException"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -806,7 +996,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Merchant virtual account retrieved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -818,9 +1008,6 @@
                     "message": {
                       "type": "string",
                       "const": "Merchant virtual account retrieved."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/MerchantVirtualAccountResource"
@@ -844,13 +1031,30 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -937,6 +1141,32 @@
                         },
                         "request_id": {
                           "type": "string"
+                        },
+                        "links": {
+                          "type": "array",
+                          "description": "Links to each page, for building a pager.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "active": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "label",
+                              "active"
+                            ]
+                          }
                         }
                       },
                       "required": [
@@ -948,7 +1178,8 @@
                         "total",
                         "path",
                         "timestamp",
-                        "request_id"
+                        "request_id",
+                        "links"
                       ]
                     }
                   },
@@ -961,6 +1192,21 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -983,7 +1229,7 @@
         },
         "responses": {
           "201": {
-            "description": "",
+            "description": "Payment link created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -995,9 +1241,6 @@
                     "message": {
                       "type": "string",
                       "const": "Payment link created."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/PaymentLinkResource"
@@ -1021,7 +1264,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -1029,8 +1271,26 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -1054,7 +1314,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Payment link retrieved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1066,9 +1326,6 @@
                     "message": {
                       "type": "string",
                       "const": "Payment link retrieved."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/PaymentLinkResource"
@@ -1092,13 +1349,30 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -1131,7 +1405,7 @@
         },
         "responses": {
           "200": {
-            "description": "",
+            "description": "Payment link updated.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1143,9 +1417,6 @@
                     "message": {
                       "type": "string",
                       "const": "Payment link updated."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/PaymentLinkResource"
@@ -1169,7 +1440,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -1177,8 +1447,26 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -1214,7 +1502,7 @@
         },
         "responses": {
           "201": {
-            "description": "",
+            "description": "Payout batch created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1227,21 +1515,8 @@
                       "type": "string",
                       "const": "Payout batch created."
                     },
-                    "error_code": {
-                      "type": "null"
-                    },
                     "data": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/PayoutBatchResource"
-                        },
-                        {
-                          "type": "object",
-                          "required": [
-                            "payouts"
-                          ]
-                        }
-                      ]
+                      "$ref": "#/components/schemas/PayoutBatchResource"
                     },
                     "meta": {
                       "type": "object",
@@ -1262,7 +1537,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -1270,8 +1544,29 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequestException"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -1296,7 +1591,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Payout batch retrieved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1309,21 +1604,8 @@
                       "type": "string",
                       "const": "Payout batch retrieved."
                     },
-                    "error_code": {
-                      "type": "null"
-                    },
                     "data": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/PayoutBatchResource"
-                        },
-                        {
-                          "type": "object",
-                          "required": [
-                            "payouts"
-                          ]
-                        }
-                      ]
+                      "$ref": "#/components/schemas/PayoutBatchResource"
                     },
                     "meta": {
                       "type": "object",
@@ -1344,13 +1626,30 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -1446,6 +1745,32 @@
                         },
                         "request_id": {
                           "type": "string"
+                        },
+                        "links": {
+                          "type": "array",
+                          "description": "Links to each page, for building a pager.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "active": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "label",
+                              "active"
+                            ]
+                          }
                         }
                       },
                       "required": [
@@ -1457,7 +1782,8 @@
                         "total",
                         "path",
                         "timestamp",
-                        "request_id"
+                        "request_id",
+                        "links"
                       ]
                     }
                   },
@@ -1470,6 +1796,21 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -1503,7 +1844,7 @@
         },
         "responses": {
           "201": {
-            "description": "",
+            "description": "Payout created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1515,9 +1856,6 @@
                     "message": {
                       "type": "string",
                       "const": "Payout created."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/PayoutResource"
@@ -1541,7 +1879,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -1549,8 +1886,29 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequestException"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -1575,7 +1933,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Payout retrieved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1587,9 +1945,6 @@
                     "message": {
                       "type": "string",
                       "const": "Payout retrieved."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/PayoutResource"
@@ -1613,13 +1968,30 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -1730,6 +2102,32 @@
                         },
                         "request_id": {
                           "type": "string"
+                        },
+                        "links": {
+                          "type": "array",
+                          "description": "Links to each page, for building a pager.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "active": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "label",
+                              "active"
+                            ]
+                          }
                         }
                       },
                       "required": [
@@ -1741,7 +2139,8 @@
                         "total",
                         "path",
                         "timestamp",
-                        "request_id"
+                        "request_id",
+                        "links"
                       ]
                     }
                   },
@@ -1754,6 +2153,21 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -1776,7 +2190,7 @@
         },
         "responses": {
           "201": {
-            "description": "",
+            "description": "Price created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1788,9 +2202,6 @@
                     "message": {
                       "type": "string",
                       "const": "Price created."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/PriceResource"
@@ -1814,7 +2225,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -1822,8 +2232,26 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -1847,7 +2275,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Price retrieved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1859,9 +2287,6 @@
                     "message": {
                       "type": "string",
                       "const": "Price retrieved."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/PriceResource"
@@ -1885,13 +2310,30 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -1923,7 +2365,7 @@
         },
         "responses": {
           "200": {
-            "description": "",
+            "description": "Price updated.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1935,9 +2377,6 @@
                     "message": {
                       "type": "string",
                       "const": "Price updated."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/PriceResource"
@@ -1961,7 +2400,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -1969,8 +2407,26 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -2073,6 +2529,32 @@
                         },
                         "request_id": {
                           "type": "string"
+                        },
+                        "links": {
+                          "type": "array",
+                          "description": "Links to each page, for building a pager.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "active": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "label",
+                              "active"
+                            ]
+                          }
                         }
                       },
                       "required": [
@@ -2084,7 +2566,8 @@
                         "total",
                         "path",
                         "timestamp",
-                        "request_id"
+                        "request_id",
+                        "links"
                       ]
                     }
                   },
@@ -2097,6 +2580,21 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -2119,7 +2617,7 @@
         },
         "responses": {
           "201": {
-            "description": "",
+            "description": "Product created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2132,21 +2630,8 @@
                       "type": "string",
                       "const": "Product created."
                     },
-                    "error_code": {
-                      "type": "null"
-                    },
                     "data": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/ProductResource"
-                        },
-                        {
-                          "type": "object",
-                          "required": [
-                            "prices"
-                          ]
-                        }
-                      ]
+                      "$ref": "#/components/schemas/ProductResource"
                     },
                     "meta": {
                       "type": "object",
@@ -2167,7 +2652,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -2175,8 +2659,23 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -2200,7 +2699,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Product retrieved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2213,21 +2712,8 @@
                       "type": "string",
                       "const": "Product retrieved."
                     },
-                    "error_code": {
-                      "type": "null"
-                    },
                     "data": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/ProductResource"
-                        },
-                        {
-                          "type": "object",
-                          "required": [
-                            "prices"
-                          ]
-                        }
-                      ]
+                      "$ref": "#/components/schemas/ProductResource"
                     },
                     "meta": {
                       "type": "object",
@@ -2248,13 +2734,30 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -2285,7 +2788,7 @@
         },
         "responses": {
           "200": {
-            "description": "",
+            "description": "Product updated.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2298,21 +2801,8 @@
                       "type": "string",
                       "const": "Product updated."
                     },
-                    "error_code": {
-                      "type": "null"
-                    },
                     "data": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/ProductResource"
-                        },
-                        {
-                          "type": "object",
-                          "required": [
-                            "prices"
-                          ]
-                        }
-                      ]
+                      "$ref": "#/components/schemas/ProductResource"
                     },
                     "meta": {
                       "type": "object",
@@ -2333,7 +2823,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -2341,8 +2830,26 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -2365,7 +2872,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Product archived.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2377,9 +2884,6 @@
                     "message": {
                       "type": "string",
                       "const": "Product archived."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "type": "null"
@@ -2403,13 +2907,30 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -2528,6 +3049,32 @@
                         },
                         "request_id": {
                           "type": "string"
+                        },
+                        "links": {
+                          "type": "array",
+                          "description": "Links to each page, for building a pager.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "active": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "label",
+                              "active"
+                            ]
+                          }
                         }
                       },
                       "required": [
@@ -2539,7 +3086,8 @@
                         "total",
                         "path",
                         "timestamp",
-                        "request_id"
+                        "request_id",
+                        "links"
                       ]
                     }
                   },
@@ -2552,6 +3100,21 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -2574,7 +3137,7 @@
         },
         "responses": {
           "201": {
-            "description": "",
+            "description": "Subscription created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2587,25 +3150,8 @@
                       "type": "string",
                       "const": "Subscription created."
                     },
-                    "error_code": {
-                      "type": "null"
-                    },
                     "data": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/SubscriptionResource"
-                        },
-                        {
-                          "type": "object",
-                          "required": [
-                            "price",
-                            "product",
-                            "plan",
-                            "payment_method",
-                            "customer"
-                          ]
-                        }
-                      ]
+                      "$ref": "#/components/schemas/SubscriptionResource"
                     },
                     "meta": {
                       "type": "object",
@@ -2626,7 +3172,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -2634,8 +3179,26 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -2659,7 +3222,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Subscription retrieved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2672,25 +3235,8 @@
                       "type": "string",
                       "const": "Subscription retrieved."
                     },
-                    "error_code": {
-                      "type": "null"
-                    },
                     "data": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/SubscriptionResource"
-                        },
-                        {
-                          "type": "object",
-                          "required": [
-                            "price",
-                            "product",
-                            "plan",
-                            "payment_method",
-                            "customer"
-                          ]
-                        }
-                      ]
+                      "$ref": "#/components/schemas/SubscriptionResource"
                     },
                     "meta": {
                       "type": "object",
@@ -2711,13 +3257,30 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       },
@@ -2749,7 +3312,7 @@
         },
         "responses": {
           "200": {
-            "description": "",
+            "description": "Subscription updated.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2762,25 +3325,8 @@
                       "type": "string",
                       "const": "Subscription updated."
                     },
-                    "error_code": {
-                      "type": "null"
-                    },
                     "data": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/SubscriptionResource"
-                        },
-                        {
-                          "type": "object",
-                          "required": [
-                            "price",
-                            "product",
-                            "plan",
-                            "payment_method",
-                            "customer"
-                          ]
-                        }
-                      ]
+                      "$ref": "#/components/schemas/SubscriptionResource"
                     },
                     "meta": {
                       "type": "object",
@@ -2801,7 +3347,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -2809,8 +3354,26 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -2844,7 +3407,7 @@
         },
         "responses": {
           "200": {
-            "description": "",
+            "description": "Subscription cancelled.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2857,25 +3420,8 @@
                       "type": "string",
                       "const": "Subscription cancelled."
                     },
-                    "error_code": {
-                      "type": "null"
-                    },
                     "data": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/SubscriptionResource"
-                        },
-                        {
-                          "type": "object",
-                          "required": [
-                            "price",
-                            "product",
-                            "plan",
-                            "payment_method",
-                            "customer"
-                          ]
-                        }
-                      ]
+                      "$ref": "#/components/schemas/SubscriptionResource"
                     },
                     "meta": {
                       "type": "object",
@@ -2896,7 +3442,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -2904,8 +3449,26 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -2947,16 +3510,50 @@
                       "items": {
                         "$ref": "#/components/schemas/SubscriptionInvoiceResource"
                       }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string"
+                        },
+                        "request_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "timestamp",
+                        "request_id"
+                      ]
                     }
                   },
                   "required": [
                     "status",
                     "message",
-                    "data"
+                    "data",
+                    "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -2992,7 +3589,7 @@
         },
         "responses": {
           "201": {
-            "description": "",
+            "description": "Transaction initialized.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3004,9 +3601,6 @@
                     "message": {
                       "type": "string",
                       "const": "Transaction initialized."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "type": "object",
@@ -3042,7 +3636,6 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
@@ -3050,8 +3643,32 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequestException"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictException"
+          },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -3076,7 +3693,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Transaction verified.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3088,9 +3705,6 @@
                     "message": {
                       "type": "string",
                       "const": "Transaction verified."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "type": "object",
@@ -3164,7 +3778,13 @@
                             "name"
                           ]
                         },
-                        "metadata": {}
+                        "metadata": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "additionalProperties": {}
+                        }
                       },
                       "required": [
                         "status",
@@ -3198,13 +3818,30 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -3291,6 +3928,32 @@
                         },
                         "request_id": {
                           "type": "string"
+                        },
+                        "links": {
+                          "type": "array",
+                          "description": "Links to each page, for building a pager.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "active": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "label",
+                              "active"
+                            ]
+                          }
                         }
                       },
                       "required": [
@@ -3302,7 +3965,8 @@
                         "total",
                         "path",
                         "timestamp",
-                        "request_id"
+                        "request_id",
+                        "links"
                       ]
                     }
                   },
@@ -3315,6 +3979,21 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -3338,7 +4017,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "Transaction retrieved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3350,9 +4029,6 @@
                     "message": {
                       "type": "string",
                       "const": "Transaction retrieved."
-                    },
-                    "error_code": {
-                      "type": "null"
                     },
                     "data": {
                       "$ref": "#/components/schemas/TransactionResource"
@@ -3376,13 +4052,30 @@
                   "required": [
                     "status",
                     "message",
-                    "error_code",
                     "data",
                     "meta"
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalErrorException"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
       }
@@ -4167,6 +4860,142 @@
         ],
         "title": "CustomerResource"
       },
+      "ErrorDetail": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "The request field that failed."
+          },
+          "code": {
+            "type": "string",
+            "description": "The rule that failed, such as `required` or `min`."
+          },
+          "message": {
+            "type": "string",
+            "description": "What is wrong with the field."
+          }
+        },
+        "required": [
+          "field",
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorObject": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The broad category of the error.",
+            "enum": [
+              "invalid_request_error",
+              "authentication_error",
+              "permission_error",
+              "not_found_error",
+              "conflict_error",
+              "idempotency_error",
+              "rate_limit_error",
+              "provider_error",
+              "api_error"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "description": "The specific error, in lower snake case, such as `validation_failed`. Codes are stable; branch on these."
+          },
+          "message": {
+            "type": "string",
+            "description": "A human-readable explanation. It may change, so do not parse it."
+          },
+          "param": {
+            "type": "string",
+            "description": "The request field at fault, when there is one."
+          },
+          "details": {
+            "type": "array",
+            "description": "Every field that failed. Sent with validation errors.",
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            }
+          },
+          "doc_url": {
+            "type": "string",
+            "description": "Link to the documentation for this error code."
+          },
+          "request_id": {
+            "type": "string",
+            "description": "Quote this ID when you contact support."
+          }
+        },
+        "required": [
+          "type",
+          "code",
+          "message",
+          "doc_url",
+          "request_id"
+        ],
+        "title": "ErrorObject"
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "description": "The envelope every error response uses.",
+        "properties": {
+          "status": {
+            "type": "boolean",
+            "const": false
+          },
+          "message": {
+            "type": "string",
+            "description": "Same text as `error.message`."
+          },
+          "error_code": {
+            "type": "string",
+            "description": "`error.code` in upper case, such as `VALIDATION_FAILED`. Kept for older integrations."
+          },
+          "error": {
+            "$ref": "#/components/schemas/ErrorObject"
+          },
+          "data": {
+            "type": "null"
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "timestamp": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "timestamp",
+              "request_id"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "description": "Messages keyed by field. Sent with validation errors.",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "status",
+          "message",
+          "error_code",
+          "error",
+          "data",
+          "meta"
+        ],
+        "title": "ErrorResponse"
+      },
       "InitializeTransactionRequest": {
         "type": "object",
         "properties": {
@@ -4340,10 +5169,10 @@
           },
           "metadata": {
             "type": [
-              "array",
+              "object",
               "null"
             ],
-            "items": {}
+            "additionalProperties": {}
           },
           "product_id": {
             "type": "string"
@@ -4557,6 +5386,10 @@
             "description": "Image shown on the payment page."
           },
           "tenant_code": {
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Your business's code, used in the page's address: /pages/{tenant_code}/{slug}."
           },
           "type": {
@@ -4613,11 +5446,11 @@
           },
           "metadata": {
             "type": [
-              "array",
+              "object",
               "null"
             ],
             "description": "Your own key-value data.",
-            "items": {}
+            "additionalProperties": {}
           },
           "environment": {
             "type": "string",
@@ -4633,7 +5466,9 @@
               "null"
             ],
             "description": "Details the page asks the payer for.",
-            "items": {}
+            "items": {
+              "type": "string"
+            }
           },
           "payment_methods": {
             "type": [
@@ -4641,7 +5476,9 @@
               "null"
             ],
             "description": "Payment methods the page offers.",
-            "items": {}
+            "items": {
+              "$ref": "#/components/schemas/PaymentChannel"
+            }
           }
         },
         "required": [
@@ -5625,10 +6462,16 @@
                 "type": "string"
               },
               "email": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "name": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -5638,16 +6481,19 @@
             ]
           },
           "description": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Description of the payment."
           },
           "metadata": {
             "type": [
-              "array",
+              "object",
               "null"
             ],
             "description": "Your own key-value data from initialize.",
-            "items": {}
+            "additionalProperties": {}
           },
           "batch_reference": {
             "type": [
@@ -5673,7 +6519,11 @@
             "type": "null"
           },
           "ip_address": {
-            "description": "$this->modelable instanceof Refund ? $this->modelable->status->value : null,"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "IP address the payment was started from."
           },
           "card_type": {
             "type": "null"
@@ -5681,94 +6531,41 @@
           "card_last_four": {
             "type": "null"
           },
-          "bank_name": {},
+          "bank_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Bank of the receiving account."
+          },
           "authorization_code": {
             "type": "null"
           },
           "timeline": {
             "type": "array",
-            "prefixItems": [
-              {
-                "type": "object",
-                "properties": {
-                  "label": {
-                    "type": "string",
-                    "const": "Transaction Created"
-                  },
-                  "value": {
-                    "type": "string",
-                    "const": "successful"
-                  },
-                  "timestamp": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  }
+            "description": "The steps the payment went through, oldest first.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
                 },
-                "required": [
-                  "label",
-                  "value",
-                  "timestamp"
-                ]
+                "value": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
               },
-              {
-                "type": "object",
-                "properties": {
-                  "label": {
-                    "type": "string",
-                    "const": "Transaction Processing"
-                  },
-                  "value": {
-                    "type": "string",
-                    "const": "successful"
-                  },
-                  "timestamp": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  }
-                },
-                "required": [
-                  "label",
-                  "value",
-                  "timestamp"
-                ]
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "label": {
-                    "type": "string",
-                    "enum": [
-                      "Transaction Successful",
-                      "Transaction Failed"
-                    ]
-                  },
-                  "value": {
-                    "type": "string",
-                    "enum": [
-                      "successful",
-                      "failed"
-                    ]
-                  },
-                  "timestamp": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  }
-                },
-                "required": [
-                  "label",
-                  "value",
-                  "timestamp"
-                ]
-              }
-            ],
-            "minItems": 3,
-            "maxItems": 3
+              "required": [
+                "label",
+                "value",
+                "timestamp"
+              ]
+            }
           }
         },
         "required": [
@@ -5967,32 +6764,705 @@
       }
     },
     "responses": {
-      "ValidationException": {
-        "description": "Validation error",
+      "InvalidRequestException": {
+        "description": "The request could not be processed as sent.",
         "content": {
           "application/json": {
             "schema": {
-              "type": "object",
-              "properties": {
-                "message": {
-                  "type": "string",
-                  "description": "Errors overview."
-                },
-                "errors": {
-                  "type": "object",
-                  "description": "A detailed description of each field that failed validation.",
-                  "additionalProperties": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "invalid_request": {
+                "value": {
+                  "status": false,
+                  "message": "The request could not be processed.",
+                  "error_code": "INVALID_REQUEST",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "code": "invalid_request",
+                    "message": "The request could not be processed.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-invalid_request",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
                   }
-                }
+                },
+                "summary": "The request could not be processed."
               },
-              "required": [
-                "message",
-                "errors"
-              ]
+              "invalid_idempotency_key": {
+                "value": {
+                  "status": false,
+                  "message": "The Idempotency-Key header must be 1 to 255 visible characters.",
+                  "error_code": "INVALID_IDEMPOTENCY_KEY",
+                  "error": {
+                    "type": "idempotency_error",
+                    "code": "invalid_idempotency_key",
+                    "message": "The Idempotency-Key header must be 1 to 255 visible characters.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-invalid_idempotency_key",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "The Idempotency-Key header must be 1 to 255 visible characters."
+              }
+            }
+          }
+        }
+      },
+      "AuthenticationException": {
+        "description": "The API key is missing, invalid or revoked.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "invalid_api_key": {
+                "value": {
+                  "status": false,
+                  "message": "The API key provided is invalid.",
+                  "error_code": "INVALID_API_KEY",
+                  "error": {
+                    "type": "authentication_error",
+                    "code": "invalid_api_key",
+                    "message": "The API key provided is invalid.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-invalid_api_key",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "The API key provided is invalid."
+              },
+              "missing_api_key": {
+                "value": {
+                  "status": false,
+                  "message": "No API key provided. Send your secret key as \"Authorization: Bearer sk_...\".",
+                  "error_code": "MISSING_API_KEY",
+                  "error": {
+                    "type": "authentication_error",
+                    "code": "missing_api_key",
+                    "message": "No API key provided. Send your secret key as \"Authorization: Bearer sk_...\".",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-missing_api_key",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "No API key provided. Send your secret key as \"Authorization: Bearer sk_...\"."
+              },
+              "api_key_revoked": {
+                "value": {
+                  "status": false,
+                  "message": "The API key provided has been revoked. Generate a new key from your dashboard.",
+                  "error_code": "API_KEY_REVOKED",
+                  "error": {
+                    "type": "authentication_error",
+                    "code": "api_key_revoked",
+                    "message": "The API key provided has been revoked. Generate a new key from your dashboard.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-api_key_revoked",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "The API key provided has been revoked. Generate a new key from your dashboard."
+              }
+            }
+          }
+        }
+      },
+      "PermissionException": {
+        "description": "The API key is valid, but the account or key may not do this.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "permission_denied": {
+                "value": {
+                  "status": false,
+                  "message": "You do not have permission to perform this action.",
+                  "error_code": "PERMISSION_DENIED",
+                  "error": {
+                    "type": "permission_error",
+                    "code": "permission_denied",
+                    "message": "You do not have permission to perform this action.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-permission_denied",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "You do not have permission to perform this action."
+              },
+              "live_mode_not_approved": {
+                "value": {
+                  "status": false,
+                  "message": "Your account isn’t approved for live mode yet. Finish onboarding and get approved to go live, and use your test key (sk_test_...) until then.",
+                  "error_code": "LIVE_MODE_NOT_APPROVED",
+                  "error": {
+                    "type": "permission_error",
+                    "code": "live_mode_not_approved",
+                    "message": "Your account isn’t approved for live mode yet. Finish onboarding and get approved to go live, and use your test key (sk_test_...) until then.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-live_mode_not_approved",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "Your account isn’t approved for live mode yet. Finish onboarding and get approved to go live, and use your test key (sk_test_...) until then."
+              },
+              "live_key_not_allowed": {
+                "value": {
+                  "status": false,
+                  "message": "Live secret keys cannot be used from a browser. Use a test key (sk_test_...) here, and call the API with live keys from your server only.",
+                  "error_code": "LIVE_KEY_NOT_ALLOWED",
+                  "error": {
+                    "type": "permission_error",
+                    "code": "live_key_not_allowed",
+                    "message": "Live secret keys cannot be used from a browser. Use a test key (sk_test_...) here, and call the API with live keys from your server only.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-live_key_not_allowed",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "Live secret keys cannot be used from a browser. Use a test key (sk_test_...) here, and call the API with live keys from your server only."
+              },
+              "live_payouts_not_enabled": {
+                "value": {
+                  "status": false,
+                  "message": "Live payouts through the API are not enabled for your account. Contact support to enable them; test-mode payouts are always available.",
+                  "error_code": "LIVE_PAYOUTS_NOT_ENABLED",
+                  "error": {
+                    "type": "permission_error",
+                    "code": "live_payouts_not_enabled",
+                    "message": "Live payouts through the API are not enabled for your account. Contact support to enable them; test-mode payouts are always available.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-live_payouts_not_enabled",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "Live payouts through the API are not enabled for your account. Contact support to enable them; test-mode payouts are always available."
+              },
+              "merchant_suspended": {
+                "value": {
+                  "status": false,
+                  "message": "Your merchant account has been suspended. Please contact support.",
+                  "error_code": "MERCHANT_SUSPENDED",
+                  "error": {
+                    "type": "permission_error",
+                    "code": "merchant_suspended",
+                    "message": "Your merchant account has been suspended. Please contact support.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-merchant_suspended",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "Your merchant account has been suspended. Please contact support."
+              },
+              "merchant_deactivated": {
+                "value": {
+                  "status": false,
+                  "message": "Your merchant account has been deactivated.",
+                  "error_code": "MERCHANT_DEACTIVATED",
+                  "error": {
+                    "type": "permission_error",
+                    "code": "merchant_deactivated",
+                    "message": "Your merchant account has been deactivated.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-merchant_deactivated",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "Your merchant account has been deactivated."
+              }
+            }
+          }
+        }
+      },
+      "NotFoundException": {
+        "description": "No object with this ID or reference exists in this mode.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "resource_not_found": {
+                "value": {
+                  "status": false,
+                  "message": "The requested resource was not found.",
+                  "error_code": "RESOURCE_NOT_FOUND",
+                  "error": {
+                    "type": "not_found_error",
+                    "code": "resource_not_found",
+                    "message": "The requested resource was not found.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-resource_not_found",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "The requested resource was not found."
+              }
+            }
+          }
+        }
+      },
+      "MethodNotAllowedException": {
+        "description": "The path exists but does not support this HTTP method.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "method_not_allowed": {
+                "value": {
+                  "status": false,
+                  "message": "This endpoint does not support the HTTP method used.",
+                  "error_code": "METHOD_NOT_ALLOWED",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "code": "method_not_allowed",
+                    "message": "This endpoint does not support the HTTP method used.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-method_not_allowed",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "This endpoint does not support the HTTP method used."
+              }
+            }
+          }
+        },
+        "headers": {
+          "Allow": {
+            "description": "The methods this path supports.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ConflictException": {
+        "description": "The request conflicts with an existing object or a request still in progress.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "idempotency_request_in_progress": {
+                "value": {
+                  "status": false,
+                  "message": "A request with this Idempotency-Key is still being processed. Retry after it completes.",
+                  "error_code": "IDEMPOTENCY_REQUEST_IN_PROGRESS",
+                  "error": {
+                    "type": "idempotency_error",
+                    "code": "idempotency_request_in_progress",
+                    "message": "A request with this Idempotency-Key is still being processed. Retry after it completes.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-idempotency_request_in_progress",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "A request with this Idempotency-Key is still being processed. Retry after it completes."
+              },
+              "duplicate_entry": {
+                "value": {
+                  "status": false,
+                  "message": "A record with these details already exists.",
+                  "error_code": "DUPLICATE_ENTRY",
+                  "error": {
+                    "type": "conflict_error",
+                    "code": "duplicate_entry",
+                    "message": "A record with these details already exists.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-duplicate_entry",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "A record with these details already exists."
+              }
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying. Sent with `idempotency_request_in_progress`.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "ValidationException": {
+        "description": "A parameter is missing or invalid, or the request breaks a business rule.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "validation_failed": {
+                "value": {
+                  "status": false,
+                  "message": "The email field is required.",
+                  "error_code": "VALIDATION_FAILED",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "code": "validation_failed",
+                    "message": "The email field is required.",
+                    "param": "email",
+                    "details": [
+                      {
+                        "field": "email",
+                        "code": "required",
+                        "message": "The email field is required."
+                      }
+                    ],
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-validation_failed",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "errors": {
+                    "email": [
+                      "The email field is required."
+                    ]
+                  }
+                },
+                "summary": "One or more parameters are invalid."
+              },
+              "idempotency_key_reused": {
+                "value": {
+                  "status": false,
+                  "message": "This Idempotency-Key was already used with a different request body. Use a new key for a new request.",
+                  "error_code": "IDEMPOTENCY_KEY_REUSED",
+                  "error": {
+                    "type": "idempotency_error",
+                    "code": "idempotency_key_reused",
+                    "message": "This Idempotency-Key was already used with a different request body. Use a new key for a new request.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-idempotency_key_reused",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "This Idempotency-Key was already used with a different request body. Use a new key for a new request."
+              },
+              "insufficient_balance": {
+                "value": {
+                  "status": false,
+                  "message": "The available balance is not enough for this operation.",
+                  "error_code": "INSUFFICIENT_BALANCE",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "code": "insufficient_balance",
+                    "message": "The available balance is not enough for this operation.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-insufficient_balance",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "The available balance is not enough for this operation."
+              },
+              "invalid_status": {
+                "value": {
+                  "status": false,
+                  "message": "The resource is not in a state that allows this action.",
+                  "error_code": "INVALID_STATUS",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "code": "invalid_status",
+                    "message": "The resource is not in a state that allows this action.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-invalid_status",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "The resource is not in a state that allows this action."
+              },
+              "plan_inactive": {
+                "value": {
+                  "status": false,
+                  "message": "The plan is not active.",
+                  "error_code": "PLAN_INACTIVE",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "code": "plan_inactive",
+                    "message": "The plan is not active.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-plan_inactive",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "The plan is not active."
+              },
+              "subscriber_limit_reached": {
+                "value": {
+                  "status": false,
+                  "message": "The plan has reached its subscriber limit.",
+                  "error_code": "SUBSCRIBER_LIMIT_REACHED",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "code": "subscriber_limit_reached",
+                    "message": "The plan has reached its subscriber limit.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-subscriber_limit_reached",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "The plan has reached its subscriber limit."
+              }
+            }
+          }
+        }
+      },
+      "RateLimitException": {
+        "description": "Too many requests. Wait for the time in Retry-After, then retry.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "rate_limit_exceeded": {
+                "value": {
+                  "status": false,
+                  "message": "Too many requests. Please slow down and retry after the time in the Retry-After header.",
+                  "error_code": "RATE_LIMIT_EXCEEDED",
+                  "error": {
+                    "type": "rate_limit_error",
+                    "code": "rate_limit_exceeded",
+                    "message": "Too many requests. Please slow down and retry after the time in the Retry-After header.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-rate_limit_exceeded",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "Too many requests. Please slow down and retry after the time in the Retry-After header."
+              }
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          "X-RateLimit-Limit": {
+            "description": "Requests allowed per minute.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          "X-RateLimit-Remaining": {
+            "description": "Requests left in the current minute.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          "X-RateLimit-Reset": {
+            "description": "Unix time when the limit resets.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "InternalErrorException": {
+        "description": "Something went wrong on our side.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "internal_error": {
+                "value": {
+                  "status": false,
+                  "message": "Something went wrong on our end. If this keeps happening, contact support with the request_id.",
+                  "error_code": "INTERNAL_ERROR",
+                  "error": {
+                    "type": "api_error",
+                    "code": "internal_error",
+                    "message": "Something went wrong on our end. If this keeps happening, contact support with the request_id.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-internal_error",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "Something went wrong on our end. If this keeps happening, contact support with the request_id."
+              }
+            }
+          }
+        }
+      },
+      "ExternalServiceException": {
+        "description": "A payment provider returned an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "external_service_error": {
+                "value": {
+                  "status": false,
+                  "message": "An upstream service returned an error. Please retry shortly.",
+                  "error_code": "EXTERNAL_SERVICE_ERROR",
+                  "error": {
+                    "type": "provider_error",
+                    "code": "external_service_error",
+                    "message": "An upstream service returned an error. Please retry shortly.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-external_service_error",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "An upstream service returned an error. Please retry shortly."
+              }
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "ServiceUnavailableException": {
+        "description": "The API or payment service is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "examples": {
+              "payment_service_unavailable": {
+                "value": {
+                  "status": false,
+                  "message": "The payment service is temporarily unavailable. Please retry shortly.",
+                  "error_code": "PAYMENT_SERVICE_UNAVAILABLE",
+                  "error": {
+                    "type": "provider_error",
+                    "code": "payment_service_unavailable",
+                    "message": "The payment service is temporarily unavailable. Please retry shortly.",
+                    "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-payment_service_unavailable",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  },
+                  "data": null,
+                  "meta": {
+                    "timestamp": "2026-01-01T00:00:00+00:00",
+                    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+                  }
+                },
+                "summary": "The payment service is temporarily unavailable. Please retry shortly."
+              }
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
             }
           }
         }
