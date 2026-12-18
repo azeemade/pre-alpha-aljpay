@@ -1,5 +1,6 @@
 {
-  "recorded_at": "2026-11-08T21:01:00.805Z",
+  "recorded_at": "2026-12-18T13:18:39.364Z",
+  "api_origin": "https://api.alaje.clocksurewise.com",
   "operations": {
     "listBanks": {
       "request": {
@@ -24,8 +25,8 @@
             }
           ],
           "meta": {
-            "timestamp": "2026-11-08T21:00:24+00:00",
-            "request_id": "4987c3ff-d5ea-443d-9748-1eba410d6c92"
+            "timestamp": "2026-12-18T13:18:08+00:00",
+            "request_id": "26325589-ae55-467c-9fbd-b16f3889baa3"
           }
         }
       }
@@ -33,7 +34,7 @@
     "createCustomer": {
       "request": {
         "body": {
-          "email": "ada.okafor+mw8bgi0y@example.com",
+          "email": "ada.okafor+mxt0k4j0@example.com",
           "first_name": "Ada",
           "last_name": "Okafor",
           "phone": "+2348031234567",
@@ -47,8 +48,8 @@
           "status": true,
           "message": "Customer created.",
           "data": {
-            "id": "cus_bo3mridxoahr",
-            "email": "ada.okafor+mw8bgi0y@example.com",
+            "id": "cus_yhswgg1glkwx",
+            "email": "ada.okafor+mxt0k4j0@example.com",
             "first_name": "Ada",
             "last_name": "Okafor",
             "full_name": "Ada Okafor",
@@ -56,11 +57,11 @@
             "is_blacklisted": false,
             "total_transactions": 0,
             "total_spent": 0,
-            "created_at": "2026-11-08T21:00:24+00:00"
+            "created_at": "2026-12-18T13:18:09+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:24+00:00",
-            "request_id": "87553761-c72e-4e12-bc90-860510a5063b"
+            "timestamp": "2026-12-18T13:18:09+00:00",
+            "request_id": "07e286df-6406-4fdc-b0b9-49886313f0ec"
           }
         },
         "422": {
@@ -85,12 +86,12 @@
               }
             ],
             "doc_url": "https://api.alaje.clocksurewise.com/docs/api/v1#error-validation_failed",
-            "request_id": "07867f5b-76b5-4d7d-b542-6bfcbd1137ea"
+            "request_id": "505f15f7-58a6-41c9-a654-a4ba12a2336c"
           },
           "data": null,
           "meta": {
-            "timestamp": "2026-11-08T21:00:25+00:00",
-            "request_id": "07867f5b-76b5-4d7d-b542-6bfcbd1137ea"
+            "timestamp": "2026-12-18T13:18:10+00:00",
+            "request_id": "505f15f7-58a6-41c9-a654-a4ba12a2336c"
           },
           "errors": {
             "email": [
@@ -114,8 +115,8 @@
           "status": true,
           "message": "Customer retrieved.",
           "data": {
-            "id": "cus_bo3mridxoahr",
-            "email": "ada.okafor+mw8bgi0y@example.com",
+            "id": "cus_yhswgg1glkwx",
+            "email": "ada.okafor+mxt0k4j0@example.com",
             "first_name": "Ada",
             "last_name": "Okafor",
             "full_name": "Ada Okafor",
@@ -123,11 +124,11 @@
             "is_blacklisted": false,
             "total_transactions": 0,
             "total_spent": 0,
-            "created_at": "2026-11-08T21:00:24+00:00"
+            "created_at": "2026-12-18T13:18:09+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:26+00:00",
-            "request_id": "f264cbf0-a353-449b-aaff-8f4609b60762"
+            "timestamp": "2026-12-18T13:18:10+00:00",
+            "request_id": "0c4117d6-a9f5-4ee1-bd46-85ce2e841847"
           }
         },
         "404": {
@@ -139,17 +140,12 @@
             "code": "resource_not_found",
             "message": "Customer not found.",
             "doc_url": "https://api.alaje.clocksurewise.com/docs/api/v1#error-resource_not_found",
-            "request_id": "64780a45-821a-49a3-8841-6f1e11301e2d",
-            "debug": {
-              "exception": "App\\Exceptions\\NotFoundException",
-              "message": "Customer not found.",
-              "file": "/var/www/vhosts/clocksurewise.com/api.alaje.clocksurewise.com/app/Services/Customer/CustomerService.php:47"
-            }
+            "request_id": "7dc7320d-19aa-467f-8762-cf1a2e8e6a21"
           },
           "data": null,
           "meta": {
-            "timestamp": "2026-11-08T21:00:26+00:00",
-            "request_id": "64780a45-821a-49a3-8841-6f1e11301e2d"
+            "timestamp": "2026-12-18T13:18:11+00:00",
+            "request_id": "7dc7320d-19aa-467f-8762-cf1a2e8e6a21"
           }
         }
       }
@@ -157,7 +153,7 @@
     "updateCustomer": {
       "request": {
         "pathParams": {
-          "id": "cus_bo3mridxoahr"
+          "id": "cus_yhswgg1glkwx"
         },
         "body": {
           "phone": "+2348039876543"
@@ -168,8 +164,8 @@
           "status": true,
           "message": "Customer updated.",
           "data": {
-            "id": "cus_bo3mridxoahr",
-            "email": "ada.okafor+mw8bgi0y@example.com",
+            "id": "cus_yhswgg1glkwx",
+            "email": "ada.okafor+mxt0k4j0@example.com",
             "first_name": "Ada",
             "last_name": "Okafor",
             "full_name": "Ada Okafor",
@@ -177,11 +173,11 @@
             "is_blacklisted": false,
             "total_transactions": 0,
             "total_spent": 0,
-            "created_at": "2026-11-08T21:00:24+00:00"
+            "created_at": "2026-12-18T13:18:09+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:27+00:00",
-            "request_id": "dc195a38-3f6a-49f5-9991-554d945bcfe4"
+            "timestamp": "2026-12-18T13:18:11+00:00",
+            "request_id": "9cb92f5c-dfc2-4f16-b5b0-b04af1a2865b"
           }
         }
       }
@@ -198,6 +194,18 @@
           "message": "Customers Retrieved.",
           "data": [
             {
+              "id": "cus_yhswgg1glkwx",
+              "email": "ada.okafor+mxt0k4j0@example.com",
+              "first_name": "Ada",
+              "last_name": "Okafor",
+              "full_name": "Ada Okafor",
+              "phone": "+2348039876543",
+              "is_blacklisted": false,
+              "total_transactions": 0,
+              "total_spent": 0,
+              "created_at": "2026-12-18T13:18:09+00:00"
+            },
+            {
               "id": "cus_bo3mridxoahr",
               "email": "ada.okafor+mw8bgi0y@example.com",
               "first_name": "Ada",
@@ -208,18 +216,6 @@
               "total_transactions": 0,
               "total_spent": 0,
               "created_at": "2026-11-08T21:00:24+00:00"
-            },
-            {
-              "id": "cus_pvzydu4wuesm",
-              "email": "ada.okafor+mw8aemvw@example.com",
-              "first_name": "Ada",
-              "last_name": "Okafor",
-              "full_name": "Ada Okafor",
-              "phone": "+2348039876543",
-              "is_blacklisted": false,
-              "total_transactions": 0,
-              "total_spent": 0,
-              "created_at": "2026-11-08T20:31:04+00:00"
             }
           ],
           "meta": {
@@ -245,10 +241,10 @@
             ],
             "path": "https://api.alaje.clocksurewise.com/api/v1/customers",
             "per_page": 20,
-            "to": 6,
-            "total": 6,
-            "timestamp": "2026-11-08T21:00:27+00:00",
-            "request_id": "bf93a1e9-e744-4fb2-b78b-450dd65bef9b"
+            "to": 7,
+            "total": 7,
+            "timestamp": "2026-12-18T13:18:12+00:00",
+            "request_id": "7cf9dde1-bd39-4f1c-aae3-497d1f380ef7"
           }
         }
       }
@@ -458,8 +454,8 @@
     "createSubscription": {
       "request": {
         "body": {
-          "price_id": "price_exkxlgjx6av4",
-          "customer_id": "cus_bo3mridxoahr",
+          "price_id": "price_0oivzeub0uas",
+          "customer_id": "cus_yhswgg1glkwx",
           "quantity": 3,
           "free_trial": true
         }
@@ -469,23 +465,23 @@
           "status": true,
           "message": "Subscription created.",
           "data": {
-            "id": "sub_rtj9lmiwv2rf",
+            "id": "sub_4ngrq21c1kdw",
             "status": "trial",
             "quantity": 3,
             "amount": 1500000,
             "currency": "NGN",
-            "started_at": "2026-11-08T21:00:39+00:00",
-            "trial_ends_at": "2026-11-22T21:00:39+00:00",
-            "current_period_start": "2026-11-08T21:00:39+00:00",
-            "current_period_end": "2026-11-22T21:00:39+00:00",
-            "next_billing_date": "2026-11-22T21:00:39+00:00",
+            "started_at": "2026-12-18T13:18:21+00:00",
+            "trial_ends_at": "2027-01-01T13:18:21+00:00",
+            "current_period_start": "2026-12-18T13:18:21+00:00",
+            "current_period_end": "2027-01-01T13:18:21+00:00",
+            "next_billing_date": "2027-01-01T13:18:21+00:00",
             "cancel_at_period_end": false,
             "cancelled_at": null,
             "cancel_reason": null,
             "failed_payment_count": 0,
             "price": {
-              "id": "price_exkxlgjx6av4",
-              "product_id": "prod_wylafs9oetfk",
+              "id": "price_0oivzeub0uas",
+              "product_id": "prod_tzxyttjydrzi",
               "nickname": "Monthly",
               "type": "recurring",
               "amount": 500000,
@@ -496,14 +492,14 @@
               "metadata": {
                 "subscriber_limit": 500
               },
-              "created_at": "2026-11-08T21:00:32+00:00"
+              "created_at": "2026-12-18T13:18:16+00:00"
             },
             "product": {
-              "id": "prod_wylafs9oetfk",
+              "id": "prod_tzxyttjydrzi",
               "name": "Pro plan"
             },
             "plan": {
-              "id": "price_exkxlgjx6av4",
+              "id": "price_0oivzeub0uas",
               "name": "Pro plan",
               "description": "Everything in Pro, billed every month.",
               "amount": 500000,
@@ -516,13 +512,13 @@
               "metadata": {
                 "subscriber_limit": 500
               },
-              "product_id": "prod_wylafs9oetfk",
-              "created_at": "2026-11-08T21:00:32+00:00"
+              "product_id": "prod_tzxyttjydrzi",
+              "created_at": "2026-12-18T13:18:16+00:00"
             },
             "payment_method": null,
             "customer": {
-              "id": "cus_bo3mridxoahr",
-              "email": "ada.okafor+mw8bgi0y@example.com",
+              "id": "cus_yhswgg1glkwx",
+              "email": "ada.okafor+mxt0k4j0@example.com",
               "first_name": "Ada",
               "last_name": "Okafor",
               "full_name": "Ada Okafor",
@@ -530,14 +526,14 @@
               "is_blacklisted": false,
               "total_transactions": 0,
               "total_spent": 0,
-              "created_at": "2026-11-08T21:00:24+00:00"
+              "created_at": "2026-12-18T13:18:09+00:00"
             },
             "metadata": null,
-            "created_at": "2026-11-08T21:00:39+00:00"
+            "created_at": "2026-12-18T13:18:21+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:39+00:00",
-            "request_id": "6c18905b-d15e-4481-bf41-06c1d20c44bd"
+            "timestamp": "2026-12-18T13:18:21+00:00",
+            "request_id": "f8d6cc7e-b7a6-4c44-b174-2eb93b88b570"
           }
         }
       }
@@ -545,7 +541,7 @@
     "retrieveSubscription": {
       "request": {
         "pathParams": {
-          "id": "sub_rtj9lmiwv2rf"
+          "id": "sub_4ngrq21c1kdw"
         }
       },
       "responses": {
@@ -553,23 +549,23 @@
           "status": true,
           "message": "Subscription retrieved.",
           "data": {
-            "id": "sub_rtj9lmiwv2rf",
+            "id": "sub_4ngrq21c1kdw",
             "status": "trial",
             "quantity": 3,
             "amount": 1500000,
             "currency": "NGN",
-            "started_at": "2026-11-08T21:00:39+00:00",
-            "trial_ends_at": "2026-11-22T21:00:39+00:00",
-            "current_period_start": "2026-11-08T21:00:39+00:00",
-            "current_period_end": "2026-11-22T21:00:39+00:00",
-            "next_billing_date": "2026-11-22T21:00:39+00:00",
+            "started_at": "2026-12-18T13:18:21+00:00",
+            "trial_ends_at": "2027-01-01T13:18:21+00:00",
+            "current_period_start": "2026-12-18T13:18:21+00:00",
+            "current_period_end": "2027-01-01T13:18:21+00:00",
+            "next_billing_date": "2027-01-01T13:18:21+00:00",
             "cancel_at_period_end": false,
             "cancelled_at": null,
             "cancel_reason": null,
             "failed_payment_count": 0,
             "price": {
-              "id": "price_exkxlgjx6av4",
-              "product_id": "prod_wylafs9oetfk",
+              "id": "price_0oivzeub0uas",
+              "product_id": "prod_tzxyttjydrzi",
               "nickname": "Monthly",
               "type": "recurring",
               "amount": 500000,
@@ -580,14 +576,14 @@
               "metadata": {
                 "subscriber_limit": 500
               },
-              "created_at": "2026-11-08T21:00:32+00:00"
+              "created_at": "2026-12-18T13:18:16+00:00"
             },
             "product": {
-              "id": "prod_wylafs9oetfk",
+              "id": "prod_tzxyttjydrzi",
               "name": "Pro plan"
             },
             "plan": {
-              "id": "price_exkxlgjx6av4",
+              "id": "price_0oivzeub0uas",
               "name": "Pro plan",
               "description": "Everything in Pro, billed every month.",
               "amount": 500000,
@@ -600,13 +596,13 @@
               "metadata": {
                 "subscriber_limit": 500
               },
-              "product_id": "prod_wylafs9oetfk",
-              "created_at": "2026-11-08T21:00:32+00:00"
+              "product_id": "prod_tzxyttjydrzi",
+              "created_at": "2026-12-18T13:18:16+00:00"
             },
             "payment_method": null,
             "customer": {
-              "id": "cus_bo3mridxoahr",
-              "email": "ada.okafor+mw8bgi0y@example.com",
+              "id": "cus_yhswgg1glkwx",
+              "email": "ada.okafor+mxt0k4j0@example.com",
               "first_name": "Ada",
               "last_name": "Okafor",
               "full_name": "Ada Okafor",
@@ -614,14 +610,14 @@
               "is_blacklisted": false,
               "total_transactions": 0,
               "total_spent": 0,
-              "created_at": "2026-11-08T21:00:24+00:00"
+              "created_at": "2026-12-18T13:18:09+00:00"
             },
             "metadata": null,
-            "created_at": "2026-11-08T21:00:39+00:00"
+            "created_at": "2026-12-18T13:18:21+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:39+00:00",
-            "request_id": "c223a97c-dc9c-454c-a26d-bb7eaa4b35c0"
+            "timestamp": "2026-12-18T13:18:21+00:00",
+            "request_id": "9fdfcadd-6f90-433d-a93a-83b2c34da093"
           }
         }
       }
@@ -638,6 +634,90 @@
           "message": "Subscriptions Retrieved.",
           "data": [
             {
+              "id": "sub_4ngrq21c1kdw",
+              "status": "trial",
+              "quantity": 3,
+              "amount": 1500000,
+              "currency": "NGN",
+              "started_at": "2026-12-18T13:18:21+00:00",
+              "trial_ends_at": "2027-01-01T13:18:21+00:00",
+              "current_period_start": "2026-12-18T13:18:21+00:00",
+              "current_period_end": "2027-01-01T13:18:21+00:00",
+              "next_billing_date": "2027-01-01T13:18:21+00:00",
+              "cancel_at_period_end": false,
+              "cancelled_at": null,
+              "cancel_reason": null,
+              "failed_payment_count": 0,
+              "pending_change": {
+                "price": {
+                  "id": "price_pgz2rxbxpezn",
+                  "product_id": "prod_tzxyttjydrzi",
+                  "nickname": "Yearly (save 2 months)",
+                  "type": "recurring",
+                  "amount": 5000000,
+                  "currency": "NGN",
+                  "interval": "annually",
+                  "trial_period_days": 0,
+                  "is_active": true,
+                  "metadata": null,
+                  "created_at": "2026-12-18T13:18:18+00:00"
+                },
+                "quantity": 5,
+                "effective_at": "2027-01-01T13:18:21+00:00"
+              },
+              "price": {
+                "id": "price_0oivzeub0uas",
+                "product_id": "prod_tzxyttjydrzi",
+                "nickname": "Monthly",
+                "type": "recurring",
+                "amount": 500000,
+                "currency": "NGN",
+                "interval": "monthly",
+                "trial_period_days": 14,
+                "is_active": true,
+                "metadata": {
+                  "subscriber_limit": 500
+                },
+                "created_at": "2026-12-18T13:18:16+00:00"
+              },
+              "product": {
+                "id": "prod_tzxyttjydrzi",
+                "name": "Pro plan"
+              },
+              "plan": {
+                "id": "price_0oivzeub0uas",
+                "name": "Pro plan",
+                "description": "Everything in Pro, billed every month.",
+                "amount": 500000,
+                "revenue": 1500000,
+                "currency": "NGN",
+                "interval": "monthly",
+                "trial_period_days": 14,
+                "is_active": true,
+                "is_draft": false,
+                "metadata": {
+                  "subscriber_limit": 500
+                },
+                "product_id": "prod_tzxyttjydrzi",
+                "created_at": "2026-12-18T13:18:16+00:00"
+              },
+              "payment_method": null,
+              "customer": {
+                "id": "cus_yhswgg1glkwx",
+                "email": "ada.okafor+mxt0k4j0@example.com",
+                "first_name": "Ada",
+                "last_name": "Okafor",
+                "full_name": "Ada Okafor",
+                "phone": "+2348039876543",
+                "is_blacklisted": false,
+                "total_transactions": 0,
+                "total_spent": 0,
+                "created_at": "2026-12-18T13:18:09+00:00"
+              },
+              "metadata": null,
+              "created_at": "2026-12-18T13:18:21+00:00"
+            },
+            {
               "id": "sub_rtj9lmiwv2rf",
               "status": "trial",
               "quantity": 3,
@@ -648,7 +728,7 @@
               "current_period_start": "2026-11-08T21:00:39+00:00",
               "current_period_end": "2026-11-22T21:00:39+00:00",
               "next_billing_date": "2026-11-22T21:00:39+00:00",
-              "cancel_at_period_end": false,
+              "cancel_at_period_end": true,
               "cancelled_at": null,
               "cancel_reason": null,
               "failed_payment_count": 0,
@@ -718,100 +798,16 @@
                 "total_spent": 0,
                 "created_at": "2026-11-08T21:00:24+00:00"
               },
-              "metadata": null,
-              "created_at": "2026-11-08T21:00:39+00:00"
-            },
-            {
-              "id": "sub_3q9jid4hzvs1",
-              "status": "trial",
-              "quantity": 3,
-              "amount": 1500000,
-              "currency": "NGN",
-              "started_at": "2026-11-08T20:31:22+00:00",
-              "trial_ends_at": "2026-11-22T20:31:22+00:00",
-              "current_period_start": "2026-11-08T20:31:22+00:00",
-              "current_period_end": "2026-11-22T20:31:22+00:00",
-              "next_billing_date": "2026-11-22T20:31:22+00:00",
-              "cancel_at_period_end": true,
-              "cancelled_at": null,
-              "cancel_reason": null,
-              "failed_payment_count": 0,
-              "pending_change": {
-                "price": {
-                  "id": "price_xskffhizy79f",
-                  "product_id": "prod_9kgeqja7sou9",
-                  "nickname": "Yearly (save 2 months)",
-                  "type": "recurring",
-                  "amount": 5000000,
-                  "currency": "NGN",
-                  "interval": "annually",
-                  "trial_period_days": 0,
-                  "is_active": true,
-                  "metadata": null,
-                  "created_at": "2026-11-08T20:31:17+00:00"
-                },
-                "quantity": 5,
-                "effective_at": "2026-11-22T20:31:22+00:00"
-              },
-              "price": {
-                "id": "price_nvgfknojo3qc",
-                "product_id": "prod_9kgeqja7sou9",
-                "nickname": "Monthly",
-                "type": "recurring",
-                "amount": 500000,
-                "currency": "NGN",
-                "interval": "monthly",
-                "trial_period_days": 14,
-                "is_active": true,
-                "metadata": {
-                  "subscriber_limit": 500
-                },
-                "created_at": "2026-11-08T20:31:14+00:00"
-              },
-              "product": {
-                "id": "prod_9kgeqja7sou9",
-                "name": "Pro plan"
-              },
-              "plan": {
-                "id": "price_nvgfknojo3qc",
-                "name": "Pro plan",
-                "description": "Everything in Pro, billed every month.",
-                "amount": 500000,
-                "revenue": 1500000,
-                "currency": "NGN",
-                "interval": "monthly",
-                "trial_period_days": 14,
-                "is_active": true,
-                "is_draft": false,
-                "metadata": {
-                  "subscriber_limit": 500
-                },
-                "product_id": "prod_9kgeqja7sou9",
-                "created_at": "2026-11-08T20:31:14+00:00"
-              },
-              "payment_method": null,
-              "customer": {
-                "id": "cus_pvzydu4wuesm",
-                "email": "ada.okafor+mw8aemvw@example.com",
-                "first_name": "Ada",
-                "last_name": "Okafor",
-                "full_name": "Ada Okafor",
-                "phone": "+2348039876543",
-                "is_blacklisted": false,
-                "total_transactions": 0,
-                "total_spent": 0,
-                "created_at": "2026-11-08T20:31:04+00:00"
-              },
               "metadata": {
                 "cancel_reason": "Customer asked to cancel"
               },
-              "created_at": "2026-11-08T20:31:22+00:00"
+              "created_at": "2026-11-08T21:00:39+00:00"
             }
           ],
           "meta": {
             "current_page": 1,
             "from": 1,
-            "last_page": 2,
+            "last_page": 3,
             "links": [
               {
                 "url": null,
@@ -829,6 +825,11 @@
                 "active": false
               },
               {
+                "url": "https://api.alaje.clocksurewise.com/api/v1/subscriptions?page=3",
+                "label": "3",
+                "active": false
+              },
+              {
                 "url": "https://api.alaje.clocksurewise.com/api/v1/subscriptions?page=2",
                 "label": "Next &raquo;",
                 "active": false
@@ -837,9 +838,9 @@
             "path": "https://api.alaje.clocksurewise.com/api/v1/subscriptions",
             "per_page": 2,
             "to": 2,
-            "total": 4,
-            "timestamp": "2026-11-08T21:00:41+00:00",
-            "request_id": "7c98f9c7-95ea-49ae-8252-607ebc6fc68c"
+            "total": 5,
+            "timestamp": "2026-12-18T13:18:23+00:00",
+            "request_id": "8f23da0c-3119-4642-8efb-7b7d1c4e4a5d"
           }
         }
       }
@@ -847,7 +848,7 @@
     "cancelSubscription": {
       "request": {
         "pathParams": {
-          "id": "sub_rtj9lmiwv2rf"
+          "id": "sub_4ngrq21c1kdw"
         },
         "body": {
           "at_period_end": true,
@@ -859,24 +860,24 @@
           "status": true,
           "message": "Subscription cancelled.",
           "data": {
-            "id": "sub_rtj9lmiwv2rf",
+            "id": "sub_4ngrq21c1kdw",
             "status": "trial",
             "quantity": 3,
             "amount": 1500000,
             "currency": "NGN",
-            "started_at": "2026-11-08T21:00:39+00:00",
-            "trial_ends_at": "2026-11-22T21:00:39+00:00",
-            "current_period_start": "2026-11-08T21:00:39+00:00",
-            "current_period_end": "2026-11-22T21:00:39+00:00",
-            "next_billing_date": "2026-11-22T21:00:39+00:00",
+            "started_at": "2026-12-18T13:18:21+00:00",
+            "trial_ends_at": "2027-01-01T13:18:21+00:00",
+            "current_period_start": "2026-12-18T13:18:21+00:00",
+            "current_period_end": "2027-01-01T13:18:21+00:00",
+            "next_billing_date": "2027-01-01T13:18:21+00:00",
             "cancel_at_period_end": true,
             "cancelled_at": null,
             "cancel_reason": null,
             "failed_payment_count": 0,
             "pending_change": {
               "price": {
-                "id": "price_0ggk5pciejtj",
-                "product_id": "prod_wylafs9oetfk",
+                "id": "price_pgz2rxbxpezn",
+                "product_id": "prod_tzxyttjydrzi",
                 "nickname": "Yearly (save 2 months)",
                 "type": "recurring",
                 "amount": 5000000,
@@ -885,14 +886,14 @@
                 "trial_period_days": 0,
                 "is_active": true,
                 "metadata": null,
-                "created_at": "2026-11-08T21:00:36+00:00"
+                "created_at": "2026-12-18T13:18:18+00:00"
               },
               "quantity": 5,
-              "effective_at": "2026-11-22T21:00:39+00:00"
+              "effective_at": "2027-01-01T13:18:21+00:00"
             },
             "price": {
-              "id": "price_exkxlgjx6av4",
-              "product_id": "prod_wylafs9oetfk",
+              "id": "price_0oivzeub0uas",
+              "product_id": "prod_tzxyttjydrzi",
               "nickname": "Monthly",
               "type": "recurring",
               "amount": 500000,
@@ -903,14 +904,14 @@
               "metadata": {
                 "subscriber_limit": 500
               },
-              "created_at": "2026-11-08T21:00:32+00:00"
+              "created_at": "2026-12-18T13:18:16+00:00"
             },
             "product": {
-              "id": "prod_wylafs9oetfk",
+              "id": "prod_tzxyttjydrzi",
               "name": "Pro plan"
             },
             "plan": {
-              "id": "price_exkxlgjx6av4",
+              "id": "price_0oivzeub0uas",
               "name": "Pro plan",
               "description": "Everything in Pro, billed every month.",
               "amount": 500000,
@@ -923,13 +924,13 @@
               "metadata": {
                 "subscriber_limit": 500
               },
-              "product_id": "prod_wylafs9oetfk",
-              "created_at": "2026-11-08T21:00:32+00:00"
+              "product_id": "prod_tzxyttjydrzi",
+              "created_at": "2026-12-18T13:18:16+00:00"
             },
             "payment_method": null,
             "customer": {
-              "id": "cus_bo3mridxoahr",
-              "email": "ada.okafor+mw8bgi0y@example.com",
+              "id": "cus_yhswgg1glkwx",
+              "email": "ada.okafor+mxt0k4j0@example.com",
               "first_name": "Ada",
               "last_name": "Okafor",
               "full_name": "Ada Okafor",
@@ -937,16 +938,16 @@
               "is_blacklisted": false,
               "total_transactions": 0,
               "total_spent": 0,
-              "created_at": "2026-11-08T21:00:24+00:00"
+              "created_at": "2026-12-18T13:18:09+00:00"
             },
             "metadata": {
               "cancel_reason": "Customer asked to cancel"
             },
-            "created_at": "2026-11-08T21:00:39+00:00"
+            "created_at": "2026-12-18T13:18:21+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:41+00:00",
-            "request_id": "10c95b12-945e-4bbb-ac1b-4a121141a940"
+            "timestamp": "2026-12-18T13:18:23+00:00",
+            "request_id": "721a4a17-db39-4ef7-9e36-1875fcc6e6b7"
           }
         }
       }
@@ -955,7 +956,7 @@
       "request": {
         "body": {
           "amount": 30000,
-          "email": "ada.okafor+mw8bgi0y@example.com",
+          "email": "ada.okafor+mxt0k4j0@example.com",
           "channel": [
             "card",
             "bank_transfer"
@@ -965,19 +966,19 @@
             "order_id": "ORD-1001"
           }
         },
-        "idempotencyKey": "order-mw8bgi0y"
+        "idempotencyKey": "order-mxt0k4j0"
       },
       "responses": {
         "201": {
           "status": true,
           "message": "Transaction initialized.",
           "data": {
-            "reference": "ALJ_4QZBH_djp",
-            "checkout_url": "https://api.alaje.clocksurewise.com/jhOErYuQrHWo"
+            "reference": "ALJ_FDB7R_djp",
+            "checkout_url": "https://api.alaje.clocksurewise.com/GXuGnO2RXkkn"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:42+00:00",
-            "request_id": "ece016c6-6ea3-4d8b-b869-08b0293484b7"
+            "timestamp": "2026-12-18T13:18:23+00:00",
+            "request_id": "b67996f3-ef0d-4da1-9f43-14d566fe6d16"
           }
         },
         "422": {
@@ -1002,12 +1003,12 @@
               }
             ],
             "doc_url": "https://api.alaje.clocksurewise.com/docs/api/v1#error-validation_failed",
-            "request_id": "640a34a8-e26e-428c-ad16-0b18bee38ba7"
+            "request_id": "bf7b1ffa-91d0-4330-af4b-d7bcc271c4c3"
           },
           "data": null,
           "meta": {
-            "timestamp": "2026-11-08T21:00:42+00:00",
-            "request_id": "640a34a8-e26e-428c-ad16-0b18bee38ba7"
+            "timestamp": "2026-12-18T13:18:24+00:00",
+            "request_id": "bf7b1ffa-91d0-4330-af4b-d7bcc271c4c3"
           },
           "errors": {
             "amount": [
@@ -1023,7 +1024,7 @@
     "verifyTransaction": {
       "request": {
         "pathParams": {
-          "reference": "ALJ_4QZBH_djp"
+          "reference": "ALJ_FDB7R_djp"
         }
       },
       "responses": {
@@ -1032,7 +1033,7 @@
           "message": "Transaction verified.",
           "data": {
             "status": "pending",
-            "reference": "ALJ_4QZBH_djp",
+            "reference": "ALJ_FDB7R_djp",
             "amount": 30000,
             "currency": "NGN",
             "paid_at": null,
@@ -1040,7 +1041,7 @@
             "gateway": "alaje",
             "card_token": null,
             "customer": {
-              "email": "ada.okafor+mw8bgi0y@example.com",
+              "email": "ada.okafor+mxt0k4j0@example.com",
               "name": "Ada Okafor"
             },
             "metadata": {
@@ -1048,8 +1049,8 @@
             }
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:43+00:00",
-            "request_id": "d26f8d8c-3b61-4663-8d88-00b195a88492"
+            "timestamp": "2026-12-18T13:18:24+00:00",
+            "request_id": "d61ffc98-9c56-49bd-9458-b0ac214e9be0"
           }
         }
       }
@@ -1066,8 +1067,8 @@
           "message": "Transactions Retrieved.",
           "data": [
             {
-              "id": "txn_yob1snpiwdxk",
-              "reference": "ALJ_4QZBH_djp",
+              "id": "txn_99fmekd5pfxr",
+              "reference": "ALJ_FDB7R_djp",
               "gateway_reference": null,
               "amount": 30000,
               "fee": 0,
@@ -1078,8 +1079,8 @@
               "channel": "card",
               "gateway": "alaje",
               "customer": {
-                "id": "cus_bo3mridxoahr",
-                "email": "ada.okafor+mw8bgi0y@example.com",
+                "id": "cus_yhswgg1glkwx",
+                "email": "ada.okafor+mxt0k4j0@example.com",
                 "name": null
               },
               "description": null,
@@ -1094,24 +1095,24 @@
                     "card",
                     "bank_transfer"
                   ],
-                  "access_code": "jhOErYuQrHWo",
+                  "access_code": "GXuGnO2RXkkn",
                   "save_card": null
                 },
-                "ip_address": "102.89.46.171",
+                "ip_address": "102.89.32.19",
                 "user_agent": "node"
               },
               "paid_at": null,
-              "created_at": "2026-11-08T21:00:42+00:00"
+              "created_at": "2026-12-18T13:18:23+00:00"
             },
             {
-              "id": "txn_jnouwiczb4a0",
-              "reference": "PO_6IBDI1LBUZIFTYK4_djp",
-              "gateway_reference": null,
-              "amount": 15000,
+              "id": "txn_gv56hxdkh7pp",
+              "reference": "PO_XUYEBNGOFOVCEZZY_djp",
+              "gateway_reference": "MPO-794637EFB7A897AE",
+              "amount": 10000,
               "fee": 0,
-              "net_amount": 15000,
+              "net_amount": 10000,
               "currency": "NGN",
-              "status": "pending",
+              "status": "successful",
               "type": "debit",
               "channel": "bank_transfer",
               "gateway": "alaje",
@@ -1122,18 +1123,18 @@
               },
               "description": null,
               "metadata": {
-                "payout_reference": "payroll-mw8aemvw-001",
-                "ip_address": "102.89.23.160",
-                "user_agent": "node"
+                "payout_reference": "inv-2041-mw8bgioop",
+                "ip_address": "102.89.46.171",
+                "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.145.2 Chrome/150.0.7871.250 Electron/43.8.3 Safari/537.36"
               },
-              "paid_at": null,
-              "created_at": "2026-11-08T20:31:43+00:00"
+              "paid_at": "2026-11-08T21:02:32+00:00",
+              "created_at": "2026-11-08T21:02:26+00:00"
             }
           ],
           "meta": {
             "current_page": 1,
             "from": 1,
-            "last_page": 1,
+            "last_page": 2,
             "links": [
               {
                 "url": null,
@@ -1146,17 +1147,22 @@
                 "active": true
               },
               {
-                "url": null,
+                "url": "https://api.alaje.clocksurewise.com/api/v1/transactions?page=2",
+                "label": "2",
+                "active": false
+              },
+              {
+                "url": "https://api.alaje.clocksurewise.com/api/v1/transactions?page=2",
                 "label": "Next &raquo;",
                 "active": false
               }
             ],
             "path": "https://api.alaje.clocksurewise.com/api/v1/transactions",
             "per_page": 20,
-            "to": 15,
-            "total": 15,
-            "timestamp": "2026-11-08T21:00:44+00:00",
-            "request_id": "e3ae93c4-9185-4b81-be0d-ff9b5a3c2a54"
+            "to": 20,
+            "total": 21,
+            "timestamp": "2026-12-18T13:18:25+00:00",
+            "request_id": "833aadd5-2761-4386-b717-a3987a3c2b0d"
           }
         }
       }
@@ -1164,7 +1170,7 @@
     "retrieveTransaction": {
       "request": {
         "pathParams": {
-          "id": "txn_yob1snpiwdxk"
+          "id": "txn_99fmekd5pfxr"
         }
       },
       "responses": {
@@ -1172,8 +1178,8 @@
           "status": true,
           "message": "Transaction retrieved.",
           "data": {
-            "id": "txn_yob1snpiwdxk",
-            "reference": "ALJ_4QZBH_djp",
+            "id": "txn_99fmekd5pfxr",
+            "reference": "ALJ_FDB7R_djp",
             "gateway_reference": null,
             "amount": 30000,
             "fee": 0,
@@ -1184,8 +1190,8 @@
             "channel": "card",
             "gateway": "alaje",
             "customer": {
-              "id": "cus_bo3mridxoahr",
-              "email": "ada.okafor+mw8bgi0y@example.com",
+              "id": "cus_yhswgg1glkwx",
+              "email": "ada.okafor+mxt0k4j0@example.com",
               "name": null
             },
             "description": null,
@@ -1200,16 +1206,16 @@
                   "card",
                   "bank_transfer"
                 ],
-                "access_code": "jhOErYuQrHWo",
+                "access_code": "GXuGnO2RXkkn",
                 "save_card": null
               },
-              "ip_address": "102.89.46.171",
+              "ip_address": "102.89.32.19",
               "user_agent": "node"
             },
             "paid_at": null,
-            "created_at": "2026-11-08T21:00:42+00:00",
+            "created_at": "2026-12-18T13:18:23+00:00",
             "refund_status": null,
-            "ip_address": "102.89.46.171",
+            "ip_address": "102.89.32.19",
             "card_type": null,
             "card_last_four": null,
             "bank_name": "Alaje Test Bank",
@@ -1218,23 +1224,23 @@
               {
                 "label": "Transaction Created",
                 "value": "successful",
-                "timestamp": "2026-11-08T21:00:42+00:00"
+                "timestamp": "2026-12-18T13:18:23+00:00"
               },
               {
                 "label": "Transaction Processing",
                 "value": "successful",
-                "timestamp": "2026-11-08T21:00:42+00:00"
+                "timestamp": "2026-12-18T13:18:23+00:00"
               },
               {
                 "label": "Transaction Failed",
                 "value": "failed",
-                "timestamp": "2026-11-08T21:00:42+00:00"
+                "timestamp": "2026-12-18T13:18:23+00:00"
               }
             ]
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:44+00:00",
-            "request_id": "82e56644-5ceb-449e-a622-d6172d3229b4"
+            "timestamp": "2026-12-18T13:18:25+00:00",
+            "request_id": "cc365f72-f873-48bb-ab31-52e941198f4e"
           }
         }
       }
@@ -1243,8 +1249,8 @@
       "request": {
         "body": {
           "account_name": "Ada Okafor",
-          "customer_id": "cus_bo3mridxoahr",
-          "reference": "wallet-ada-mw8bgi0y"
+          "customer_id": "cus_yhswgg1glkwx",
+          "reference": "wallet-ada-mxt0k4j0"
         }
       },
       "responses": {
@@ -1252,22 +1258,22 @@
           "status": true,
           "message": "Merchant virtual account created.",
           "data": {
-            "id": "mva_2cak9drevqth",
-            "reference": "wallet-ada-mw8bgi0y",
-            "account_number": "9931539542",
+            "id": "mva_uaxiq9fcix7l",
+            "reference": "wallet-ada-mxt0k4j0",
+            "account_number": "9945851540",
             "account_name": "Ada Okafor",
             "environment": "test",
             "customer": {
-              "id": "cus_bo3mridxoahr",
-              "email": "ada.okafor+mw8bgi0y@example.com",
+              "id": "cus_yhswgg1glkwx",
+              "email": "ada.okafor+mxt0k4j0@example.com",
               "name": "Ada Okafor"
             },
             "currency": "NGN",
-            "created_at": "2026-11-08T21:00:28+00:00"
+            "created_at": "2026-12-18T13:18:13+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:28+00:00",
-            "request_id": "365c84f1-1d42-41cd-abed-7c7c93c64582"
+            "timestamp": "2026-12-18T13:18:13+00:00",
+            "request_id": "af19f32c-4e56-4c92-a06c-04956e0aed60"
           }
         }
       }
@@ -1275,7 +1281,7 @@
     "retrieveVirtualAccount": {
       "request": {
         "pathParams": {
-          "id": "mva_2cak9drevqth"
+          "id": "mva_uaxiq9fcix7l"
         }
       },
       "responses": {
@@ -1283,22 +1289,22 @@
           "status": true,
           "message": "Merchant virtual account retrieved.",
           "data": {
-            "id": "mva_2cak9drevqth",
-            "reference": "wallet-ada-mw8bgi0y",
-            "account_number": "9931539542",
+            "id": "mva_uaxiq9fcix7l",
+            "reference": "wallet-ada-mxt0k4j0",
+            "account_number": "9945851540",
             "account_name": "Ada Okafor",
             "environment": "test",
             "customer": {
-              "id": "cus_bo3mridxoahr",
-              "email": "ada.okafor+mw8bgi0y@example.com",
+              "id": "cus_yhswgg1glkwx",
+              "email": "ada.okafor+mxt0k4j0@example.com",
               "name": "Ada Okafor"
             },
             "currency": "NGN",
-            "created_at": "2026-11-08T21:00:28+00:00"
+            "created_at": "2026-12-18T13:18:13+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:29+00:00",
-            "request_id": "0ccaec55-5579-4b30-8e20-f841276834b3"
+            "timestamp": "2026-12-18T13:18:13+00:00",
+            "request_id": "9707fbcb-0459-40b7-aeb6-d5de34ce0a85"
           }
         }
       }
@@ -1315,6 +1321,20 @@
           "message": "Merchant Virtual Accounts Retrieved.",
           "data": [
             {
+              "id": "mva_uaxiq9fcix7l",
+              "reference": "wallet-ada-mxt0k4j0",
+              "account_number": "9945851540",
+              "account_name": "Ada Okafor",
+              "environment": "test",
+              "customer": {
+                "id": "cus_yhswgg1glkwx",
+                "email": "ada.okafor+mxt0k4j0@example.com",
+                "name": "Ada Okafor"
+              },
+              "currency": "NGN",
+              "created_at": "2026-12-18T13:18:13+00:00"
+            },
+            {
               "id": "mva_2cak9drevqth",
               "reference": "wallet-ada-mw8bgi0y",
               "account_number": "9931539542",
@@ -1327,26 +1347,12 @@
               },
               "currency": "NGN",
               "created_at": "2026-11-08T21:00:28+00:00"
-            },
-            {
-              "id": "mva_me0g5k3ikerd",
-              "reference": "wallet-ada-mw8aemvw",
-              "account_number": "9911645275",
-              "account_name": "Ada Okafor",
-              "environment": "test",
-              "customer": {
-                "id": "cus_pvzydu4wuesm",
-                "email": "ada.okafor+mw8aemvw@example.com",
-                "name": "Ada Okafor"
-              },
-              "currency": "NGN",
-              "created_at": "2026-11-08T20:31:11+00:00"
             }
           ],
           "meta": {
             "current_page": 1,
             "from": 1,
-            "last_page": 2,
+            "last_page": 3,
             "links": [
               {
                 "url": null,
@@ -1364,6 +1370,11 @@
                 "active": false
               },
               {
+                "url": "https://api.alaje.clocksurewise.com/api/v1/virtual-accounts?page=3",
+                "label": "3",
+                "active": false
+              },
+              {
                 "url": "https://api.alaje.clocksurewise.com/api/v1/virtual-accounts?page=2",
                 "label": "Next &raquo;",
                 "active": false
@@ -1372,9 +1383,9 @@
             "path": "https://api.alaje.clocksurewise.com/api/v1/virtual-accounts",
             "per_page": 2,
             "to": 2,
-            "total": 4,
-            "timestamp": "2026-11-08T21:00:29+00:00",
-            "request_id": "8db5757d-cacd-46bd-b4ed-5d42a385aef7"
+            "total": 5,
+            "timestamp": "2026-12-18T13:18:14+00:00",
+            "request_id": "c5722120-c321-4120-aeb0-d43e3851bbdd"
           }
         }
       }
@@ -1382,7 +1393,7 @@
     "simulateVirtualAccountPayment": {
       "request": {
         "body": {
-          "account_number": "9931539542",
+          "account_number": "9945851540",
           "amount": 500000,
           "customer_name": "Ada Okafor"
         }
@@ -1392,13 +1403,13 @@
           "status": true,
           "message": "Mock payment simulated.",
           "data": {
-            "reference": "MOCK-GTNY9XPSY1SREO4Q",
+            "reference": "MOCK-DD0QERFGXNTT6FVT",
             "status": "successful",
             "amount": 500000
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:31+00:00",
-            "request_id": "f5c9aeb1-81d6-46c1-aa5b-06113a2f783c"
+            "timestamp": "2026-12-18T13:18:15+00:00",
+            "request_id": "740d4dd9-9d70-4f77-8358-68316fa3a1be"
           }
         }
       }
@@ -1406,7 +1417,7 @@
     "resolveBankAccount": {
       "request": {
         "body": {
-          "account_number": "9931539542",
+          "account_number": "9945851540",
           "bank_code": "901"
         }
       },
@@ -1416,12 +1427,12 @@
           "message": "Bank resolved successfully",
           "data": {
             "account_name": "Ada Okafor",
-            "account_number": "9931539542",
+            "account_number": "9945851540",
             "bank_code": "901"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:32+00:00",
-            "request_id": "5a839bd2-b7bf-4eee-bf46-b3fa1f09d263"
+            "timestamp": "2026-12-18T13:18:16+00:00",
+            "request_id": "26ee3584-d3c1-43d8-b350-a7e66ff944b9"
           }
         }
       }
@@ -1450,10 +1461,10 @@
           "status": true,
           "message": "Payment link created.",
           "data": {
-            "id": "pl_a9ewo7otzcax",
+            "id": "pl_g5r27crhrcpf",
             "name": "Design masterclass ticket",
             "description": "Full-day workshop, lunch included.",
-            "slug": "design-masterclass-ticket-3",
+            "slug": "design-masterclass-ticket-4",
             "amount": 3000000,
             "currency": "NGN",
             "price": null,
@@ -1463,13 +1474,13 @@
             "type": "reusable",
             "status": "published",
             "created_by": "Duncan Beach",
-            "created_at": "2026-11-08T21:00:45+00:00",
+            "created_at": "2026-12-18T13:18:26+00:00",
             "expiry_date": null,
             "total_collected": 0,
             "transaction_count": 0,
             "send_payment_notification": true,
             "success_message": null,
-            "callback_url": "http://api.alaje.clocksurewise.com/pages/citbheyl/design-masterclass-ticket-3",
+            "callback_url": "http://api.alaje.clocksurewise.com/pages/citbheyl/design-masterclass-ticket-4",
             "metadata": null,
             "environment": "test",
             "payer_info": [
@@ -1483,8 +1494,8 @@
             ]
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:45+00:00",
-            "request_id": "b7c9bb99-619b-422d-baef-f959f91b9e6f"
+            "timestamp": "2026-12-18T13:18:26+00:00",
+            "request_id": "dc97f974-0266-4e06-a3e9-a226ce571395"
           }
         }
       }
@@ -1492,7 +1503,7 @@
     "retrievePaymentLink": {
       "request": {
         "pathParams": {
-          "id": "pl_a9ewo7otzcax"
+          "id": "pl_g5r27crhrcpf"
         }
       },
       "responses": {
@@ -1500,10 +1511,10 @@
           "status": true,
           "message": "Payment link retrieved.",
           "data": {
-            "id": "pl_a9ewo7otzcax",
+            "id": "pl_g5r27crhrcpf",
             "name": "Design masterclass ticket",
             "description": "Full-day workshop, lunch included.",
-            "slug": "design-masterclass-ticket-3",
+            "slug": "design-masterclass-ticket-4",
             "amount": 3000000,
             "currency": "NGN",
             "price": null,
@@ -1513,13 +1524,13 @@
             "type": "reusable",
             "status": "published",
             "created_by": "Duncan Beach",
-            "created_at": "2026-11-08T21:00:45+00:00",
+            "created_at": "2026-12-18T13:18:26+00:00",
             "expiry_date": null,
             "total_collected": 0,
             "transaction_count": 0,
             "send_payment_notification": true,
             "success_message": null,
-            "callback_url": "http://api.alaje.clocksurewise.com/pages/citbheyl/design-masterclass-ticket-3",
+            "callback_url": "http://api.alaje.clocksurewise.com/pages/citbheyl/design-masterclass-ticket-4",
             "metadata": null,
             "environment": "test",
             "payer_info": [
@@ -1533,8 +1544,8 @@
             ]
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:45+00:00",
-            "request_id": "ad44d325-ae42-494a-a44e-f7da04aa3c0e"
+            "timestamp": "2026-12-18T13:18:26+00:00",
+            "request_id": "76da8bfe-c509-47f5-9bcd-b9cf1d91277b"
           }
         }
       }
@@ -1542,7 +1553,7 @@
     "updatePaymentLink": {
       "request": {
         "pathParams": {
-          "id": "pl_a9ewo7otzcax"
+          "id": "pl_g5r27crhrcpf"
         },
         "body": {
           "description": "Full-day workshop, lunch and materials included."
@@ -1553,10 +1564,10 @@
           "status": true,
           "message": "Payment link updated.",
           "data": {
-            "id": "pl_a9ewo7otzcax",
+            "id": "pl_g5r27crhrcpf",
             "name": "Design masterclass ticket",
             "description": "Full-day workshop, lunch and materials included.",
-            "slug": "design-masterclass-ticket-3",
+            "slug": "design-masterclass-ticket-4",
             "amount": 3000000,
             "currency": "NGN",
             "price": null,
@@ -1566,13 +1577,13 @@
             "type": "reusable",
             "status": "published",
             "created_by": "Duncan Beach",
-            "created_at": "2026-11-08T21:00:45+00:00",
+            "created_at": "2026-12-18T13:18:26+00:00",
             "expiry_date": null,
             "total_collected": 0,
             "transaction_count": 0,
             "send_payment_notification": true,
             "success_message": null,
-            "callback_url": "http://api.alaje.clocksurewise.com/pages/citbheyl/design-masterclass-ticket-3",
+            "callback_url": "http://api.alaje.clocksurewise.com/pages/citbheyl/design-masterclass-ticket-4",
             "metadata": null,
             "environment": "test",
             "payer_info": [
@@ -1586,8 +1597,8 @@
             ]
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:46+00:00",
-            "request_id": "95e68aae-0cc5-4cfa-a9ba-ad793dc0faac"
+            "timestamp": "2026-12-18T13:18:27+00:00",
+            "request_id": "6a4e9084-3600-4698-84a0-8481457a8321"
           }
         }
       }
@@ -1603,6 +1614,39 @@
           "status": true,
           "message": "Payment Links Retrieved.",
           "data": [
+            {
+              "id": "pl_g5r27crhrcpf",
+              "name": "Design masterclass ticket",
+              "description": "Full-day workshop, lunch and materials included.",
+              "slug": "design-masterclass-ticket-4",
+              "amount": 3000000,
+              "currency": "NGN",
+              "price": null,
+              "product": null,
+              "image_url": null,
+              "tenant_code": "citbheyl",
+              "type": "reusable",
+              "status": "published",
+              "created_by": "Duncan Beach",
+              "created_at": "2026-12-18T13:18:26+00:00",
+              "expiry_date": null,
+              "total_collected": 0,
+              "transaction_count": 0,
+              "send_payment_notification": true,
+              "success_message": null,
+              "callback_url": "http://api.alaje.clocksurewise.com/pages/citbheyl/design-masterclass-ticket-4",
+              "metadata": null,
+              "environment": "test",
+              "payer_info": [
+                "email",
+                "name",
+                "phone"
+              ],
+              "payment_methods": [
+                "card",
+                "bank_transfer"
+              ]
+            },
             {
               "id": "pl_a9ewo7otzcax",
               "name": "Design masterclass ticket",
@@ -1635,45 +1679,12 @@
                 "card",
                 "bank_transfer"
               ]
-            },
-            {
-              "id": "pl_glyxn2yjxlcx",
-              "name": "Design masterclass ticket",
-              "description": "Full-day workshop, lunch and materials included.",
-              "slug": "design-masterclass-ticket-2",
-              "amount": 3000000,
-              "currency": "NGN",
-              "price": null,
-              "product": null,
-              "image_url": null,
-              "tenant_code": "citbheyl",
-              "type": "reusable",
-              "status": "published",
-              "created_by": "Duncan Beach",
-              "created_at": "2026-11-08T20:31:32+00:00",
-              "expiry_date": null,
-              "total_collected": 0,
-              "transaction_count": 0,
-              "send_payment_notification": true,
-              "success_message": null,
-              "callback_url": "http://api.alaje.clocksurewise.com/pages/citbheyl/design-masterclass-ticket-2",
-              "metadata": null,
-              "environment": "test",
-              "payer_info": [
-                "email",
-                "name",
-                "phone"
-              ],
-              "payment_methods": [
-                "card",
-                "bank_transfer"
-              ]
             }
           ],
           "meta": {
             "current_page": 1,
             "from": 1,
-            "last_page": 3,
+            "last_page": 4,
             "links": [
               {
                 "url": null,
@@ -1696,6 +1707,11 @@
                 "active": false
               },
               {
+                "url": "https://api.alaje.clocksurewise.com/api/v1/payment-links?page=4",
+                "label": "4",
+                "active": false
+              },
+              {
                 "url": "https://api.alaje.clocksurewise.com/api/v1/payment-links?page=2",
                 "label": "Next &raquo;",
                 "active": false
@@ -1704,9 +1720,9 @@
             "path": "https://api.alaje.clocksurewise.com/api/v1/payment-links",
             "per_page": 2,
             "to": 2,
-            "total": 6,
-            "timestamp": "2026-11-08T21:00:46+00:00",
-            "request_id": "7dd650ef-4617-4382-a2cb-70af66e39459"
+            "total": 7,
+            "timestamp": "2026-12-18T13:18:27+00:00",
+            "request_id": "cf277b06-1e53-42ea-bea0-ca5f70730e3e"
           }
         }
       }
@@ -1716,22 +1732,22 @@
         "body": {
           "amount": 10000,
           "bank_code": "901",
-          "account_number": "9931539542",
+          "account_number": "9945851540",
           "account_name": "Ada Okafor",
           "narration": "Invoice 2041",
-          "reference": "inv-2041-mw8bgi0y"
+          "reference": "inv-2041-mxt0k4j0"
         },
-        "idempotencyKey": "payout-inv-mw8bgi0y"
+        "idempotencyKey": "payout-inv-mxt0k4j0"
       },
       "responses": {
         "201": {
           "status": true,
           "message": "Payout created.",
           "data": {
-            "id": "po_ggne3p83hxc3",
+            "id": "po_tse91hlgjzkn",
             "purpose": "payout",
             "source": "api",
-            "reference": "inv-2041-mw8bgi0y",
+            "reference": "inv-2041-mxt0k4j0",
             "amount": 10000,
             "currency": "NGN",
             "status": "successful",
@@ -1739,18 +1755,18 @@
             "recipient": {
               "bank_code": "901",
               "bank_name": null,
-              "account_number": "9931539542",
+              "account_number": "9945851540",
               "account_name": "Ada Okafor"
             },
             "narration": "Invoice 2041",
             "batch_reference": null,
             "environment": "test",
-            "created_at": "2026-11-08T21:00:47+00:00",
-            "completed_at": "2026-11-08T21:00:49+00:00"
+            "created_at": "2026-12-18T13:18:28+00:00",
+            "completed_at": "2026-12-18T13:18:30+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:49+00:00",
-            "request_id": "5b63dfd0-1843-47e6-a1ed-a9b195bc2333"
+            "timestamp": "2026-12-18T13:18:30+00:00",
+            "request_id": "5cc184c0-082f-4734-a8a2-02c5df51e5c6"
           }
         },
         "422": {
@@ -1770,12 +1786,12 @@
               }
             ],
             "doc_url": "https://api.alaje.clocksurewise.com/docs/api/v1#error-validation_failed",
-            "request_id": "c45ef905-31e7-402c-80c1-c668c935d3c8"
+            "request_id": "6031610f-06f1-4a9a-a2dc-eaf5e9e2b548"
           },
           "data": null,
           "meta": {
-            "timestamp": "2026-11-08T21:00:51+00:00",
-            "request_id": "c45ef905-31e7-402c-80c1-c668c935d3c8"
+            "timestamp": "2026-12-18T13:18:31+00:00",
+            "request_id": "6031610f-06f1-4a9a-a2dc-eaf5e9e2b548"
           },
           "errors": {
             "account_number": [
@@ -1788,7 +1804,7 @@
     "retrievePayout": {
       "request": {
         "pathParams": {
-          "reference": "inv-2041-mw8bgi0y"
+          "reference": "inv-2041-mxt0k4j0"
         }
       },
       "responses": {
@@ -1796,10 +1812,10 @@
           "status": true,
           "message": "Payout retrieved.",
           "data": {
-            "id": "po_ggne3p83hxc3",
+            "id": "po_tse91hlgjzkn",
             "purpose": "payout",
             "source": "api",
-            "reference": "inv-2041-mw8bgi0y",
+            "reference": "inv-2041-mxt0k4j0",
             "amount": 10000,
             "currency": "NGN",
             "status": "successful",
@@ -1807,18 +1823,18 @@
             "recipient": {
               "bank_code": "901",
               "bank_name": null,
-              "account_number": "9931539542",
+              "account_number": "9945851540",
               "account_name": "Ada Okafor"
             },
             "narration": "Invoice 2041",
             "batch_reference": null,
             "environment": "test",
-            "created_at": "2026-11-08T21:00:47+00:00",
-            "completed_at": "2026-11-08T21:00:49+00:00"
+            "created_at": "2026-12-18T13:18:28+00:00",
+            "completed_at": "2026-12-18T13:18:30+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:51+00:00",
-            "request_id": "c8339801-bc5a-4a05-aeb3-382a7039312c"
+            "timestamp": "2026-12-18T13:18:31+00:00",
+            "request_id": "ac4dcc22-f143-491f-b38f-6ef84901daa4"
           }
         }
       }
@@ -1835,10 +1851,31 @@
           "message": "Payouts Retrieved.",
           "data": [
             {
-              "id": "po_ggne3p83hxc3",
+              "id": "po_tse91hlgjzkn",
               "purpose": "payout",
               "source": "api",
-              "reference": "inv-2041-mw8bgi0y",
+              "reference": "inv-2041-mxt0k4j0",
+              "amount": 10000,
+              "currency": "NGN",
+              "status": "successful",
+              "failure_reason": null,
+              "recipient": {
+                "bank_code": "901",
+                "bank_name": null,
+                "account_number": "9945851540",
+                "account_name": "Ada Okafor"
+              },
+              "narration": "Invoice 2041",
+              "batch_reference": null,
+              "environment": "test",
+              "created_at": "2026-12-18T13:18:28+00:00",
+              "completed_at": "2026-12-18T13:18:30+00:00"
+            },
+            {
+              "id": "po_1wzgwcv9geyf",
+              "purpose": "payout",
+              "source": "api",
+              "reference": "inv-2041-mw8bgioop",
               "amount": 10000,
               "currency": "NGN",
               "status": "successful",
@@ -1852,35 +1889,14 @@
               "narration": "Invoice 2041",
               "batch_reference": null,
               "environment": "test",
-              "created_at": "2026-11-08T21:00:47+00:00",
-              "completed_at": "2026-11-08T21:00:49+00:00"
-            },
-            {
-              "id": "po_4dd0lejwtzv0",
-              "purpose": "payout",
-              "source": "api",
-              "reference": "payroll-mw8aemvw-002",
-              "amount": 12000,
-              "currency": "NGN",
-              "status": "processing",
-              "failure_reason": null,
-              "recipient": {
-                "bank_code": "000",
-                "bank_name": null,
-                "account_number": "0000000000",
-                "account_name": "John Okafor"
-              },
-              "narration": "November salary",
-              "batch_reference": "payroll-2026-11-mw8aemvw",
-              "environment": "test",
-              "created_at": "2026-11-08T20:31:43+00:00",
-              "completed_at": null
+              "created_at": "2026-11-08T21:02:26+00:00",
+              "completed_at": "2026-11-08T21:02:32+00:00"
             }
           ],
           "meta": {
             "current_page": 1,
             "from": 1,
-            "last_page": 5,
+            "last_page": 7,
             "links": [
               {
                 "url": null,
@@ -1913,6 +1929,16 @@
                 "active": false
               },
               {
+                "url": "https://api.alaje.clocksurewise.com/api/v1/payouts?page=6",
+                "label": "6",
+                "active": false
+              },
+              {
+                "url": "https://api.alaje.clocksurewise.com/api/v1/payouts?page=7",
+                "label": "7",
+                "active": false
+              },
+              {
                 "url": "https://api.alaje.clocksurewise.com/api/v1/payouts?page=2",
                 "label": "Next &raquo;",
                 "active": false
@@ -1921,9 +1947,9 @@
             "path": "https://api.alaje.clocksurewise.com/api/v1/payouts",
             "per_page": 2,
             "to": 2,
-            "total": 10,
-            "timestamp": "2026-11-08T21:00:52+00:00",
-            "request_id": "57e43f22-97bd-4e41-83a1-f2a38566e12d"
+            "total": 14,
+            "timestamp": "2026-12-18T13:18:31+00:00",
+            "request_id": "4d367eda-ea3c-4b4f-b55b-a2e516e2c839"
           }
         }
       }
@@ -1931,18 +1957,18 @@
     "createPayoutBatch": {
       "request": {
         "body": {
-          "reference": "payroll-2026-11-mw8bgi0y",
+          "reference": "payroll-2026-11-mxt0k4j0",
           "narration": "November salary",
           "payouts": [
             {
-              "reference": "payroll-mw8bgi0y-001",
+              "reference": "payroll-mxt0k4j0-001",
               "amount": 15000,
               "bank_code": "901",
-              "account_number": "9931539542",
+              "account_number": "9945851540",
               "account_name": "Ada Okafor"
             },
             {
-              "reference": "payroll-mw8bgi0y-002",
+              "reference": "payroll-mxt0k4j0-002",
               "amount": 12000,
               "bank_code": "901",
               "account_number": "0000000000",
@@ -1950,15 +1976,15 @@
             }
           ]
         },
-        "idempotencyKey": "payroll-mw8bgi0y"
+        "idempotencyKey": "payroll-mxt0k4j0"
       },
       "responses": {
         "201": {
           "status": true,
           "message": "Payout batch created.",
           "data": {
-            "id": "pob_brwdcdtyvwjh",
-            "reference": "payroll-2026-11-mw8bgi0y",
+            "id": "pob_fr9otooixkhq",
+            "reference": "payroll-2026-11-mxt0k4j0",
             "source": "api",
             "status": "processing",
             "narration": "November salary",
@@ -1972,10 +1998,10 @@
             },
             "payouts": [
               {
-                "id": "po_v1tfkcxjrala",
+                "id": "po_zqrs1rw7lrqw",
                 "purpose": "payout",
                 "source": "api",
-                "reference": "payroll-mw8bgi0y-001",
+                "reference": "payroll-mxt0k4j0-001",
                 "amount": 15000,
                 "currency": "NGN",
                 "status": "processing",
@@ -1983,20 +2009,20 @@
                 "recipient": {
                   "bank_code": "901",
                   "bank_name": null,
-                  "account_number": "9931539542",
+                  "account_number": "9945851540",
                   "account_name": "Ada Okafor"
                 },
                 "narration": "November salary",
-                "batch_reference": "payroll-2026-11-mw8bgi0y",
+                "batch_reference": "payroll-2026-11-mxt0k4j0",
                 "environment": "test",
-                "created_at": "2026-11-08T21:00:53+00:00",
+                "created_at": "2026-12-18T13:18:32+00:00",
                 "completed_at": null
               },
               {
-                "id": "po_gwr1j30blk4m",
+                "id": "po_vf3rxna8ffzq",
                 "purpose": "payout",
                 "source": "api",
-                "reference": "payroll-mw8bgi0y-002",
+                "reference": "payroll-mxt0k4j0-002",
                 "amount": 12000,
                 "currency": "NGN",
                 "status": "processing",
@@ -2008,19 +2034,19 @@
                   "account_name": "John Okafor"
                 },
                 "narration": "November salary",
-                "batch_reference": "payroll-2026-11-mw8bgi0y",
+                "batch_reference": "payroll-2026-11-mxt0k4j0",
                 "environment": "test",
-                "created_at": "2026-11-08T21:00:53+00:00",
+                "created_at": "2026-12-18T13:18:32+00:00",
                 "completed_at": null
               }
             ],
             "environment": "test",
-            "created_at": "2026-11-08T21:00:53+00:00",
+            "created_at": "2026-12-18T13:18:32+00:00",
             "completed_at": null
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:53+00:00",
-            "request_id": "4fdc50e2-df00-42a9-8631-698133ab0d13"
+            "timestamp": "2026-12-18T13:18:32+00:00",
+            "request_id": "c0f7a514-c4d6-46e5-96a3-f043c9bb97d1"
           }
         }
       }
@@ -2028,7 +2054,7 @@
     "retrievePayoutBatch": {
       "request": {
         "pathParams": {
-          "reference": "payroll-2026-11-mw8bgi0y"
+          "reference": "payroll-2026-11-mxt0k4j0"
         }
       },
       "responses": {
@@ -2036,8 +2062,8 @@
           "status": true,
           "message": "Payout batch retrieved.",
           "data": {
-            "id": "pob_brwdcdtyvwjh",
-            "reference": "payroll-2026-11-mw8bgi0y",
+            "id": "pob_fr9otooixkhq",
+            "reference": "payroll-2026-11-mxt0k4j0",
             "source": "api",
             "status": "processing",
             "narration": "November salary",
@@ -2051,10 +2077,10 @@
             },
             "payouts": [
               {
-                "id": "po_v1tfkcxjrala",
+                "id": "po_zqrs1rw7lrqw",
                 "purpose": "payout",
                 "source": "api",
-                "reference": "payroll-mw8bgi0y-001",
+                "reference": "payroll-mxt0k4j0-001",
                 "amount": 15000,
                 "currency": "NGN",
                 "status": "processing",
@@ -2062,20 +2088,20 @@
                 "recipient": {
                   "bank_code": "901",
                   "bank_name": null,
-                  "account_number": "9931539542",
+                  "account_number": "9945851540",
                   "account_name": "Ada Okafor"
                 },
                 "narration": "November salary",
-                "batch_reference": "payroll-2026-11-mw8bgi0y",
+                "batch_reference": "payroll-2026-11-mxt0k4j0",
                 "environment": "test",
-                "created_at": "2026-11-08T21:00:53+00:00",
+                "created_at": "2026-12-18T13:18:32+00:00",
                 "completed_at": null
               },
               {
-                "id": "po_gwr1j30blk4m",
+                "id": "po_vf3rxna8ffzq",
                 "purpose": "payout",
                 "source": "api",
-                "reference": "payroll-mw8bgi0y-002",
+                "reference": "payroll-mxt0k4j0-002",
                 "amount": 12000,
                 "currency": "NGN",
                 "status": "processing",
@@ -2087,19 +2113,19 @@
                   "account_name": "John Okafor"
                 },
                 "narration": "November salary",
-                "batch_reference": "payroll-2026-11-mw8bgi0y",
+                "batch_reference": "payroll-2026-11-mxt0k4j0",
                 "environment": "test",
-                "created_at": "2026-11-08T21:00:53+00:00",
+                "created_at": "2026-12-18T13:18:32+00:00",
                 "completed_at": null
               }
             ],
             "environment": "test",
-            "created_at": "2026-11-08T21:00:53+00:00",
+            "created_at": "2026-12-18T13:18:32+00:00",
             "completed_at": null
           },
           "meta": {
-            "timestamp": "2026-11-08T21:01:00+00:00",
-            "request_id": "e2f509f2-622c-40f9-94e1-90890d989d2b"
+            "timestamp": "2026-12-18T13:18:38+00:00",
+            "request_id": "004cca60-7bc1-40e0-bf74-f332885bb4f3"
           }
         }
       }
@@ -2121,7 +2147,7 @@
           "status": true,
           "message": "Product created.",
           "data": {
-            "id": "prod_ub0hmi6zhzgy",
+            "id": "prod_xnomsm5dyq36",
             "name": "Gift card",
             "description": null,
             "image_url": null,
@@ -2129,8 +2155,8 @@
             "metadata": null,
             "prices": [
               {
-                "id": "price_vpvei7zkfkhh",
-                "product_id": "prod_ub0hmi6zhzgy",
+                "id": "price_d58jazebxe3n",
+                "product_id": "prod_xnomsm5dyq36",
                 "nickname": null,
                 "type": "one_time",
                 "amount": 1000000,
@@ -2139,14 +2165,14 @@
                 "trial_period_days": 0,
                 "is_active": true,
                 "metadata": null,
-                "created_at": "2026-11-08T21:00:38+00:00"
+                "created_at": "2026-12-18T13:18:20+00:00"
               }
             ],
-            "created_at": "2026-11-08T21:00:38+00:00"
+            "created_at": "2026-12-18T13:18:20+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:38+00:00",
-            "request_id": "53a13e73-6c41-4699-bf12-144ad7f0d0ab"
+            "timestamp": "2026-12-18T13:18:20+00:00",
+            "request_id": "72293920-f9af-4143-9118-f359c25deaa4"
           }
         }
       }
@@ -2154,7 +2180,7 @@
     "retrieveProduct": {
       "request": {
         "pathParams": {
-          "id": "prod_wylafs9oetfk"
+          "id": "prod_tzxyttjydrzi"
         }
       },
       "responses": {
@@ -2162,7 +2188,7 @@
           "status": true,
           "message": "Product retrieved.",
           "data": {
-            "id": "prod_wylafs9oetfk",
+            "id": "prod_tzxyttjydrzi",
             "name": "Pro plan",
             "description": "Everything in Pro.",
             "image_url": null,
@@ -2170,8 +2196,8 @@
             "metadata": null,
             "prices": [
               {
-                "id": "price_exkxlgjx6av4",
-                "product_id": "prod_wylafs9oetfk",
+                "id": "price_0oivzeub0uas",
+                "product_id": "prod_tzxyttjydrzi",
                 "nickname": "Monthly",
                 "type": "recurring",
                 "amount": 500000,
@@ -2182,14 +2208,14 @@
                 "metadata": {
                   "subscriber_limit": 500
                 },
-                "created_at": "2026-11-08T21:00:32+00:00"
+                "created_at": "2026-12-18T13:18:16+00:00"
               }
             ],
-            "created_at": "2026-11-08T21:00:32+00:00"
+            "created_at": "2026-12-18T13:18:16+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:34+00:00",
-            "request_id": "1b6cb400-8ada-464e-b8a3-ceebc88ea089"
+            "timestamp": "2026-12-18T13:18:17+00:00",
+            "request_id": "00402d2b-c93d-44dd-8929-0b63ae890fdf"
           }
         }
       }
@@ -2197,7 +2223,7 @@
     "updateProduct": {
       "request": {
         "pathParams": {
-          "id": "prod_wylafs9oetfk"
+          "id": "prod_tzxyttjydrzi"
         },
         "body": {
           "description": "Everything in Pro, billed every month."
@@ -2208,7 +2234,7 @@
           "status": true,
           "message": "Product updated.",
           "data": {
-            "id": "prod_wylafs9oetfk",
+            "id": "prod_tzxyttjydrzi",
             "name": "Pro plan",
             "description": "Everything in Pro, billed every month.",
             "image_url": null,
@@ -2216,8 +2242,8 @@
             "metadata": null,
             "prices": [
               {
-                "id": "price_exkxlgjx6av4",
-                "product_id": "prod_wylafs9oetfk",
+                "id": "price_0oivzeub0uas",
+                "product_id": "prod_tzxyttjydrzi",
                 "nickname": "Monthly",
                 "type": "recurring",
                 "amount": 500000,
@@ -2228,14 +2254,14 @@
                 "metadata": {
                   "subscriber_limit": 500
                 },
-                "created_at": "2026-11-08T21:00:32+00:00"
+                "created_at": "2026-12-18T13:18:16+00:00"
               }
             ],
-            "created_at": "2026-11-08T21:00:32+00:00"
+            "created_at": "2026-12-18T13:18:16+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:35+00:00",
-            "request_id": "aa6f83ef-275c-4e89-af0d-8d55ddfc9ffb"
+            "timestamp": "2026-12-18T13:18:17+00:00",
+            "request_id": "f38aac5c-080c-4f88-9d6a-825991301434"
           }
         }
       }
@@ -2252,6 +2278,32 @@
           "message": "Products Retrieved.",
           "data": [
             {
+              "id": "prod_tzxyttjydrzi",
+              "name": "Pro plan",
+              "description": "Everything in Pro, billed every month.",
+              "image_url": null,
+              "is_active": true,
+              "metadata": null,
+              "prices": [
+                {
+                  "id": "price_0oivzeub0uas",
+                  "product_id": "prod_tzxyttjydrzi",
+                  "nickname": "Monthly",
+                  "type": "recurring",
+                  "amount": 500000,
+                  "currency": "NGN",
+                  "interval": "monthly",
+                  "trial_period_days": 14,
+                  "is_active": true,
+                  "metadata": {
+                    "subscriber_limit": 500
+                  },
+                  "created_at": "2026-12-18T13:18:16+00:00"
+                }
+              ],
+              "created_at": "2026-12-18T13:18:16+00:00"
+            },
+            {
               "id": "prod_wylafs9oetfk",
               "name": "Pro plan",
               "description": "Everything in Pro, billed every month.",
@@ -2259,6 +2311,19 @@
               "is_active": true,
               "metadata": null,
               "prices": [
+                {
+                  "id": "price_0ggk5pciejtj",
+                  "product_id": "prod_wylafs9oetfk",
+                  "nickname": "Yearly (save 2 months)",
+                  "type": "recurring",
+                  "amount": 5000000,
+                  "currency": "NGN",
+                  "interval": "annually",
+                  "trial_period_days": 0,
+                  "is_active": true,
+                  "metadata": null,
+                  "created_at": "2026-11-08T21:00:36+00:00"
+                },
                 {
                   "id": "price_exkxlgjx6av4",
                   "product_id": "prod_wylafs9oetfk",
@@ -2276,51 +2341,12 @@
                 }
               ],
               "created_at": "2026-11-08T21:00:32+00:00"
-            },
-            {
-              "id": "prod_9kgeqja7sou9",
-              "name": "Pro plan",
-              "description": "Everything in Pro, billed every month.",
-              "image_url": null,
-              "is_active": true,
-              "metadata": null,
-              "prices": [
-                {
-                  "id": "price_xskffhizy79f",
-                  "product_id": "prod_9kgeqja7sou9",
-                  "nickname": "Yearly (save 2 months)",
-                  "type": "recurring",
-                  "amount": 5000000,
-                  "currency": "NGN",
-                  "interval": "annually",
-                  "trial_period_days": 0,
-                  "is_active": true,
-                  "metadata": null,
-                  "created_at": "2026-11-08T20:31:17+00:00"
-                },
-                {
-                  "id": "price_nvgfknojo3qc",
-                  "product_id": "prod_9kgeqja7sou9",
-                  "nickname": "Monthly",
-                  "type": "recurring",
-                  "amount": 500000,
-                  "currency": "NGN",
-                  "interval": "monthly",
-                  "trial_period_days": 14,
-                  "is_active": true,
-                  "metadata": {
-                    "subscriber_limit": 500
-                  },
-                  "created_at": "2026-11-08T20:31:14+00:00"
-                }
-              ],
-              "created_at": "2026-11-08T20:31:14+00:00"
             }
           ],
           "meta": {
             "current_page": 1,
             "from": 1,
-            "last_page": 2,
+            "last_page": 3,
             "links": [
               {
                 "url": null,
@@ -2338,6 +2364,11 @@
                 "active": false
               },
               {
+                "url": "https://api.alaje.clocksurewise.com/api/v1/products?page=3",
+                "label": "3",
+                "active": false
+              },
+              {
                 "url": "https://api.alaje.clocksurewise.com/api/v1/products?page=2",
                 "label": "Next &raquo;",
                 "active": false
@@ -2346,9 +2377,9 @@
             "path": "https://api.alaje.clocksurewise.com/api/v1/products",
             "per_page": 2,
             "to": 2,
-            "total": 4,
-            "timestamp": "2026-11-08T21:00:35+00:00",
-            "request_id": "0bffb233-2b4b-4ba1-8ff6-9ec25d1c5b91"
+            "total": 5,
+            "timestamp": "2026-12-18T13:18:18+00:00",
+            "request_id": "effe4a1f-3476-4ca6-86e5-a4e9c99b5544"
           }
         }
       }
@@ -2356,7 +2387,7 @@
     "createPrice": {
       "request": {
         "body": {
-          "product_id": "prod_wylafs9oetfk",
+          "product_id": "prod_tzxyttjydrzi",
           "type": "recurring",
           "amount": 5000000,
           "interval": "annually",
@@ -2368,8 +2399,8 @@
           "status": true,
           "message": "Price created.",
           "data": {
-            "id": "price_0ggk5pciejtj",
-            "product_id": "prod_wylafs9oetfk",
+            "id": "price_pgz2rxbxpezn",
+            "product_id": "prod_tzxyttjydrzi",
             "nickname": "Yearly",
             "type": "recurring",
             "amount": 5000000,
@@ -2378,11 +2409,11 @@
             "trial_period_days": 0,
             "is_active": true,
             "metadata": null,
-            "created_at": "2026-11-08T21:00:36+00:00"
+            "created_at": "2026-12-18T13:18:18+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:36+00:00",
-            "request_id": "0f67683d-dc68-484b-bb9f-f4d8b4513ff1"
+            "timestamp": "2026-12-18T13:18:18+00:00",
+            "request_id": "2d7240c4-9267-4b84-acce-0f69b9ff18dc"
           }
         }
       }
@@ -2390,7 +2421,7 @@
     "retrievePrice": {
       "request": {
         "pathParams": {
-          "id": "price_0ggk5pciejtj"
+          "id": "price_pgz2rxbxpezn"
         }
       },
       "responses": {
@@ -2398,8 +2429,8 @@
           "status": true,
           "message": "Price retrieved.",
           "data": {
-            "id": "price_0ggk5pciejtj",
-            "product_id": "prod_wylafs9oetfk",
+            "id": "price_pgz2rxbxpezn",
+            "product_id": "prod_tzxyttjydrzi",
             "nickname": "Yearly",
             "type": "recurring",
             "amount": 5000000,
@@ -2408,11 +2439,11 @@
             "trial_period_days": 0,
             "is_active": true,
             "metadata": null,
-            "created_at": "2026-11-08T21:00:36+00:00"
+            "created_at": "2026-12-18T13:18:18+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:36+00:00",
-            "request_id": "c9852f4d-e1c8-4504-8d3c-105eb89acce8"
+            "timestamp": "2026-12-18T13:18:19+00:00",
+            "request_id": "f7ce8dcd-74bf-4e5a-98ad-e5a1301158d1"
           }
         }
       }
@@ -2420,7 +2451,7 @@
     "updatePrice": {
       "request": {
         "pathParams": {
-          "id": "price_0ggk5pciejtj"
+          "id": "price_pgz2rxbxpezn"
         },
         "body": {
           "nickname": "Yearly (save 2 months)"
@@ -2431,8 +2462,8 @@
           "status": true,
           "message": "Price updated.",
           "data": {
-            "id": "price_0ggk5pciejtj",
-            "product_id": "prod_wylafs9oetfk",
+            "id": "price_pgz2rxbxpezn",
+            "product_id": "prod_tzxyttjydrzi",
             "nickname": "Yearly (save 2 months)",
             "type": "recurring",
             "amount": 5000000,
@@ -2441,11 +2472,11 @@
             "trial_period_days": 0,
             "is_active": true,
             "metadata": null,
-            "created_at": "2026-11-08T21:00:36+00:00"
+            "created_at": "2026-12-18T13:18:18+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:37+00:00",
-            "request_id": "7f6d910c-4151-4776-9434-c0508c2da18a"
+            "timestamp": "2026-12-18T13:18:19+00:00",
+            "request_id": "50c7268e-633f-497a-b7a1-e0d0037a77d0"
           }
         }
       }
@@ -2453,7 +2484,7 @@
     "listPrices": {
       "request": {
         "query": {
-          "product": "prod_wylafs9oetfk",
+          "product": "prod_tzxyttjydrzi",
           "per_page": 2
         }
       },
@@ -2463,8 +2494,8 @@
           "message": "Prices Retrieved.",
           "data": [
             {
-              "id": "price_0ggk5pciejtj",
-              "product_id": "prod_wylafs9oetfk",
+              "id": "price_pgz2rxbxpezn",
+              "product_id": "prod_tzxyttjydrzi",
               "nickname": "Yearly (save 2 months)",
               "type": "recurring",
               "amount": 5000000,
@@ -2473,11 +2504,11 @@
               "trial_period_days": 0,
               "is_active": true,
               "metadata": null,
-              "created_at": "2026-11-08T21:00:36+00:00"
+              "created_at": "2026-12-18T13:18:18+00:00"
             },
             {
-              "id": "price_exkxlgjx6av4",
-              "product_id": "prod_wylafs9oetfk",
+              "id": "price_0oivzeub0uas",
+              "product_id": "prod_tzxyttjydrzi",
               "nickname": "Monthly",
               "type": "recurring",
               "amount": 500000,
@@ -2488,7 +2519,7 @@
               "metadata": {
                 "subscriber_limit": 500
               },
-              "created_at": "2026-11-08T21:00:32+00:00"
+              "created_at": "2026-12-18T13:18:16+00:00"
             }
           ],
           "meta": {
@@ -2516,8 +2547,8 @@
             "per_page": 2,
             "to": 2,
             "total": 2,
-            "timestamp": "2026-11-08T21:00:37+00:00",
-            "request_id": "f767e895-179f-488c-bc3d-ecde0defdffe"
+            "timestamp": "2026-12-18T13:18:19+00:00",
+            "request_id": "dada5873-54d2-41dd-b8a2-a8fe20fea9a4"
           }
         }
       }
@@ -2525,7 +2556,7 @@
     "archiveProduct": {
       "request": {
         "pathParams": {
-          "id": "prod_ub0hmi6zhzgy"
+          "id": "prod_xnomsm5dyq36"
         }
       },
       "responses": {
@@ -2534,8 +2565,8 @@
           "message": "Product archived.",
           "data": null,
           "meta": {
-            "timestamp": "2026-11-08T21:00:38+00:00",
-            "request_id": "99e9839d-0ff8-44ff-aa0e-aafdfef0515b"
+            "timestamp": "2026-12-18T13:18:20+00:00",
+            "request_id": "ff4d7162-f681-4b6c-b4f9-7173e62273ed"
           }
         }
       }
@@ -2543,10 +2574,10 @@
     "updateSubscription": {
       "request": {
         "pathParams": {
-          "id": "sub_rtj9lmiwv2rf"
+          "id": "sub_4ngrq21c1kdw"
         },
         "body": {
-          "price_id": "price_0ggk5pciejtj",
+          "price_id": "price_pgz2rxbxpezn",
           "quantity": 5
         }
       },
@@ -2555,24 +2586,24 @@
           "status": true,
           "message": "Subscription updated.",
           "data": {
-            "id": "sub_rtj9lmiwv2rf",
+            "id": "sub_4ngrq21c1kdw",
             "status": "trial",
             "quantity": 3,
             "amount": 1500000,
             "currency": "NGN",
-            "started_at": "2026-11-08T21:00:39+00:00",
-            "trial_ends_at": "2026-11-22T21:00:39+00:00",
-            "current_period_start": "2026-11-08T21:00:39+00:00",
-            "current_period_end": "2026-11-22T21:00:39+00:00",
-            "next_billing_date": "2026-11-22T21:00:39+00:00",
+            "started_at": "2026-12-18T13:18:21+00:00",
+            "trial_ends_at": "2027-01-01T13:18:21+00:00",
+            "current_period_start": "2026-12-18T13:18:21+00:00",
+            "current_period_end": "2027-01-01T13:18:21+00:00",
+            "next_billing_date": "2027-01-01T13:18:21+00:00",
             "cancel_at_period_end": false,
             "cancelled_at": null,
             "cancel_reason": null,
             "failed_payment_count": 0,
             "pending_change": {
               "price": {
-                "id": "price_0ggk5pciejtj",
-                "product_id": "prod_wylafs9oetfk",
+                "id": "price_pgz2rxbxpezn",
+                "product_id": "prod_tzxyttjydrzi",
                 "nickname": "Yearly (save 2 months)",
                 "type": "recurring",
                 "amount": 5000000,
@@ -2581,14 +2612,14 @@
                 "trial_period_days": 0,
                 "is_active": true,
                 "metadata": null,
-                "created_at": "2026-11-08T21:00:36+00:00"
+                "created_at": "2026-12-18T13:18:18+00:00"
               },
               "quantity": 5,
-              "effective_at": "2026-11-22T21:00:39+00:00"
+              "effective_at": "2027-01-01T13:18:21+00:00"
             },
             "price": {
-              "id": "price_exkxlgjx6av4",
-              "product_id": "prod_wylafs9oetfk",
+              "id": "price_0oivzeub0uas",
+              "product_id": "prod_tzxyttjydrzi",
               "nickname": "Monthly",
               "type": "recurring",
               "amount": 500000,
@@ -2599,14 +2630,14 @@
               "metadata": {
                 "subscriber_limit": 500
               },
-              "created_at": "2026-11-08T21:00:32+00:00"
+              "created_at": "2026-12-18T13:18:16+00:00"
             },
             "product": {
-              "id": "prod_wylafs9oetfk",
+              "id": "prod_tzxyttjydrzi",
               "name": "Pro plan"
             },
             "plan": {
-              "id": "price_exkxlgjx6av4",
+              "id": "price_0oivzeub0uas",
               "name": "Pro plan",
               "description": "Everything in Pro, billed every month.",
               "amount": 500000,
@@ -2619,13 +2650,13 @@
               "metadata": {
                 "subscriber_limit": 500
               },
-              "product_id": "prod_wylafs9oetfk",
-              "created_at": "2026-11-08T21:00:32+00:00"
+              "product_id": "prod_tzxyttjydrzi",
+              "created_at": "2026-12-18T13:18:16+00:00"
             },
             "payment_method": null,
             "customer": {
-              "id": "cus_bo3mridxoahr",
-              "email": "ada.okafor+mw8bgi0y@example.com",
+              "id": "cus_yhswgg1glkwx",
+              "email": "ada.okafor+mxt0k4j0@example.com",
               "first_name": "Ada",
               "last_name": "Okafor",
               "full_name": "Ada Okafor",
@@ -2633,14 +2664,14 @@
               "is_blacklisted": false,
               "total_transactions": 0,
               "total_spent": 0,
-              "created_at": "2026-11-08T21:00:24+00:00"
+              "created_at": "2026-12-18T13:18:09+00:00"
             },
             "metadata": null,
-            "created_at": "2026-11-08T21:00:39+00:00"
+            "created_at": "2026-12-18T13:18:21+00:00"
           },
           "meta": {
-            "timestamp": "2026-11-08T21:00:40+00:00",
-            "request_id": "e469bc15-ffe3-4733-9b89-9a3fe44b0e32"
+            "timestamp": "2026-12-18T13:18:22+00:00",
+            "request_id": "9df5f9a8-493f-4f01-b1d4-3ad34c54df83"
           }
         }
       }
@@ -2648,7 +2679,7 @@
     "listSubscriptionInvoices": {
       "request": {
         "pathParams": {
-          "id": "sub_rtj9lmiwv2rf"
+          "id": "sub_4ngrq21c1kdw"
         }
       },
       "responses": {
@@ -2657,8 +2688,8 @@
           "message": "Invoices retrieved.",
           "data": [],
           "meta": {
-            "timestamp": "2026-11-08T21:00:40+00:00",
-            "request_id": "843e2b8f-4a2a-43e6-8b2a-fe21066946f0"
+            "timestamp": "2026-12-18T13:18:22+00:00",
+            "request_id": "713ea1b0-78ae-4e24-bfc9-b40cb05cb73e"
           }
         }
       }
