@@ -38,7 +38,7 @@ Response amounts are `["number", "null"]` on `TransactionResource.amount/fee/net
 
 `UpdatePriceRequest` no longer lists `amount`, `currency`, `interval` and `type` (fixed 2026-12-19). The API rejects all four: a price's terms can't change, but it can be disabled with `is_active`.
 
-**Ask:** type the response amounts as `integer`.
+**Ask:** type the response amounts as `integer`. Only the spec is wrong: the API already sends whole kobo to API keys and naira to dashboard sessions, and that stays as it is.
 
 **Decision:** SDKs model amounts as integer kobo and fail decoding if the API ever sends a fractional value. `prices.update` accepts only `nickname`, `is_active` and `metadata`.
 
@@ -128,13 +128,13 @@ Every response declares `X-Request-ID`, the same value as `meta.request_id`. In 
 
 **Decision:** SDKs read the request ID from `error.request_id` or `meta.request_id`, then from the `X-Request-ID` header when the body is unreadable, such as a proxy's HTML error. They never send one.
 
-### G-15: Recorded responses differ from the schemas (workaround)
+### G-15: Recorded responses differ from the schemas (closed 2026-12-19)
 
-Every recorded response for an operation in the spec validates against its schema, except `listSubscriptionInvoices`: it was recorded on 2026-12-18, before invoices were paginated, so its `meta` has no page fields. Recordings still include legacy plan operations (`createPlan`, `listPlans`, …); these are ignored (G-09).
+The examples were recorded again against staging, and every recorded response for an operation in the spec validates against its schema.
 
-**Ask:** record the examples again against staging.
-
-**Until then:** the invoices fixture takes its page fields from the schema and is marked `provisional`.
+- The successful transaction responses (initialize, verify, list, retrieve) are still the 2026-12-18 recordings. The staging account has no balance account, so it couldn't create a transaction. They match the current schema.
+- The `listSubscriptionInvoices` recording is an empty page, because the subscription is in a free trial. Fixtures that need an invoice build it from `SubscriptionInvoiceResource`.
+- Recordings still include legacy plan operations (`createPlan`, `listPlans`, …); these are ignored (G-09).
 
 ### G-16: `GET /banks` needs a key (closed 2026-12-19)
 
