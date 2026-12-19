@@ -130,7 +130,7 @@ Every response declares `X-Request-ID`, the same value as `meta.request_id`. In 
 
 The examples were recorded again against staging, and every recorded response for an operation in the spec validates against its schema.
 
-- The successful transaction responses (initialize, verify, list, retrieve) are still the 2026-12-18 recordings. The staging account has no balance account, so it couldn't create a transaction. They match the current schema.
+- The transaction is still `pending`, because nothing pays it during a recording. Fixtures that need a paid transaction build it from `TransactionResource`.
 - The `listSubscriptionInvoices` recording is an empty page, because the subscription is in a free trial. Fixtures that need an invoice build it from `SubscriptionInvoiceResource`.
 - Recordings still include legacy plan operations (`createPlan`, `listPlans`, …); these are ignored (G-09).
 
