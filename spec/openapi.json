@@ -37,7 +37,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "Number of items per page.",
+            "description": "Number of items per page, up to 100.",
             "schema": {
               "type": "integer",
               "default": 20
@@ -149,6 +149,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -174,6 +179,18 @@
         "summary": "Create a customer",
         "tags": [
           "Customer"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A unique key, 1 to 255 visible characters, so a retried request can never run twice. The first successful response is kept for 24 hours and replayed for the same key and body. Reusing a key with a different body returns 422.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -227,13 +244,27 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              },
+              "X-Idempotency-Replay": {
+                "$ref": "#/components/headers/X-Idempotency-Replay"
+              }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequestException"
           },
           "401": {
             "$ref": "#/components/responses/AuthenticationException"
           },
           "403": {
             "$ref": "#/components/responses/PermissionException"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictException"
           },
           "422": {
             "$ref": "#/components/responses/ValidationException"
@@ -308,6 +339,11 @@
                     "meta"
                   ]
                 }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
               }
             }
           },
@@ -399,6 +435,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -445,7 +486,6 @@
             "example": "payout"
           }
         ],
-        "security": [],
         "responses": {
           "200": {
             "description": "The banks for the requested type.",
@@ -509,7 +549,21 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "$ref": "#/components/responses/PermissionException"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitException"
           },
           "500": {
             "$ref": "#/components/responses/InternalErrorException"
@@ -615,6 +669,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -658,7 +717,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "Number of items per page.",
+            "description": "Number of items per page, up to 100.",
             "schema": {
               "type": "integer",
               "default": 20
@@ -770,6 +829,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -795,6 +859,18 @@
         "summary": "Create a virtual account",
         "tags": [
           "MerchantAccount"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A unique key, 1 to 255 visible characters, so a retried request can never run twice. The first successful response is kept for 24 hours and replayed for the same key and body. Reusing a key with a different body returns 422.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -848,6 +924,14 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              },
+              "X-Idempotency-Replay": {
+                "$ref": "#/components/headers/X-Idempotency-Replay"
+              }
             }
           },
           "400": {
@@ -861,6 +945,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFoundException"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictException"
           },
           "422": {
             "$ref": "#/components/responses/ValidationException"
@@ -884,6 +971,18 @@
         "summary": "Simulate a transfer (test mode)",
         "tags": [
           "MerchantAccount"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A unique key, 1 to 255 visible characters, so a retried request can never run twice. The first successful response is kept for 24 hours and replayed for the same key and body. Reusing a key with a different body returns 422.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          }
         ],
         "requestBody": {
           "content": {
@@ -951,6 +1050,14 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              },
+              "X-Idempotency-Replay": {
+                "$ref": "#/components/headers/X-Idempotency-Replay"
+              }
             }
           },
           "400": {
@@ -961,6 +1068,9 @@
           },
           "403": {
             "$ref": "#/components/responses/PermissionException"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictException"
           },
           "422": {
             "$ref": "#/components/responses/ValidationException"
@@ -1036,6 +1146,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -1079,7 +1194,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "Number of items per page.",
+            "description": "Number of items per page, up to 100.",
             "schema": {
               "type": "integer",
               "default": 20
@@ -1191,6 +1306,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -1216,6 +1336,18 @@
         "summary": "Create a payment link",
         "tags": [
           "PaymentLink"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A unique key, 1 to 255 visible characters, so a retried request can never run twice. The first successful response is kept for 24 hours and replayed for the same key and body. Reusing a key with a different body returns 422.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -1269,7 +1401,18 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              },
+              "X-Idempotency-Replay": {
+                "$ref": "#/components/headers/X-Idempotency-Replay"
+              }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequestException"
           },
           "401": {
             "$ref": "#/components/responses/AuthenticationException"
@@ -1279,6 +1422,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFoundException"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictException"
           },
           "422": {
             "$ref": "#/components/responses/ValidationException"
@@ -1353,6 +1499,11 @@
                     "meta"
                   ]
                 }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
               }
             }
           },
@@ -1444,6 +1595,11 @@
                     "meta"
                   ]
                 }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
               }
             }
           },
@@ -1542,6 +1698,14 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              },
+              "X-Idempotency-Replay": {
+                "$ref": "#/components/headers/X-Idempotency-Replay"
+              }
             }
           },
           "400": {
@@ -1631,6 +1795,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -1683,7 +1852,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "Number of items per page.",
+            "description": "Number of items per page, up to 100.",
             "schema": {
               "type": "integer",
               "default": 20
@@ -1795,6 +1964,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -1883,6 +2057,14 @@
                     "meta"
                   ]
                 }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              },
+              "X-Idempotency-Replay": {
+                "$ref": "#/components/headers/X-Idempotency-Replay"
               }
             }
           },
@@ -1973,6 +2155,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -2016,7 +2203,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "Number of items per page.",
+            "description": "Number of items per page, up to 100.",
             "schema": {
               "type": "integer",
               "default": 20
@@ -2152,6 +2339,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -2177,6 +2369,18 @@
         "summary": "Create a price",
         "tags": [
           "Price"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A unique key, 1 to 255 visible characters, so a retried request can never run twice. The first successful response is kept for 24 hours and replayed for the same key and body. Reusing a key with a different body returns 422.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -2230,7 +2434,18 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              },
+              "X-Idempotency-Replay": {
+                "$ref": "#/components/headers/X-Idempotency-Replay"
+              }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequestException"
           },
           "401": {
             "$ref": "#/components/responses/AuthenticationException"
@@ -2240,6 +2455,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFoundException"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictException"
           },
           "422": {
             "$ref": "#/components/responses/ValidationException"
@@ -2314,6 +2532,11 @@
                     "meta"
                   ]
                 }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
               }
             }
           },
@@ -2405,6 +2628,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -2451,7 +2679,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "Number of items per page.",
+            "description": "Number of items per page, up to 100.",
             "schema": {
               "type": "integer",
               "default": 20
@@ -2579,6 +2807,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -2604,6 +2837,18 @@
         "summary": "Create a product",
         "tags": [
           "Product"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A unique key, 1 to 255 visible characters, so a retried request can never run twice. The first successful response is kept for 24 hours and replayed for the same key and body. Reusing a key with a different body returns 422.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -2657,13 +2902,27 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              },
+              "X-Idempotency-Replay": {
+                "$ref": "#/components/headers/X-Idempotency-Replay"
+              }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequestException"
           },
           "401": {
             "$ref": "#/components/responses/AuthenticationException"
           },
           "403": {
             "$ref": "#/components/responses/PermissionException"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictException"
           },
           "422": {
             "$ref": "#/components/responses/ValidationException"
@@ -2738,6 +2997,11 @@
                     "meta"
                   ]
                 }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
               }
             }
           },
@@ -2828,6 +3092,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -2912,6 +3181,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -2955,7 +3229,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "Number of items per page.",
+            "description": "Number of items per page, up to 100.",
             "schema": {
               "type": "integer",
               "default": 20
@@ -3099,6 +3373,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -3124,6 +3403,18 @@
         "summary": "Create a subscription",
         "tags": [
           "Subscription"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A unique key, 1 to 255 visible characters, so a retried request can never run twice. The first successful response is kept for 24 hours and replayed for the same key and body. Reusing a key with a different body returns 422.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -3177,7 +3468,18 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              },
+              "X-Idempotency-Replay": {
+                "$ref": "#/components/headers/X-Idempotency-Replay"
+              }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequestException"
           },
           "401": {
             "$ref": "#/components/responses/AuthenticationException"
@@ -3187,6 +3489,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFoundException"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictException"
           },
           "422": {
             "$ref": "#/components/responses/ValidationException"
@@ -3261,6 +3566,11 @@
                     "meta"
                   ]
                 }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
               }
             }
           },
@@ -3352,6 +3662,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -3393,6 +3708,16 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A unique key, 1 to 255 visible characters, so a retried request can never run twice. The first successful response is kept for 24 hours and replayed for the same key and body. Reusing a key with a different body returns 422.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
             }
           }
         ],
@@ -3447,7 +3772,18 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              },
+              "X-Idempotency-Replay": {
+                "$ref": "#/components/headers/X-Idempotency-Replay"
+              }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequestException"
           },
           "401": {
             "$ref": "#/components/responses/AuthenticationException"
@@ -3457,6 +3793,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFoundException"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictException"
           },
           "422": {
             "$ref": "#/components/responses/ValidationException"
@@ -3489,11 +3828,29 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number to return.",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "Number of items per page, up to 100.",
+            "schema": {
+              "type": "integer",
+              "default": 20
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "The subscription’s invoices, newest first.",
+            "description": "A page of the subscription’s invoices, newest first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3514,16 +3871,77 @@
                     "meta": {
                       "type": "object",
                       "properties": {
+                        "current_page": {
+                          "type": "integer"
+                        },
+                        "from": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "last_page": {
+                          "type": "integer"
+                        },
+                        "per_page": {
+                          "type": "integer"
+                        },
+                        "to": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "total": {
+                          "type": "integer"
+                        },
+                        "path": {
+                          "type": "string"
+                        },
                         "timestamp": {
                           "type": "string"
                         },
                         "request_id": {
                           "type": "string"
+                        },
+                        "links": {
+                          "type": "array",
+                          "description": "Links to each page, for building a pager.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "active": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "label",
+                              "active"
+                            ]
+                          }
                         }
                       },
                       "required": [
+                        "current_page",
+                        "from",
+                        "last_page",
+                        "per_page",
+                        "to",
+                        "total",
+                        "path",
                         "timestamp",
-                        "request_id"
+                        "request_id",
+                        "links"
                       ]
                     }
                   },
@@ -3534,6 +3952,11 @@
                     "meta"
                   ]
                 }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
               }
             }
           },
@@ -3640,6 +4063,14 @@
                     "meta"
                   ]
                 }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              },
+              "X-Idempotency-Replay": {
+                "$ref": "#/components/headers/X-Idempotency-Replay"
               }
             }
           },
@@ -3823,6 +4254,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -3866,11 +4302,67 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "Number of items per page.",
+            "description": "Number of items per page, up to 100.",
             "schema": {
               "type": "integer",
               "default": 20
             }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "pending, processing, successful, completed, failed, reversed, refunded or cancelled.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "successful"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "credit for money in, debit for money out.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "credit"
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "description": "card, bank_transfer, ussd or qr.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "card"
+          },
+          {
+            "name": "customer_id",
+            "in": "query",
+            "description": "Only this customer’s transactions.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "cus_bo3mridxoahr"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Only transactions created on or after this date (YYYY-MM-DD).",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": "2026-12-01"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Only transactions created on or before this date (YYYY-MM-DD).",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": "2026-12-31"
           }
         ],
         "responses": {
@@ -3978,6 +4470,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -4057,6 +4554,11 @@
                   ]
                 }
               }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
             }
           },
           "401": {
@@ -4078,6 +4580,388 @@
             "$ref": "#/components/responses/ServiceUnavailableException"
           }
         }
+      }
+    }
+  },
+  "webhooks": {
+    "payment.successful": {
+      "post": {
+        "operationId": "paymentSuccessfulWebhook",
+        "description": "Verify X-Alaje-Signature over the raw body before trusting the event, and reject a timestamp more than 5 minutes old. An attempt not answered with a 2xx status is retried up to four more times, each signed with its own time.",
+        "summary": "A payment completed and the money is in your balance",
+        "tags": [
+          "Webhook"
+        ],
+        "parameters": [
+          {
+            "name": "X-Alaje-Timestamp",
+            "in": "header",
+            "required": true,
+            "description": "Unix time, in seconds, when this attempt was sent.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1765972800"
+          },
+          {
+            "name": "X-Alaje-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`sha256=` followed by the hex HMAC-SHA256 of `<X-Alaje-Timestamp>.<raw request body>`, keyed with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Alaje-Event",
+            "in": "header",
+            "required": true,
+            "description": "The event name, the same as `event` in the body.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "payment.successful"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "const": "payment.successful"
+                  },
+                  "data": {
+                    "$ref": "#/components/schemas/PaymentWebhookData"
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "When this attempt was sent. The same moment as X-Alaje-Timestamp."
+                  }
+                },
+                "required": [
+                  "event",
+                  "data",
+                  "timestamp"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "You received the event."
+          }
+        },
+        "security": []
+      }
+    },
+    "payment.failed": {
+      "post": {
+        "operationId": "paymentFailedWebhook",
+        "description": "Verify X-Alaje-Signature over the raw body before trusting the event, and reject a timestamp more than 5 minutes old. An attempt not answered with a 2xx status is retried up to four more times, each signed with its own time.",
+        "summary": "A payment failed or expired",
+        "tags": [
+          "Webhook"
+        ],
+        "parameters": [
+          {
+            "name": "X-Alaje-Timestamp",
+            "in": "header",
+            "required": true,
+            "description": "Unix time, in seconds, when this attempt was sent.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1765972800"
+          },
+          {
+            "name": "X-Alaje-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`sha256=` followed by the hex HMAC-SHA256 of `<X-Alaje-Timestamp>.<raw request body>`, keyed with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Alaje-Event",
+            "in": "header",
+            "required": true,
+            "description": "The event name, the same as `event` in the body.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "payment.failed"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "const": "payment.failed"
+                  },
+                  "data": {
+                    "$ref": "#/components/schemas/PaymentWebhookData"
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "When this attempt was sent. The same moment as X-Alaje-Timestamp."
+                  }
+                },
+                "required": [
+                  "event",
+                  "data",
+                  "timestamp"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "You received the event."
+          }
+        },
+        "security": []
+      }
+    },
+    "payout.successful": {
+      "post": {
+        "operationId": "payoutSuccessfulWebhook",
+        "description": "Verify X-Alaje-Signature over the raw body before trusting the event, and reject a timestamp more than 5 minutes old. An attempt not answered with a 2xx status is retried up to four more times, each signed with its own time.",
+        "summary": "A payout reached the recipient’s bank account",
+        "tags": [
+          "Webhook"
+        ],
+        "parameters": [
+          {
+            "name": "X-Alaje-Timestamp",
+            "in": "header",
+            "required": true,
+            "description": "Unix time, in seconds, when this attempt was sent.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1765972800"
+          },
+          {
+            "name": "X-Alaje-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`sha256=` followed by the hex HMAC-SHA256 of `<X-Alaje-Timestamp>.<raw request body>`, keyed with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Alaje-Event",
+            "in": "header",
+            "required": true,
+            "description": "The event name, the same as `event` in the body.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "payout.successful"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "const": "payout.successful"
+                  },
+                  "data": {
+                    "$ref": "#/components/schemas/PayoutResource"
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "When this attempt was sent. The same moment as X-Alaje-Timestamp."
+                  }
+                },
+                "required": [
+                  "event",
+                  "data",
+                  "timestamp"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "You received the event."
+          }
+        },
+        "security": []
+      }
+    },
+    "payout.failed": {
+      "post": {
+        "operationId": "payoutFailedWebhook",
+        "description": "Verify X-Alaje-Signature over the raw body before trusting the event, and reject a timestamp more than 5 minutes old. An attempt not answered with a 2xx status is retried up to four more times, each signed with its own time.",
+        "summary": "A payout failed and its amount returned to your balance",
+        "tags": [
+          "Webhook"
+        ],
+        "parameters": [
+          {
+            "name": "X-Alaje-Timestamp",
+            "in": "header",
+            "required": true,
+            "description": "Unix time, in seconds, when this attempt was sent.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1765972800"
+          },
+          {
+            "name": "X-Alaje-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`sha256=` followed by the hex HMAC-SHA256 of `<X-Alaje-Timestamp>.<raw request body>`, keyed with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Alaje-Event",
+            "in": "header",
+            "required": true,
+            "description": "The event name, the same as `event` in the body.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "payout.failed"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "const": "payout.failed"
+                  },
+                  "data": {
+                    "$ref": "#/components/schemas/PayoutResource"
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "When this attempt was sent. The same moment as X-Alaje-Timestamp."
+                  }
+                },
+                "required": [
+                  "event",
+                  "data",
+                  "timestamp"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "You received the event."
+          }
+        },
+        "security": []
+      }
+    },
+    "webhook.test": {
+      "post": {
+        "operationId": "webhookTestWebhook",
+        "description": "Verify X-Alaje-Signature over the raw body before trusting the event, and reject a timestamp more than 5 minutes old. An attempt not answered with a 2xx status is retried up to four more times, each signed with its own time.",
+        "summary": "You sent a test event",
+        "tags": [
+          "Webhook"
+        ],
+        "parameters": [
+          {
+            "name": "X-Alaje-Timestamp",
+            "in": "header",
+            "required": true,
+            "description": "Unix time, in seconds, when this attempt was sent.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1765972800"
+          },
+          {
+            "name": "X-Alaje-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`sha256=` followed by the hex HMAC-SHA256 of `<X-Alaje-Timestamp>.<raw request body>`, keyed with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Alaje-Event",
+            "in": "header",
+            "required": true,
+            "description": "The event name, the same as `event` in the body.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "webhook.test"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "const": "webhook.test"
+                  },
+                  "data": {
+                    "$ref": "#/components/schemas/TestWebhookData"
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "When this attempt was sent. The same moment as X-Alaje-Timestamp."
+                  }
+                },
+                "required": [
+                  "event",
+                  "data",
+                  "timestamp"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "You received the event."
+          }
+        },
+        "security": []
       }
     }
   },
@@ -5515,6 +6399,166 @@
         ],
         "title": "PaymentLinkType"
       },
+      "PaymentWebhookData": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "successful",
+              "failed"
+            ]
+          },
+          "amount": {
+            "type": "integer",
+            "description": "Amount, in kobo."
+          },
+          "fee": {
+            "type": "integer",
+            "description": "Alajepay’s fee, in kobo."
+          },
+          "net_amount": {
+            "type": "integer",
+            "description": "Amount after fees, in kobo."
+          },
+          "currency": {
+            "type": "string"
+          },
+          "channel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "card",
+              "bank_transfer",
+              "ussd",
+              "qr",
+              null
+            ]
+          },
+          "paid_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "customer": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "email",
+              "name"
+            ]
+          },
+          "metadata": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "What you sent when you initialized the transaction."
+          },
+          "virtual_account": {
+            "type": "object",
+            "description": "The virtual account paid into. Sent only for transfers into one.",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "reference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "account_number": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "customer": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "email",
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "reference",
+              "account_number",
+              "customer"
+            ]
+          },
+          "sender": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Who sent the transfer, as reported by their bank. Sent only for transfers into a virtual account."
+          },
+          "narration": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Sent only for transfers into a virtual account."
+          }
+        },
+        "required": [
+          "reference",
+          "status",
+          "amount",
+          "fee",
+          "net_amount",
+          "currency",
+          "channel",
+          "paid_at",
+          "customer",
+          "metadata"
+        ],
+        "title": "PaymentWebhookData"
+      },
       "PayoutBatchResource": {
         "type": "object",
         "properties": {
@@ -6357,6 +7401,23 @@
         ],
         "title": "SubscriptionResource"
       },
+      "TestWebhookData": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "message",
+          "sent_at"
+        ],
+        "title": "TestWebhookData"
+      },
       "TransactionGateway": {
         "type": "string",
         "enum": [
@@ -6678,18 +7739,6 @@
               }
             },
             "additionalProperties": {}
-          },
-          "amount": {
-            "type": "string"
-          },
-          "currency": {
-            "type": "string"
-          },
-          "interval": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string"
           }
         },
         "title": "UpdatePriceRequest"
@@ -6814,6 +7863,11 @@
               }
             }
           }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "$ref": "#/components/headers/X-Request-ID"
+          }
         }
       },
       "AuthenticationException": {
@@ -6885,6 +7939,11 @@
                 "summary": "The API key provided has been revoked. Generate a new key from your dashboard."
               }
             }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "$ref": "#/components/headers/X-Request-ID"
           }
         }
       },
@@ -7018,6 +8077,11 @@
               }
             }
           }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "$ref": "#/components/headers/X-Request-ID"
+          }
         }
       },
       "NotFoundException": {
@@ -7049,6 +8113,11 @@
                 "summary": "The requested resource was not found."
               }
             }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "$ref": "#/components/headers/X-Request-ID"
           }
         }
       },
@@ -7089,6 +8158,9 @@
             "schema": {
               "type": "string"
             }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/X-Request-ID"
           }
         }
       },
@@ -7149,6 +8221,9 @@
             "schema": {
               "type": "integer"
             }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/X-Request-ID"
           }
         }
       },
@@ -7295,6 +8370,11 @@
               }
             }
           }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "$ref": "#/components/headers/X-Request-ID"
+          }
         }
       },
       "RateLimitException": {
@@ -7352,6 +8432,9 @@
             "schema": {
               "type": "integer"
             }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/X-Request-ID"
           }
         }
       },
@@ -7384,6 +8467,11 @@
                 "summary": "Something went wrong on our end. If this keeps happening, contact support with the request_id."
               }
             }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "$ref": "#/components/headers/X-Request-ID"
           }
         }
       },
@@ -7424,6 +8512,9 @@
             "schema": {
               "type": "integer"
             }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/X-Request-ID"
           }
         }
       },
@@ -7464,7 +8555,27 @@
             "schema": {
               "type": "integer"
             }
+          },
+          "X-Request-ID": {
+            "$ref": "#/components/headers/X-Request-ID"
           }
+        }
+      }
+    },
+    "headers": {
+      "X-Request-ID": {
+        "description": "The request’s ID, the same as `meta.request_id` (which, in a replayed idempotent response, is the original request’s). Quote it when you contact support. Send your own X-Request-ID (1 to 128 letters, digits, `.`, `_`, `:` or `-`) to have it used instead; any other value is replaced.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "X-Idempotency-Replay": {
+        "description": "Sent as `true` when this is the stored response of an earlier request with the same Idempotency-Key. Absent otherwise.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "true"
+          ]
         }
       }
     }
