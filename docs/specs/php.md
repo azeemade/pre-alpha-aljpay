@@ -37,7 +37,6 @@ $client = new Client(
         baseUrl: 'http://127.0.0.1:8080',
         timeout: 10.0,            // seconds, per attempt
         maxRetries: 2,
-        apiVersion: null,         // reserved (G-07)
         appInfo: 'my-shop/1.4.0',
         debugHook: fn (DebugEvent $e) => error_log((string) $e),
         httpClient: null,         // ?Psr\Http\Client\ClientInterface; discovered when null
@@ -92,9 +91,12 @@ $init->idempotencyKey;   // the key used, generated if not supplied
 | `payoutBatches` | `create(CreatePayoutBatch $p, …)`, `retrieve(string $reference, …)` | `PayoutBatch` |
 | `products` | `create`, `retrieve`, `update(string $id, UpdateProduct $p, …)`, `list`, `all`, `archive(string $id, …): void` | `Product` |
 | `prices` | `create`, `retrieve`, `update`, `list`, `all` | `Price` |
-| `subscriptions` | `create`, `retrieve`, `update`, `list`, `all`, `cancel(string $id, ?CancelSubscription $p = null, …)`, `listInvoices(string $id, …)` | `Subscription`, `list<SubscriptionInvoice>` |
+| `subscriptions` | `create`, `retrieve`, `update`, `list`, `all`, `cancel(string $id, ?CancelSubscription $p = null, …)`, `listInvoices(string $id, …)`, `allInvoices(string $id, …)` | `Subscription`, `SubscriptionInvoice` |
 | `paymentLinks` | `create`, `retrieve`, `update(string $id, CreatePaymentLink $p, …)`, `list`, `all` | `PaymentLink` |
-| `Webhook` (static) | `Webhook::verify(string $payload, array $headers, string $secret, int $tolerance = 300): WebhookEvent` | blocked on G-08 |
+| `customers` | `create`, `retrieve`, `update`, `list`, `all` | `Customer` |
+| `banks` | `list(BankListType $type, …)`, `resolve(ResolveBankAccount $p, …)` | `list<Bank>`, `ResolvedBankAccount` |
+| `virtualAccounts` | `create`, `retrieve`, `list`, `all`, `simulatePayment(SimulatePayment $p, …)` | `VirtualAccount`, `SimulatedPayment` |
+| `Webhook` (static) | `Webhook::verify(string $payload, array $headers, string $secret, int $tolerance = 300): WebhookEvent` | `WebhookEvent` |
 
 Every public method has PHPDoc that states the HTTP call, the behaviour notes from common.md 2.2, and the exceptions it can throw.
 
@@ -153,7 +155,7 @@ Every SDK exception implements the marker interface `Exception\AlajepayException
 
 ## 7. Webhook verification
 
-`Webhook::verify()` per common.md 7, using `hash_hmac('sha256', …)` and `hash_equals()` for the constant-time comparison. Headers are matched case-insensitively. Blocked on G-08.
+`Webhook::verify()` per common.md 7, using `hash_hmac('sha256', …)` and `hash_equals()` for the constant-time comparison. Headers are matched case-insensitively.
 
 ## 8. Testing
 
@@ -192,10 +194,10 @@ Every SDK exception implements the marker interface `Exception\AlajepayException
 | P6 | Products and prices | `feat/php-products-prices` |
 | P7 | Subscriptions and invoices | `feat/php-subscriptions` |
 | P8 | Payment links | `feat/php-payment-links` |
-| P9 | Webhook verification (after G-08) | `feat/php-webhooks` |
-| P10 | Laravel bridge | `feat/php-laravel-bridge` |
-| P11 | README usage guide, examples, smoke test; ready for `php/v0.1.0` | `docs/php-usage-guide` |
-| opt | Customers and banks (if G-12 is accepted) | `feat/php-customers-banks` |
+| P9 | Customers, banks and virtual accounts | `feat/php-customers-banks-accounts` |
+| P10 | Webhook verification | `feat/php-webhooks` |
+| P11 | Laravel bridge | `feat/php-laravel-bridge` |
+| P12 | README usage guide, examples, smoke test; ready for `php/v0.1.0` | `docs/php-usage-guide` |
 
 ## 11. Open questions
 
@@ -204,4 +206,4 @@ Every SDK exception implements the marker interface `Exception\AlajepayException
 3. **Params style:** typed param objects with named arguments (proposed), arrays with PHPDoc array shapes, or both?
 4. **Timeouts with injected clients:** acceptable to document that injected PSR-18 clients bring their own timeout?
 5. **Dev dependencies:** approve `symfony/http-client`, `nyholm/psr7`, `illuminate/support` and `orchestra/testbench` (dev only)?
-6. Shared questions: [`common.md` section 11](common.md#11-open-questions) and [`spec-gaps.md`](../spec-gaps.md) (G-02, G-08, G-12).
+6. Shared questions: [`common.md` section 11](common.md#11-open-questions) and [`spec-gaps.md`](../spec-gaps.md).
