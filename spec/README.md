@@ -12,17 +12,17 @@ Every SDK in this repo is built and tested against these files, never against th
 
 - Pinned on: 2026-12-19, from staging (`https://api.stg.alajepay.com/docs/api.json`)
 - Spec `info.version`: `1.0.0`
-- Examples recorded at: `2026-12-19T12:57:37.665Z`
+- Examples recorded at: `2026-12-19T13:23:25.112Z`
 - SHA-256:
   - `openapi.json` `f658ae31ed8b5640efcf9cdf90f45e7d498be72bdb5ce6ab5e87d1ec7f3fcf12`
   - `errors.json` `0dc3cd5361dc7c7bfebb28bc304d98e25cab08aa3fdd04fdadf0496a271f7b58`
-  - `examples.json` `17f63a607ab0c791e0e3dc2b7d30a9023ae484486e4990d14cb94f5e573c8757`
+  - `examples.json` `df77bfec0eba05dad136208d8cb60e3606942b0cf40ede270d1ac907068e964d`
 
 This pin describes what runs on staging. **Production does not have these changes yet**: until it does, it ignores `Idempotency-Key` on most POSTs and signs webhooks the old way. Don't release an SDK built on this pin before production is updated.
 
 `openapi.json` differs from its source in one place, which must be reapplied after an update: `servers[0].url` is the production host, `https://api.alajepay.com/api/v1`, where the source names the staging host (G-10).
 
-`examples.json` was recorded against staging, except for the successful `initializeTransaction`, `verifyTransaction`, `listTransactions` and `retrieveTransaction` responses and the legacy plan operations. Those are from the 2026-12-18 recording, because the staging account could not create a transaction (G-15).
+`examples.json` was recorded against staging, except for the legacy plan operations, which are older (G-09). The API returns the IP address and browser of whoever made a transaction, so the recorder replaces them with `203.0.113.10` and `example-client/1.0`. Check that a new recording has no real ones before committing it.
 
 Check a copy with `shasum -a 256 spec/*.json`.
 
