@@ -12,17 +12,17 @@ Every SDK in this repo is built and tested against these files, never against th
 
 - Pinned on: 2026-12-19, from staging (`https://api.stg.alajepay.com/docs/api.json`)
 - Spec `info.version`: `1.0.0`
-- Examples recorded at: `2026-12-18T13:18:39.364Z`
+- Examples recorded at: `2026-12-19T12:57:37.665Z`
 - SHA-256:
   - `openapi.json` `809df2bb2a6c54e439f65b0107d1de25914d08d37eef84ab699c68a43e747b02`
   - `errors.json` `0dc3cd5361dc7c7bfebb28bc304d98e25cab08aa3fdd04fdadf0496a271f7b58`
-  - `examples.json` `646903f8095d9ceea53c789c2afb5f484af851468d732a2f961c778526602023`
+  - `examples.json` `17f63a607ab0c791e0e3dc2b7d30a9023ae484486e4990d14cb94f5e573c8757`
 
 This pin describes what runs on staging. **Production does not have these changes yet**: until it does, it ignores `Idempotency-Key` on most POSTs and signs webhooks the old way. Don't release an SDK built on this pin before production is updated.
 
 `openapi.json` differs from its source in one place, which must be reapplied after an update: `servers[0].url` is the production host, `https://api.alajepay.com/api/v1`, where the source names the staging host (G-10).
 
-`examples.json` is older than the spec. Its `listSubscriptionInvoices` recording predates pagination and no longer matches (G-15).
+`examples.json` was recorded against staging, except for the successful `initializeTransaction`, `verifyTransaction`, `listTransactions` and `retrieveTransaction` responses and the legacy plan operations. Those are from the 2026-12-18 recording, because the staging account could not create a transaction (G-15).
 
 Check a copy with `shasum -a 256 spec/*.json`.
 
