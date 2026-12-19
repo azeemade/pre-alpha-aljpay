@@ -98,7 +98,7 @@ Every operation accepts optional per-request options:
 ### 3.2 Money
 
 - Every amount is an integer number of **kobo** in a signed 64-bit type. ₦2,500.00 is `250000`. There is no float anywhere on the money path: not in models, not in helpers, not in tests.
-- Response amounts typed `number` in the spec are decoded as integers. A fractional value is a decode error that names the field (G-02).
+- Response amounts are decoded as integers. A fractional value is a decode error that names the field (G-02).
 - Currency is a separate ISO 4217 string; the API defaults to `NGN`. SDKs don't validate currency codes beyond "three uppercase letters" (the API is the authority).
 - Formatting helpers (e.g. `₦2,500.00`) are optional and, if present, use integer arithmetic only.
 

@@ -12,7 +12,7 @@ The current pin describes staging. A gap closed on 2026-12-19 is fixed there, bu
 
 | # | Phase 0 item | Status | What the pinned spec shows | SDK switch |
 |---|---|---|---|---|
-| P0-1 | Spec complete: every endpoint, body, response and error | blocked (partial) | Errors (G-01), response schemas (G-03) and webhooks (G-08) are described. Response amounts are still typed `number` (G-02). | none; gaps listed below |
+| P0-1 | Spec complete: every endpoint, body, response and error | done on staging | Errors (G-01), amounts (G-02), response schemas (G-03) and webhooks (G-08) are described. | none |
 | P0-2 | Same pagination and error envelope everywhere | done on staging | Every error uses `ErrorResponse`. Every list is paginated the same way, except `GET /banks`, which returns the whole list. | none |
 | P0-3 | Dated API version header | deferred | v1 in the URL is the version. No dated header is planned yet (G-07). | none |
 | P0-4 | `Idempotency-Key` on POST, `Retry-After` on 429/503 | done on staging | `Retry-After` is declared on 409, 429, 502 and 503. `Idempotency-Key` is declared on every POST except the lookup `POST /banks/resolve` (G-05). | POSTs that declare the header are retried |
@@ -32,13 +32,11 @@ Every error response now uses the shared `ErrorResponse` schema, and operations 
 
 **Decision:** SDKs parse `ErrorResponse`. The parser stays tolerant: it reads `error.code`, falls back to `error_code` lower-cased, then to a bare `{message, errors}` body, then to the HTTP status alone. Only 404 and 422 are recorded in `examples.json`; fixtures for other statuses use the examples in `openapi.json`.
 
-### G-02: Amount types are wrong (decided, waiting on the API)
+### G-02: Amount types are wrong (closed 2026-12-19)
 
-Response amounts are `["number", "null"]` on `TransactionResource.amount/fee/net_amount`, `PriceResource.amount`, `PaymentLinkResource.amount/total_collected`, `SubscriptionResource.amount` and `SubscriptionInvoiceResource.amount`. With an API key they are always integer kobo. The spec says `number` because dashboard sessions get naira from the same endpoints.
+Every amount in the spec is now an `integer` in kobo. `PaymentLinkResource.amount` can also be `null`, when the link sells a price. The API sends naira to dashboard sessions from the same endpoints, but API keys always get whole kobo, and the spec describes API keys. `LegacyPlanResource` still uses `number`; SDKs ignore it (G-09).
 
-`UpdatePriceRequest` no longer lists `amount`, `currency`, `interval` and `type` (fixed 2026-12-19). The API rejects all four: a price's terms can't change, but it can be disabled with `is_active`.
-
-**Ask:** type the response amounts as `integer`. Only the spec is wrong: the API already sends whole kobo to API keys and naira to dashboard sessions, and that stays as it is.
+`UpdatePriceRequest` no longer lists `amount`, `currency`, `interval` and `type`. The API rejects all four: a price's terms can't change, but it can be disabled with `is_active`.
 
 **Decision:** SDKs model amounts as integer kobo and fail decoding if the API ever sends a fractional value. `prices.update` accepts only `nickname`, `is_active` and `metadata`.
 
