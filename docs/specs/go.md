@@ -183,7 +183,7 @@ Sub-package `github.com/azeemade/pre-alpha-aljpay/go/webhook`, so HTTP handlers 
 
 - `go test -race ./...`, table-driven tests, no assertion libraries.
 - Unit tests for the error mapping, retry decisions with a fake clock, `Kobo` decoding, enum fallback, redaction (a test logs through a buffer-backed `slog` handler and checks the key never appears) and `ListAll` early break.
-- **Conformance:** `conformance_test.go` walks `../conformance/**/*.json` (path found from the test file), and for each case starts an `httptest.Server` whose handler replays the exchanges and records requests. Each case runs as a subtest (`t.Run(fixture.ID, …)`), in parallel.
+- **Conformance:** `conformance_test.go` walks `../conformance/*/*.json` (path found from the test file), and for each case starts an `httptest.Server` whose handler replays the exchanges and records requests. Each case runs as a subtest (`t.Run(fixture.ID, …)`), in parallel.
 - **Smoke:** `smoke_test.go` behind `PRE_ALPHA_ALJPAY_SMOKE=1`, refusing `sk_live_` keys.
 - **Examples:** `example_test.go` with `Example…` functions, which double as pkg.go.dev docs.
 - Lint: `gofmt`, `go vet`, `staticcheck`.

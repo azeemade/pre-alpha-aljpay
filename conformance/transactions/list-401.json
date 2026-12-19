@@ -1,0 +1,50 @@
+{
+  "id": "transactions.list-401",
+  "description": "A key the API does not know is an authentication error and is not retried.",
+  "status": "stable",
+  "operation": "transactions.list",
+  "input": {},
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions",
+        "headers": {
+          "Authorization": "Bearer sk_test_conformance",
+          "Accept": "application/json"
+        },
+        "headers_present": [
+          "User-Agent"
+        ]
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "status": false,
+          "message": "The API key provided is invalid.",
+          "error_code": "INVALID_API_KEY",
+          "error": {
+            "type": "authentication_error",
+            "code": "invalid_api_key",
+            "message": "The API key provided is invalid.",
+            "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-invalid_api_key",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          },
+          "data": null,
+          "meta": {
+            "timestamp": "2026-01-01T00:00:00+00:00",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "error": {
+      "class": "AuthenticationError",
+      "code": "invalid_api_key",
+      "http_status": 401,
+      "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+    }
+  }
+}

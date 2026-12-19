@@ -1,0 +1,54 @@
+{
+  "id": "transactions.retrieve-404",
+  "description": "An unknown transaction is a not-found error and is not retried.",
+  "status": "stable",
+  "operation": "transactions.retrieve",
+  "input": {
+    "path": {
+      "id": "txn_doesnotexist"
+    }
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions/txn_doesnotexist",
+        "headers": {
+          "Authorization": "Bearer sk_test_conformance",
+          "Accept": "application/json"
+        },
+        "headers_present": [
+          "User-Agent"
+        ]
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "status": false,
+          "message": "The requested resource was not found.",
+          "error_code": "RESOURCE_NOT_FOUND",
+          "error": {
+            "type": "not_found_error",
+            "code": "resource_not_found",
+            "message": "The requested resource was not found.",
+            "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-resource_not_found",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          },
+          "data": null,
+          "meta": {
+            "timestamp": "2026-01-01T00:00:00+00:00",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "error": {
+      "class": "NotFoundError",
+      "code": "resource_not_found",
+      "http_status": 404,
+      "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+    }
+  }
+}

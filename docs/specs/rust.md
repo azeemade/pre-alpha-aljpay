@@ -162,7 +162,7 @@ Rustdoc explains pinning in two sentences, since `Stream` users hit it immediate
 
 - `cargo test` with `#[tokio::test]`; `tokio::time::pause()` for retry timing.
 - Unit tests for `Kobo` decoding, enum fallback, error mapping, redaction (`format!("{:?}", client)` never contains the key), builders.
-- **Conformance:** `tests/conformance.rs` loads every `../conformance/**/*.json` and, per case, mounts the exchanges as ordered `wiremock` mocks (`Mock::given(method(..)).and(path(..)).and(header(..)).and(body_json(..))` with `.up_to_n_times(1)` and `.expect(1)`), then calls the operation and checks the result.
+- **Conformance:** `tests/conformance.rs` loads every `../conformance/*/*.json` and, per case, mounts the exchanges as ordered `wiremock` mocks (`Mock::given(method(..)).and(path(..)).and(header(..)).and(body_json(..))` with `.up_to_n_times(1)` and `.expect(1)`), then calls the operation and checks the result.
 - **Smoke:** `tests/smoke.rs`, `#[ignore]` by default, run with `PRE_ALPHA_ALJPAY_SMOKE=1 cargo test -- --ignored`, refusing `sk_live_` keys.
 - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and the MSRV job (`rust-version = "1.85"`, raised in the PR that adds dependencies if they need it).
 

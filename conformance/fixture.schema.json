@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/azeemade/pre-alpha-aljpay/conformance/fixture.schema.json",
+  "title": "Conformance fixture",
+  "description": "One SDK call, the HTTP exchanges the mock server expects and replays, and the outcome the SDK must produce.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "description", "status", "operation", "input", "exchanges", "expect"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "The file's path without `.json`, with `/` as `.`: `transactions.list-401`.",
+      "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+    },
+    "description": { "type": "string", "minLength": 1 },
+    "status": {
+      "description": "`provisional` fixtures rest on an open gap in docs/spec-gaps.md. They still run and must pass.",
+      "enum": ["stable", "provisional"]
+    },
+    "operation": {
+      "type": "string",
+      "description": "Language-neutral operation from docs/specs/common.md 2.2, as `<resource>.<method>`.",
+      "pattern": "^[a-z_]+\\.[a-z_]+$"
+    },
+    "config": {
+      "type": "object",
+      "description": "Client options. The runner adds the mock server's base URL.",
+      "additionalProperties": false,
+      "properties": {
+        "secret_key": { "enum": ["sk_test_conformance", "sk_live_conformance"], "default": "sk_test_conformance" },
+        "max_retries": { "type": "integer", "minimum": 0, "default": 2 }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "object",
+          "description": "Arguments that go in the URL path, by the name the spec gives them.",
+          "additionalProperties": { "type": "string" }
+        },
+        "params": { "type": "object", "description": "Body or query parameters, by wire name." },
+        "options": {
+          "type": "object",
+          "description": "Per-request options.",
+          "additionalProperties": false,
+          "properties": {
+            "idempotency_key": { "type": "string" },
+            "max_retries": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "exchanges": {
+      "type": "array",
+      "description": "The requests the SDK must send, in order, and the response to each.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["request", "response"],
+        "properties": {
+          "request": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["method", "path"],
+            "properties": {
+              "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+              "path": { "type": "string", "pattern": "^/", "description": "Path after the base URL, as sent." },
+              "query": {
+                "type": "object",
+                "description": "The whole query string, decoded. Left out means there must be none.",
+                "additionalProperties": { "type": "string" }
+              },
+              "headers": {
+                "type": "object",
+                "description": "Headers that must have exactly this value.",
+                "additionalProperties": { "type": "string" }
+              },
+              "headers_present": {
+                "type": "array",
+                "description": "Headers that must be sent, with any value.",
+                "items": { "type": "string" }
+              },
+              "headers_absent": {
+                "type": "array",
+                "description": "Headers that must not be sent.",
+                "items": { "type": "string" }
+              },
+              "body": { "description": "The whole JSON body. Left out means there must be none." }
+            }
+          },
+          "response": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "body"],
+            "properties": {
+              "status": { "type": "integer", "minimum": 100, "maximum": 599 },
+              "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+              "body": {}
+            }
+          }
+        }
+      }
+    },
+    "expect": {
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [{ "required": ["result"] }, { "required": ["error"] }],
+      "properties": {
+        "result": {
+          "description": "Subset of the result, by wire name. Arrays must have the same length. For `list_all`, the array of every item yielded."
+        },
+        "request_id": { "type": "string", "description": "The request ID the result carries." },
+        "idempotency_key": { "type": "string", "description": "The idempotency key the result or error carries." },
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["class", "code", "http_status"],
+          "properties": {
+            "class": {
+              "enum": [
+                "ValidationError", "InvalidRequestError", "AuthenticationError", "PermissionError", "LiveModeNotApprovedError",
+                "NotFoundError", "ConflictError", "IdempotencyError", "RateLimitError", "ServerError", "ApiError"
+              ]
+            },
+            "code": { "type": "string" },
+            "http_status": { "type": "integer" },
+            "param": { "type": "string" },
+            "request_id": { "type": "string" },
+            "field_errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["field", "code", "message"],
+                "properties": {
+                  "field": { "type": "string" },
+                  "code": { "type": "string" },
+                  "message": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "sleeps_ms": {
+          "type": "array",
+          "description": "Exact delay before each retry. Left out, along with sleeps_ms_range, means the SDK must not sleep.",
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "sleeps_ms_range": {
+          "type": "array",
+          "description": "Shortest and longest allowed delay before each retry, for jittered backoff.",
+          "items": { "type": "array", "prefixItems": [{ "type": "integer" }, { "type": "integer" }], "items": false, "minItems": 2 }
+        }
+      },
+      "not": { "required": ["sleeps_ms", "sleeps_ms_range"] }
+    }
+  }
+}

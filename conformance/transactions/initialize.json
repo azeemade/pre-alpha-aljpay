@@ -1,0 +1,75 @@
+{
+  "id": "transactions.initialize",
+  "description": "Initializing a transaction sends the body and the caller's idempotency key, and returns the checkout URL.",
+  "status": "stable",
+  "operation": "transactions.initialize",
+  "input": {
+    "params": {
+      "amount": 30000,
+      "email": "ada@example.com",
+      "channel": [
+        "card",
+        "bank_transfer"
+      ],
+      "callback_url": "https://example.com/orders/1001/paid",
+      "metadata": {
+        "order_id": "ORD-1001"
+      }
+    },
+    "options": {
+      "idempotency_key": "fixture-key-1"
+    }
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions/initialize",
+        "headers": {
+          "Authorization": "Bearer sk_test_conformance",
+          "Accept": "application/json",
+          "Idempotency-Key": "fixture-key-1",
+          "Content-Type": "application/json"
+        },
+        "headers_present": [
+          "User-Agent"
+        ],
+        "body": {
+          "amount": 30000,
+          "email": "ada@example.com",
+          "channel": [
+            "card",
+            "bank_transfer"
+          ],
+          "callback_url": "https://example.com/orders/1001/paid",
+          "metadata": {
+            "order_id": "ORD-1001"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "status": true,
+          "message": "Transaction initialized.",
+          "data": {
+            "reference": "ALJ_CONF001_ABC",
+            "checkout_url": "https://checkout.alajepay.com/conformance001"
+          },
+          "meta": {
+            "timestamp": "2026-12-19T12:00:00+00:00",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "result": {
+      "reference": "ALJ_CONF001_ABC",
+      "checkout_url": "https://checkout.alajepay.com/conformance001"
+    },
+    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b",
+    "idempotency_key": "fixture-key-1"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "transactions.initialize-403-live-mode-not-approved",
+  "description": "A live key on an account that is not approved yet has its own error class and is not retried.",
+  "status": "stable",
+  "operation": "transactions.initialize",
+  "config": {
+    "secret_key": "sk_live_conformance"
+  },
+  "input": {
+    "params": {
+      "amount": 30000,
+      "email": "ada@example.com"
+    },
+    "options": {
+      "idempotency_key": "fixture-key-1"
+    }
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions/initialize",
+        "headers": {
+          "Authorization": "Bearer sk_live_conformance",
+          "Accept": "application/json",
+          "Idempotency-Key": "fixture-key-1",
+          "Content-Type": "application/json"
+        },
+        "headers_present": [
+          "User-Agent"
+        ],
+        "body": {
+          "amount": 30000,
+          "email": "ada@example.com"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "status": false,
+          "message": "Your account isn’t approved for live mode yet. Finish onboarding and get approved to go live, and use your test key (sk_test_...) until then.",
+          "error_code": "LIVE_MODE_NOT_APPROVED",
+          "error": {
+            "type": "permission_error",
+            "code": "live_mode_not_approved",
+            "message": "Your account isn’t approved for live mode yet. Finish onboarding and get approved to go live, and use your test key (sk_test_...) until then.",
+            "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-live_mode_not_approved",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          },
+          "data": null,
+          "meta": {
+            "timestamp": "2026-01-01T00:00:00+00:00",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "error": {
+      "class": "LiveModeNotApprovedError",
+      "code": "live_mode_not_approved",
+      "http_status": 403,
+      "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+    },
+    "idempotency_key": "fixture-key-1"
+  }
+}

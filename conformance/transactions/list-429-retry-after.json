@@ -1,0 +1,136 @@
+{
+  "id": "transactions.list-429-retry-after",
+  "description": "A rate-limited request is retried after exactly the Retry-After delay.",
+  "status": "stable",
+  "operation": "transactions.list",
+  "config": {
+    "max_retries": 2
+  },
+  "input": {},
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions",
+        "headers": {
+          "Authorization": "Bearer sk_test_conformance",
+          "Accept": "application/json"
+        },
+        "headers_present": [
+          "User-Agent"
+        ]
+      },
+      "response": {
+        "status": 429,
+        "headers": {
+          "Retry-After": "2"
+        },
+        "body": {
+          "status": false,
+          "message": "Too many requests. Please slow down and retry after the time in the Retry-After header.",
+          "error_code": "RATE_LIMIT_EXCEEDED",
+          "error": {
+            "type": "rate_limit_error",
+            "code": "rate_limit_exceeded",
+            "message": "Too many requests. Please slow down and retry after the time in the Retry-After header.",
+            "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-rate_limit_exceeded",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          },
+          "data": null,
+          "meta": {
+            "timestamp": "2026-01-01T00:00:00+00:00",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions",
+        "headers": {
+          "Authorization": "Bearer sk_test_conformance",
+          "Accept": "application/json"
+        },
+        "headers_present": [
+          "User-Agent"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "status": true,
+          "message": "Transactions Retrieved.",
+          "data": [
+            {
+              "id": "txn_conformance001",
+              "reference": "ALJ_CONF001_ABC",
+              "gateway_reference": null,
+              "amount": 30000,
+              "fee": 450,
+              "net_amount": 29550,
+              "currency": "NGN",
+              "status": "successful",
+              "type": "credit",
+              "channel": "card",
+              "gateway": "alaje",
+              "customer": {
+                "id": "cus_conformance001",
+                "email": "ada@example.com",
+                "name": "Ada Okafor"
+              },
+              "description": null,
+              "metadata": {
+                "order_id": "ORD-1001"
+              },
+              "paid_at": "2026-12-01T09:05:00+00:00",
+              "created_at": "2026-12-01T09:00:00+00:00"
+            }
+          ],
+          "meta": {
+            "current_page": 1,
+            "from": 1,
+            "last_page": 1,
+            "links": [
+              {
+                "url": null,
+                "label": "&laquo; Previous",
+                "active": false
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=1",
+                "label": "1",
+                "active": true
+              },
+              {
+                "url": null,
+                "label": "Next &raquo;",
+                "active": false
+              }
+            ],
+            "path": "https://api.alajepay.com/api/v1/transactions",
+            "per_page": 20,
+            "to": 1,
+            "total": 1,
+            "timestamp": "2026-12-19T12:00:00+00:00",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "result": {
+      "data": [
+        {
+          "id": "txn_conformance001"
+        }
+      ],
+      "has_more": false
+    },
+    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b",
+    "sleeps_ms": [
+      2000
+    ]
+  }
+}
