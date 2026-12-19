@@ -1,0 +1,99 @@
+{
+  "id": "transactions.initialize-422",
+  "description": "A validation error lists every field that failed and is not retried.",
+  "status": "stable",
+  "operation": "transactions.initialize",
+  "input": {
+    "params": {
+      "amount": 50,
+      "email": "not-an-email"
+    },
+    "options": {
+      "idempotency_key": "fixture-key-1"
+    }
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions/initialize",
+        "headers": {
+          "Authorization": "Bearer sk_test_conformance",
+          "Accept": "application/json",
+          "Idempotency-Key": "fixture-key-1",
+          "Content-Type": "application/json"
+        },
+        "headers_present": [
+          "User-Agent"
+        ],
+        "body": {
+          "amount": 50,
+          "email": "not-an-email"
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "status": false,
+          "message": "The amount field must be at least 100. 1 more error found",
+          "error_code": "VALIDATION_FAILED",
+          "error": {
+            "type": "invalid_request_error",
+            "code": "validation_failed",
+            "message": "The amount field must be at least 100. 1 more error found",
+            "param": "amount",
+            "details": [
+              {
+                "field": "amount",
+                "code": "min",
+                "message": "The amount field must be at least 100."
+              },
+              {
+                "field": "email",
+                "code": "email",
+                "message": "The email field must be a valid email address."
+              }
+            ],
+            "doc_url": "https://api.stg.alajepay.com/docs/api/v1#error-validation_failed",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          },
+          "data": null,
+          "meta": {
+            "timestamp": "2026-12-19T12:00:00+00:00",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          },
+          "errors": {
+            "amount": [
+              "The amount field must be at least 100."
+            ],
+            "email": [
+              "The email field must be a valid email address."
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "error": {
+      "class": "ValidationError",
+      "code": "validation_failed",
+      "http_status": 422,
+      "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b",
+      "param": "amount",
+      "field_errors": [
+        {
+          "field": "amount",
+          "code": "min",
+          "message": "The amount field must be at least 100."
+        },
+        {
+          "field": "email",
+          "code": "email",
+          "message": "The email field must be a valid email address."
+        }
+      ]
+    },
+    "idempotency_key": "fixture-key-1"
+  }
+}

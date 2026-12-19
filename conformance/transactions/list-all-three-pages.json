@@ -1,0 +1,353 @@
+{
+  "id": "transactions.list-all-three-pages",
+  "description": "Listing everything walks the pages in order, repeats the filters on each request and stops after the last page.",
+  "status": "stable",
+  "operation": "transactions.list_all",
+  "input": {
+    "params": {
+      "per_page": 2,
+      "status": "successful"
+    }
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions",
+        "query": {
+          "page": "1",
+          "per_page": "2",
+          "status": "successful"
+        },
+        "headers": {
+          "Authorization": "Bearer sk_test_conformance",
+          "Accept": "application/json"
+        },
+        "headers_present": [
+          "User-Agent"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "status": true,
+          "message": "Transactions Retrieved.",
+          "data": [
+            {
+              "id": "txn_conformance005",
+              "reference": "ALJ_CONF005_ABC",
+              "gateway_reference": null,
+              "amount": 150000,
+              "fee": 2250,
+              "net_amount": 147750,
+              "currency": "NGN",
+              "status": "successful",
+              "type": "credit",
+              "channel": "card",
+              "gateway": "alaje",
+              "customer": {
+                "id": "cus_conformance001",
+                "email": "ada@example.com",
+                "name": "Ada Okafor"
+              },
+              "description": null,
+              "metadata": {
+                "order_id": "ORD-1005"
+              },
+              "paid_at": "2026-12-05T09:05:00+00:00",
+              "created_at": "2026-12-05T09:00:00+00:00"
+            },
+            {
+              "id": "txn_conformance004",
+              "reference": "ALJ_CONF004_ABC",
+              "gateway_reference": null,
+              "amount": 120000,
+              "fee": 1800,
+              "net_amount": 118200,
+              "currency": "NGN",
+              "status": "successful",
+              "type": "credit",
+              "channel": "card",
+              "gateway": "alaje",
+              "customer": {
+                "id": "cus_conformance001",
+                "email": "ada@example.com",
+                "name": "Ada Okafor"
+              },
+              "description": null,
+              "metadata": {
+                "order_id": "ORD-1004"
+              },
+              "paid_at": "2026-12-04T09:05:00+00:00",
+              "created_at": "2026-12-04T09:00:00+00:00"
+            }
+          ],
+          "meta": {
+            "current_page": 1,
+            "from": 1,
+            "last_page": 3,
+            "links": [
+              {
+                "url": null,
+                "label": "&laquo; Previous",
+                "active": false
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=1",
+                "label": "1",
+                "active": true
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=2",
+                "label": "2",
+                "active": false
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=3",
+                "label": "3",
+                "active": false
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=2",
+                "label": "Next &raquo;",
+                "active": false
+              }
+            ],
+            "path": "https://api.alajepay.com/api/v1/transactions",
+            "per_page": 2,
+            "to": 2,
+            "total": 5,
+            "timestamp": "2026-12-19T12:00:00+00:00",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions",
+        "query": {
+          "page": "2",
+          "per_page": "2",
+          "status": "successful"
+        },
+        "headers": {
+          "Authorization": "Bearer sk_test_conformance",
+          "Accept": "application/json"
+        },
+        "headers_present": [
+          "User-Agent"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "status": true,
+          "message": "Transactions Retrieved.",
+          "data": [
+            {
+              "id": "txn_conformance003",
+              "reference": "ALJ_CONF003_ABC",
+              "gateway_reference": null,
+              "amount": 90000,
+              "fee": 1350,
+              "net_amount": 88650,
+              "currency": "NGN",
+              "status": "successful",
+              "type": "credit",
+              "channel": "card",
+              "gateway": "alaje",
+              "customer": {
+                "id": "cus_conformance001",
+                "email": "ada@example.com",
+                "name": "Ada Okafor"
+              },
+              "description": null,
+              "metadata": {
+                "order_id": "ORD-1003"
+              },
+              "paid_at": "2026-12-03T09:05:00+00:00",
+              "created_at": "2026-12-03T09:00:00+00:00"
+            },
+            {
+              "id": "txn_conformance002",
+              "reference": "ALJ_CONF002_ABC",
+              "gateway_reference": null,
+              "amount": 60000,
+              "fee": 900,
+              "net_amount": 59100,
+              "currency": "NGN",
+              "status": "successful",
+              "type": "credit",
+              "channel": "card",
+              "gateway": "alaje",
+              "customer": {
+                "id": "cus_conformance001",
+                "email": "ada@example.com",
+                "name": "Ada Okafor"
+              },
+              "description": null,
+              "metadata": {
+                "order_id": "ORD-1002"
+              },
+              "paid_at": "2026-12-02T09:05:00+00:00",
+              "created_at": "2026-12-02T09:00:00+00:00"
+            }
+          ],
+          "meta": {
+            "current_page": 2,
+            "from": 3,
+            "last_page": 3,
+            "links": [
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=1",
+                "label": "&laquo; Previous",
+                "active": false
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=1",
+                "label": "1",
+                "active": false
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=2",
+                "label": "2",
+                "active": true
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=3",
+                "label": "3",
+                "active": false
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=3",
+                "label": "Next &raquo;",
+                "active": false
+              }
+            ],
+            "path": "https://api.alajepay.com/api/v1/transactions",
+            "per_page": 2,
+            "to": 4,
+            "total": 5,
+            "timestamp": "2026-12-19T12:00:00+00:00",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions",
+        "query": {
+          "page": "3",
+          "per_page": "2",
+          "status": "successful"
+        },
+        "headers": {
+          "Authorization": "Bearer sk_test_conformance",
+          "Accept": "application/json"
+        },
+        "headers_present": [
+          "User-Agent"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "status": true,
+          "message": "Transactions Retrieved.",
+          "data": [
+            {
+              "id": "txn_conformance001",
+              "reference": "ALJ_CONF001_ABC",
+              "gateway_reference": null,
+              "amount": 30000,
+              "fee": 450,
+              "net_amount": 29550,
+              "currency": "NGN",
+              "status": "successful",
+              "type": "credit",
+              "channel": "card",
+              "gateway": "alaje",
+              "customer": {
+                "id": "cus_conformance001",
+                "email": "ada@example.com",
+                "name": "Ada Okafor"
+              },
+              "description": null,
+              "metadata": {
+                "order_id": "ORD-1001"
+              },
+              "paid_at": "2026-12-01T09:05:00+00:00",
+              "created_at": "2026-12-01T09:00:00+00:00"
+            }
+          ],
+          "meta": {
+            "current_page": 3,
+            "from": 5,
+            "last_page": 3,
+            "links": [
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=2",
+                "label": "&laquo; Previous",
+                "active": false
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=1",
+                "label": "1",
+                "active": false
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=2",
+                "label": "2",
+                "active": false
+              },
+              {
+                "url": "https://api.alajepay.com/api/v1/transactions?page=3",
+                "label": "3",
+                "active": true
+              },
+              {
+                "url": null,
+                "label": "Next &raquo;",
+                "active": false
+              }
+            ],
+            "path": "https://api.alajepay.com/api/v1/transactions",
+            "per_page": 2,
+            "to": 5,
+            "total": 5,
+            "timestamp": "2026-12-19T12:00:00+00:00",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "result": [
+      {
+        "id": "txn_conformance005",
+        "amount": 150000
+      },
+      {
+        "id": "txn_conformance004",
+        "amount": 120000
+      },
+      {
+        "id": "txn_conformance003",
+        "amount": 90000
+      },
+      {
+        "id": "txn_conformance002",
+        "amount": 60000
+      },
+      {
+        "id": "txn_conformance001",
+        "amount": 30000
+      }
+    ]
+  }
+}

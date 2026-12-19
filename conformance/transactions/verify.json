@@ -1,0 +1,74 @@
+{
+  "id": "transactions.verify",
+  "description": "Verifying a transaction returns its final status and amount in kobo.",
+  "status": "stable",
+  "operation": "transactions.verify",
+  "input": {
+    "path": {
+      "reference": "ALJ_CONF001_ABC"
+    }
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions/verify/ALJ_CONF001_ABC",
+        "headers": {
+          "Authorization": "Bearer sk_test_conformance",
+          "Accept": "application/json"
+        },
+        "headers_present": [
+          "User-Agent"
+        ],
+        "headers_absent": [
+          "Idempotency-Key"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "status": true,
+          "message": "Transaction verified.",
+          "data": {
+            "status": "successful",
+            "reference": "ALJ_CONF001_ABC",
+            "amount": 30000,
+            "currency": "NGN",
+            "paid_at": "2026-12-01T09:05:00+00:00",
+            "channel": "card",
+            "gateway": "alaje",
+            "card_token": null,
+            "customer": {
+              "email": "ada@example.com",
+              "name": "Ada Okafor"
+            },
+            "metadata": {
+              "order_id": "ORD-1001"
+            }
+          },
+          "meta": {
+            "timestamp": "2026-12-19T12:00:00+00:00",
+            "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "result": {
+      "status": "successful",
+      "reference": "ALJ_CONF001_ABC",
+      "amount": 30000,
+      "currency": "NGN",
+      "channel": "card",
+      "customer": {
+        "email": "ada@example.com",
+        "name": "Ada Okafor"
+      },
+      "metadata": {
+        "order_id": "ORD-1001"
+      }
+    },
+    "request_id": "9b2f6c1e-4d7a-4e1b-8c3f-2a5d6e7f8a9b"
+  }
+}

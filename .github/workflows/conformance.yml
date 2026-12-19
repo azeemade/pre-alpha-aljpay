@@ -1,0 +1,24 @@
+name: conformance
+
+on:
+  pull_request:
+    paths: ["conformance/**", "spec/**", "scripts/*conformance*", ".github/workflows/conformance.yml"]
+  push:
+    branches: [main]
+    paths: ["conformance/**", "spec/**", "scripts/*conformance*", ".github/workflows/conformance.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the JSON Schema validator
+        run: pip install -r scripts/requirements-conformance.txt
+      - name: Check fixtures against the schema and the pinned spec
+        run: scripts/check-conformance.py

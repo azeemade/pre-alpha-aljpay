@@ -161,7 +161,7 @@ Every SDK exception implements the marker interface `Exception\AlajepayException
 
 - **Runner:** PHPUnit 11 (already in `composer.json`). Pest is not used, to keep one runner.
 - **Unit tests:** `tests/Unit/…` for the error mapper, retry policy, DTO decoding (including fractional amounts and unknown enum values), key redaction and pagination.
-- **Conformance:** `tests/Conformance/ConformanceTest.php` uses a data provider that loads every `conformance/**/*.json`. Each case starts PHP's built-in server (`php -S 127.0.0.1:0 tests/Conformance/router.php`) once per test class; the router replays the fixture's exchanges and records the requests, and the test asserts them. A real PSR-18 client talks to it, so the full HTTP stack is exercised.
+- **Conformance:** `tests/Conformance/ConformanceTest.php` uses a data provider that loads every `conformance/*/*.json`. Each case starts PHP's built-in server (`php -S 127.0.0.1:0 tests/Conformance/router.php`) once per test class; the router replays the fixture's exchanges and records the requests, and the test asserts them. A real PSR-18 client talks to it, so the full HTTP stack is exercised.
 - **Smoke:** `tests/Smoke/SmokeTest.php`, skipped unless `PRE_ALPHA_ALJPAY_SMOKE=1` and a `sk_test_` key is set.
 - **Static analysis:** PHPStan level 8 on `src` and `tests`; Pint (PSR-12) for format.
 - **Matrix:** PHP 8.2, 8.3, 8.4 in CI.

@@ -271,11 +271,13 @@ Every SDK has three layers:
 
 ### 8.1 Conformance fixtures
 
-One JSON file per case, at `conformance/<resource>/<case>.json`. A JSON Schema for the format (`conformance/fixture.schema.json`) arrives with the first fixtures and is validated in CI.
+One JSON file per case, at `conformance/<resource>/<case>.json`. The format is defined by the JSON Schema at `conformance/fixture.schema.json`. `scripts/check-conformance.py` checks every fixture against that schema and the pinned spec, in CI.
+
+Runners load `conformance/*/*.json`. The schema sits one level up, so it is never loaded as a fixture.
 
 ```json
 {
-  "id": "payouts.create.retry-after-503",
+  "id": "payouts.create-503-then-201",
   "description": "A 503 with Retry-After is retried after that delay with the same idempotency key.",
   "status": "stable",
   "operation": "payouts.create",
@@ -289,7 +291,6 @@ One JSON file per case, at `conformance/<resource>/<case>.json`. A JSON Schema f
       "request": {
         "method": "POST",
         "path": "/payouts",
-        "query": {},
         "headers": { "Idempotency-Key": "fixture-key-1", "Content-Type": "application/json" },
         "headers_present": ["Authorization", "User-Agent"],
         "body": { "amount": 10000, "bank_code": "901", "account_number": "0000000000" }
@@ -297,7 +298,12 @@ One JSON file per case, at `conformance/<resource>/<case>.json`. A JSON Schema f
       "response": { "status": 503, "headers": { "Retry-After": "2" }, "body": { "…": "error envelope" } }
     },
     {
-      "request": { "method": "POST", "path": "/payouts", "headers": { "Idempotency-Key": "fixture-key-1" } },
+      "request": {
+        "method": "POST",
+        "path": "/payouts",
+        "headers": { "Idempotency-Key": "fixture-key-1" },
+        "body": { "amount": 10000, "bank_code": "901", "account_number": "0000000000" }
+      },
       "response": { "status": 201, "body": { "…": "success envelope" } }
     }
   ],
@@ -310,14 +316,15 @@ One JSON file per case, at `conformance/<resource>/<case>.json`. A JSON Schema f
 
 Rules:
 
+- `id` is the file path without `.json`, with `.` for `/`.
 - `operation` is a language-neutral name (`<resource>.<method>`); each runner keeps a table mapping it to its own method.
-- `input.params` uses wire (snake_case) names; each SDK builds its typed params from it.
-- The mock asserts each request in order: method, path, query, the listed `headers` (exact), `headers_present` (exist), and `body` (JSON equality). An unexpected extra request fails the case.
-- `expect.result` is a **subset** match against the SDK result serialised back to wire names. `expect.error` instead gives `{class, code, http_status, request_id?, field_errors?}`, with `class` from the table in section 4.2.
-- `expect.sleeps_ms` lists exact delays for `Retry-After`; `expect.sleeps_ms_range` gives `[min, max]` pairs for jittered backoff.
+- `input.path` holds arguments that go in the URL path, such as `{"reference": "ALJ_CONF001_ABC"}`. `input.params` uses wire (snake_case) names; each SDK builds its typed params from it.
+- The mock asserts each request in order: method, path, query, the listed `headers` (exact), `headers_present` (exist), `headers_absent` (not sent), and `body` (JSON equality). A `query` or `body` left out means the request must not have one. An unexpected extra request fails the case.
+- `expect.result` is a **subset** match against the SDK result serialised back to wire names; arrays must have the same length. For a page it covers `data` and the pagination fields; for `list_all` it is the array of every item yielded, and each request sends `page`, including the first. `expect.error` instead gives `{class, code, http_status, param?, request_id?, field_errors?}`, with `class` from the table in section 4.2. `expect.request_id` and `expect.idempotency_key` check what the SDK exposes next to the result or error.
+- `expect.sleeps_ms` lists exact delays for `Retry-After`; `expect.sleeps_ms_range` gives `[min, max]` pairs for jittered backoff. Runners replace the SDK's sleep with a recorder, so no test waits. With neither field, the SDK must not sleep.
 - `status: "provisional"` marks fixtures built on an open gap rather than the spec or a recording. They still run and must pass; the flag only tells reviewers why the shape may change.
 - Webhook fixtures use `"operation": "webhooks.verify"` with `input: {payload, headers, secret, now, tolerance?}` and no `exchanges`.
-- Seed bodies from `spec/examples.json` where a recording exists. Fixtures contain test-mode data only, with `example.com` emails and no real keys (the key used is `sk_test_conformance`).
+- Seed bodies from `spec/examples.json` where a recording exists. Fixtures contain test-mode data only, with `example.com` emails and no real keys (the key used is `sk_test_conformance`, or `sk_live_conformance` through `config.secret_key` where a live key is the point of the case).
 
 Required cases (HANDOVER.md 4.3):
 
