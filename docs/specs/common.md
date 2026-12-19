@@ -17,7 +17,6 @@ This spec is the contract the language specs implement. When a language spec dis
 - Being official, or competing with the generated official SDKs.
 - Dashboard-only endpoints, naira amounts, OAuth or session auth. SDKs use secret API keys only.
 - Legacy plan endpoints and fields (G-09).
-- Customers, banks and virtual accounts in the first milestones (G-12). Each language spec lists them as optional later milestones.
 - Blocking/synchronous Rust, or a hosted MCP server.
 
 ## 2. Public API surface
@@ -32,7 +31,6 @@ Names below are language-neutral; each language spec spells them idiomatically (
 | `base_url` | `servers[0].url` from `spec/openapi.json` | Override for mocks and staging. Must be `https`, except `http://localhost`, `http://127.0.0.1` and `http://[::1]` for tests. Trailing slash optional. See G-10. |
 | `timeout` | 30 s | Per attempt, covering connect + response. |
 | `max_retries` | 2 | Retries after the first attempt, so at most 3 attempts. `0` turns retries off. |
-| `api_version` | unset | Reserved for the dated version header (G-07). Sends nothing while unset. |
 | `app_info` | unset | Optional `name/version` appended to the user agent, so merchants can identify their integration. |
 | `debug_hook` | unset | See section 5.6. |
 | HTTP client | language default | Injectable for proxies and tests. |
@@ -43,26 +41,31 @@ The client exposes its **mode** (`test` or `live`), derived from the key prefix,
 
 ### 2.2 Resources and operations
 
-Priority order follows HANDOVER.md section 2. Paths are relative to the base URL. "Idem." marks operations whose spec declares `Idempotency-Key` (G-05).
+Priority order follows HANDOVER.md section 2. Paths are relative to the base URL. "Idem." marks operations whose spec declares `Idempotency-Key` (G-05); "create" means only the row's `create`.
 
 | Resource | Operation | HTTP | Idem. | Returns |
 |---|---|---|---|---|
 | transactions | `initialize(params)` | `POST /transactions/initialize` | yes | `{reference, checkout_url}` |
 | | `verify(reference)` | `GET /transactions/verify/{reference}` | | verification result |
-| | `list(params)` / `list_all(params)` | `GET /transactions` | | page / iterator of Transaction |
+| | `list(params)` / `list_all(params)` | `GET /transactions` (`status`, `type`, `channel`, `customer_id`, `from`, `to`) | | page / iterator of Transaction |
 | | `retrieve(id)` | `GET /transactions/{id}` | | Transaction |
 | payouts | `create(params)` | `POST /payouts` | yes | Payout |
 | | `list(params)` / `list_all(params)` | `GET /payouts` (`status`) | | page / iterator of Payout |
 | | `retrieve(reference)` | `GET /payouts/{reference}` | | Payout |
 | payout batches | `create(params)` | `POST /payouts/batch` | yes | PayoutBatch (G-03) |
 | | `retrieve(reference)` | `GET /payouts/batch/{reference}` | | PayoutBatch (G-03) |
-| products | `create`, `retrieve`, `update`, `list`, `list_all` | `/products` (`is_active`, `search`) | | Product (G-03) |
+| products | `create`, `retrieve`, `update`, `list`, `list_all` | `/products` (`is_active`, `search`) | create | Product (G-03) |
 | | `archive(id)` | `DELETE /products/{id}` | | nothing (G-13) |
-| prices | `create`, `retrieve`, `update`, `list`, `list_all` | `/prices` (`product`, `type`, `is_active`) | | Price |
-| subscriptions | `create`, `retrieve`, `update`, `list`, `list_all` | `/subscriptions` (`status`, `customer_id`, `price_id`, `product_id`) | | Subscription (G-03) |
-| | `cancel(id, params)` | `POST /subscriptions/{id}/cancel` | | Subscription |
-| | `list_invoices(id)` | `GET /subscriptions/{id}/invoices` | | list of SubscriptionInvoice, not paginated (G-04) |
-| payment links | `create`, `retrieve`, `update`, `list`, `list_all` | `/payment-links` | | PaymentLink |
+| prices | `create`, `retrieve`, `update` (`nickname`, `is_active`, `metadata` only), `list`, `list_all` | `/prices` (`product`, `type`, `is_active`) | create | Price |
+| subscriptions | `create`, `retrieve`, `update`, `list`, `list_all` | `/subscriptions` (`status`, `customer_id`, `price_id`, `product_id`) | create | Subscription (G-03) |
+| | `cancel(id, params)` | `POST /subscriptions/{id}/cancel` | yes | Subscription |
+| | `list_invoices(id, params)` / `list_all_invoices(id, params)` | `GET /subscriptions/{id}/invoices` | | page / iterator of SubscriptionInvoice |
+| payment links | `create`, `retrieve`, `update`, `list`, `list_all` | `/payment-links` | create | PaymentLink |
+| customers | `create`, `retrieve`, `update`, `list`, `list_all` | `/customers` | create | Customer |
+| banks | `list(type)` | `GET /banks` (`type`: `payout` or `ussd`) | | list of Bank, not paginated |
+| | `resolve(params)` | `POST /banks/resolve` | | `{account_name, account_number, bank_code}` |
+| virtual accounts | `create`, `retrieve`, `list`, `list_all` | `/virtual-accounts` | create | VirtualAccount |
+| | `simulate_payment(params)` | `POST /virtual-accounts/simulate-payment` | yes | `{reference, status, amount}` |
 | webhooks | `verify(payload, headers, secret, options)` | none (local) | | Event, or a signature error |
 
 Behaviour notes that every SDK documents on the method:
@@ -70,6 +73,10 @@ Behaviour notes that every SDK documents on the method:
 - `subscriptions.update`: price and quantity changes take effect at the next renewal and are never charged mid-period; `card_token` takes effect now.
 - `subscriptions.cancel`: immediately by default, or at the end of the period with `at_period_end: true`. The customer is not charged again either way.
 - `payment_links.update` is a `PUT` that takes the full create body, so it replaces the link (G-03 notes the loose fields).
+- `prices.update`: the amount, currency, interval and type can't change. Create a new price and deactivate the old one (G-02).
+- `customers.update`: only the fields sent are changed, and the email can't be changed.
+- `banks.list`: some payout banks have an empty `code`. SDKs return them as sent; a payout needs a non-empty code.
+- `virtual_accounts.simulate_payment`: test mode only. It moves no money.
 - `transactions.initialize`: `amount` is optional when `price` is given (amount = price × quantity).
 
 ### 2.3 Per-request options
@@ -133,7 +140,7 @@ One base error type, `AlajepayError` in spirit (each language names it idiomatic
 | `message` | `error.message`, else top-level `message` |
 | `param` | `error.param` when present |
 | `field_errors` | `error.details[]` as `{field, code, message}`; or the legacy `{errors: {field: [message]}}` shape with `code` empty |
-| `request_id` | `error.request_id`, else `meta.request_id` |
+| `request_id` | `error.request_id`, else `meta.request_id`, else the `X-Request-ID` header (G-14) |
 | `doc_url` | `error.doc_url` when present |
 | `retry_after` | parsed `Retry-After`, on retryable errors |
 
@@ -176,10 +183,9 @@ Each language lets callers branch on the class (`instanceof`, `errors.As`/`error
 |---|---|
 | `Authorization` | `Bearer <secret_key>` |
 | `Accept` | `application/json` |
-| `Content-Type` | `application/json` (requests with a body only) |
+| `Content-Type` | `application/json` (requests with a body only). A POST always has a body, at least `{}` (G-17). |
 | `User-Agent` | `pre-alpha-aljpay-<lang>/<version>` plus ` <runtime>/<version>` (e.g. `PHP/8.4.1`, `go1.27.4`, `rustc/1.85`), plus ` <app_info>` when set |
 | `Idempotency-Key` | idempotent operations only (5.3) |
-| version header | only when `api_version` is set (G-07) |
 
 ### 5.2 Retries
 
@@ -201,7 +207,7 @@ Sleeping goes through an injectable clock/sleeper so tests run instantly and can
 
 ### 5.3 Idempotency keys
 
-- Only the operations the spec marks "Idem." send the header: `transactions.initialize`, `payouts.create`, `payout_batches.create` (G-05).
+- Only the operations marked "Idem." in section 2.2 send the header: every POST except `banks.resolve` (G-05).
 - If the caller doesn't supply a key, the SDK generates a random **UUIDv4** once per call and reuses it on every retry of that call.
 - The key in use is exposed on the result and on the error, so a caller can retry later with the same key.
 - A caller-supplied key on an operation that doesn't accept one is a usage error. It is never silently dropped.
@@ -233,12 +239,11 @@ Paginated lists use `page` and `per_page` query parameters and return a `meta` w
 - **Single page:** `list(params)` returns a `Page<T>` with `data`, `current_page`, `last_page`, `per_page`, `total`, `has_more` (`current_page < last_page`), `request_id`, and a way to fetch the next page.
 - **Auto-pagination:** `list_all(params)` returns a lazy iterator (PHP generator, Go `iter.Seq2[T, error]`, Rust `Stream<Item = Result<T>>`). It fetches page 1, yields each item, and fetches `current_page + 1` until `current_page >= last_page`. Errors are yielded and stop iteration. Only one page is held in memory.
 - Filters in `params` are repeated on every page request.
-- `per_page` defaults to the API default (20) unless the caller sets it. The maximum is unknown (G-04).
-- `subscriptions.list_invoices` is not paginated (G-04).
+- `per_page` defaults to the API default (20) unless the caller sets it. The API lowers anything above 100 to 100 (G-04), so `per_page` on the page reports the size actually used.
 
 ## 7. Webhook verification
 
-Status: **blocked on G-08.** The API does not document webhooks. The design below is ready for when it does; until Azeem decides on G-08, no SDK ships it.
+Status: **ready to build (G-08).** The pinned spec documents the events and the signature. Production still signs the old way, so no SDK is released with this until production is updated.
 
 Intended API:
 
@@ -249,12 +254,12 @@ verify(payload: raw bytes, headers: map, secret: string, tolerance = 300 s, now 
 Steps, each failing with `WebhookSignatureError{reason}`:
 
 1. Use the **raw** request body exactly as received. Never re-encode parsed JSON. (`reason: missing_payload`)
-2. Read the signature header; reject if missing or malformed. (`missing_signature`, `malformed_signature`)
-3. Compute HMAC-SHA256 with the endpoint secret over the signed content and compare in **constant time**. (`signature_mismatch`)
-4. Read the timestamp. Reject if `|now − timestamp| > tolerance`. (`timestamp_outside_tolerance`) The tolerance defaults to 300 s and can be set per call; it may not be turned off.
-5. Parse the JSON into an `Event {event, data, timestamp}`, with `data` left as raw JSON until event payloads are typed. (`invalid_payload`)
+2. Read `X-Alaje-Signature` (`sha256=<hex>`) and `X-Alaje-Timestamp` (Unix seconds); reject if either is missing or malformed. (`missing_signature`, `malformed_signature`, `missing_timestamp`, `malformed_timestamp`)
+3. Compute HMAC-SHA256 with the endpoint secret over `<timestamp>.<raw body>`, using the timestamp exactly as received, and compare in **constant time**. (`signature_mismatch`)
+4. Reject if `|now − timestamp| > tolerance`. (`timestamp_outside_tolerance`) The tolerance defaults to 300 s and can be set per call; it may not be turned off.
+5. Parse the JSON into an `Event {event, data, timestamp}`, with `data` decoded by event name into the type listed in G-08. An event the SDK doesn't know keeps `data` as raw JSON and is not an error. (`invalid_payload`)
 
-Where the signed content and the timestamp come from depends on G-08: either the timestamp header from P0-5 (`timestamp + "." + body`), or, if Azeem chooses to ship before P0-5, the `timestamp` field inside the signed body.
+The older signature, over the body alone, is never accepted: falling back to it would bypass the replay check.
 
 ## 8. Testing
 
@@ -324,9 +329,10 @@ Required cases (HANDOVER.md 4.3):
 | `live_mode_not_approved` (403) | `transactions/initialize-403-live-mode-not-approved.json` |
 | 404 | `transactions/retrieve-404.json` |
 | 429 with `Retry-After` | `transactions/list-429-retry-after.json` |
-| 5xx then retry | `payouts/create-503-then-201.json`; plus `payment-links/create-500-not-retried.json` (POST without idempotency: no retry) |
+| 5xx then retry | `payouts/create-503-then-201.json`; plus `banks/resolve-500-not-retried.json` (POST without idempotency: no retry) |
 | Pagination over three pages | `transactions/list-all-three-pages.json` |
-| Webhooks: valid, tampered, too old | `webhooks/valid.json`, `webhooks/tampered.json`, `webhooks/too-old.json` (blocked on G-08) |
+| Webhooks: valid, tampered, too old | `webhooks/valid.json`, `webhooks/tampered.json`, `webhooks/too-old.json` |
+| POST with no parameters sends `{}` | `subscriptions/cancel-empty-body.json` |
 
 ## 9. Packaging and release
 
@@ -342,16 +348,14 @@ Cross-cutting pull requests that the language milestones depend on:
 | # | PR | Branch |
 |---|---|---|
 | C1 | Fixture JSON Schema, CI validation, fixtures for transactions (success, 401, 403, 404, 422, 429, pagination) | `test/conformance-transactions` |
-| C2 | Fixtures for payouts and payout batches, including retry and no-retry cases | `test/conformance-payouts` |
+| C2 | Fixtures for payouts and payout batches, including retries | `test/conformance-payouts` |
 | C3 | Fixtures for products, prices and subscriptions | `test/conformance-catalog-subscriptions` |
 | C4 | Fixtures for payment links | `test/conformance-payment-links` |
-| C5 | Webhook fixtures (after G-08 is decided) | `test/conformance-webhooks` |
+| C5 | Fixtures for customers, banks and virtual accounts, including the no-retry case | `test/conformance-customers-banks-accounts` |
+| C6 | Webhook fixtures | `test/conformance-webhooks` |
 
 ## 11. Open questions
 
-1. **G-08 webhooks:** wait for P0-5 (timestamp header), or ship body-HMAC verification with the body's `timestamp` now?
-2. **G-10 base URL:** settled; the default is `https://api.alajepay.com/api/v1`.
-3. **G-12 extra resources:** add customers and banks (list and resolve) as optional milestones? Payouts need bank codes and account-name resolution.
-4. **Unknown key prefixes:** rejecting anything other than `sk_test_`/`sk_live_` is strict. Is that right until restricted keys exist (P0-7)?
-5. **Retry-After cap:** is 60 s the right ceiling before handing the error back to the caller?
-6. **"fetch" versus "retrieve":** HANDOVER.md says "fetch"; the spec's operation IDs say `retrieve…`. This spec uses `retrieve` to match the API. Confirm.
+1. **Unknown key prefixes:** rejecting anything other than `sk_test_`/`sk_live_` is strict. Is that right until restricted keys exist (P0-7)?
+2. **Retry-After cap:** is 60 s the right ceiling before handing the error back to the caller?
+3. **"fetch" versus "retrieve":** HANDOVER.md says "fetch"; the spec's operation IDs say `retrieve…`. This spec uses `retrieve` to match the API. Confirm.
