@@ -30,7 +30,6 @@ client, err := aljpay.NewClient("sk_test_xxx",
     aljpay.WithBaseURL("http://127.0.0.1:8080"),
     aljpay.WithTimeout(10*time.Second),
     aljpay.WithMaxRetries(2),
-    aljpay.WithAPIVersion(""),               // reserved (G-07)
     aljpay.WithAppInfo("my-shop", "1.4.0"),
     aljpay.WithHTTPClient(&http.Client{}),
     aljpay.WithLogger(slog.Default()),        // debug events at slog.LevelDebug
@@ -76,9 +75,12 @@ res, err := client.Transactions.Initialize(ctx, &aljpay.InitializeTransactionPar
 | `PayoutBatches` | `Create`, `Get(ctx, reference)` |
 | `Products` | `Create`, `Get`, `Update(ctx, id, *UpdateProductParams)`, `List`, `ListAll`, `Archive(ctx, id) error` |
 | `Prices` | `Create`, `Get`, `Update`, `List`, `ListAll` |
-| `Subscriptions` | `Create`, `Get`, `Update`, `List`, `ListAll`, `Cancel(ctx, id, *CancelSubscriptionParams)`, `ListInvoices(ctx, id) ([]SubscriptionInvoice, error)` |
+| `Subscriptions` | `Create`, `Get`, `Update`, `List`, `ListAll`, `Cancel(ctx, id, *CancelSubscriptionParams)`, `ListInvoices(ctx, id, *ListInvoicesParams)`, `ListAllInvoices(ctx, id, *ListInvoicesParams)` |
 | `PaymentLinks` | `Create`, `Get`, `Update(ctx, id, *CreatePaymentLinkParams)`, `List`, `ListAll` |
-| package `webhook` | `webhook.Verify(payload []byte, header http.Header, secret string, opts ...webhook.Option) (*webhook.Event, error)` (G-08) |
+| `Customers` | `Create`, `Get`, `Update`, `List`, `ListAll` |
+| `Banks` | `List(ctx, BankListType) ([]Bank, error)`, `Resolve(ctx, *ResolveBankAccountParams) (*ResolvedBankAccount, error)` |
+| `VirtualAccounts` | `Create`, `Get`, `List`, `ListAll`, `SimulatePayment(ctx, *SimulatePaymentParams) (*SimulatedPayment, error)` |
+| package `webhook` | `webhook.Verify(payload []byte, header http.Header, secret string, opts ...webhook.Option) (*webhook.Event, error)` |
 
 Go uses `Get` where other SDKs say `retrieve`, following Go's convention (`Get` reads better in Go and matches the standard library's style). `RequestOption`s: `WithIdempotencyKey`, `WithRequestTimeout`, `WithRequestMaxRetries`.
 
@@ -175,7 +177,7 @@ Breaking out of the loop stops further page fetches (the yield function returns 
 
 ## 7. Webhook verification
 
-Sub-package `github.com/azeemade/pre-alpha-aljpay/go/webhook`, so HTTP handlers can import it without the client. It uses `crypto/hmac`, `crypto/sha256` and `hmac.Equal` for the constant-time comparison; options `webhook.WithTolerance(d)` and `webhook.WithClock(func() time.Time)`. Blocked on G-08.
+Sub-package `github.com/azeemade/pre-alpha-aljpay/go/webhook`, so HTTP handlers can import it without the client. It uses `crypto/hmac`, `crypto/sha256` and `hmac.Equal` for the constant-time comparison; options `webhook.WithTolerance(d)` and `webhook.WithClock(func() time.Time)`.
 
 ## 8. Testing
 
@@ -204,9 +206,9 @@ Sub-package `github.com/azeemade/pre-alpha-aljpay/go/webhook`, so HTTP handlers 
 | G6 | Products and prices | `feat/go-products-prices` |
 | G7 | Subscriptions and invoices | `feat/go-subscriptions` |
 | G8 | Payment links | `feat/go-payment-links` |
-| G9 | `webhook` package (after G-08) | `feat/go-webhooks` |
-| G10 | Examples, README guide, smoke test; ready for `go/v0.1.0` | `docs/go-usage-guide` |
-| opt | Customers and banks (if G-12 is accepted) | `feat/go-customers-banks` |
+| G9 | Customers, banks and virtual accounts | `feat/go-customers-banks-accounts` |
+| G10 | `webhook` package | `feat/go-webhooks` |
+| G11 | Examples, README guide, smoke test; ready for `go/v0.1.0` | `docs/go-usage-guide` |
 
 ## 11. Open questions
 
