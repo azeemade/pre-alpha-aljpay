@@ -4147,10 +4147,8 @@
                           "type": "string"
                         },
                         "amount": {
-                          "type": [
-                            "number",
-                            "null"
-                          ]
+                          "type": "integer",
+                          "description": "Amount, in kobo."
                         },
                         "currency": {
                           "type": "string"
@@ -6220,11 +6218,11 @@
             "description": "URL-safe name used in the page's address."
           },
           "amount": {
-            "description": "Amount collected per payment, in kobo.",
             "type": [
-              "number",
+              "integer",
               "null"
-            ]
+            ],
+            "description": "Amount collected per payment, in kobo."
           },
           "currency": {
             "type": "string",
@@ -6302,11 +6300,8 @@
             "description": "When the link stops accepting payments, if set."
           },
           "total_collected": {
-            "description": "Sum of successful payments made on the link.",
-            "type": [
-              "number",
-              "null"
-            ]
+            "type": "integer",
+            "description": "Sum of successful payments made on the link."
           },
           "transaction_count": {
             "type": "integer",
@@ -6874,13 +6869,10 @@
             ]
           },
           "amount": {
+            "type": "integer",
             "description": "Amount per unit, in kobo.",
             "examples": [
               500000
-            ],
-            "type": [
-              "number",
-              "null"
             ]
           },
           "currency": {
@@ -7092,13 +7084,10 @@
             ]
           },
           "amount": {
+            "type": "integer",
             "description": "Amount for the period (unit price × quantity), in kobo.",
             "examples": [
               1500000
-            ],
-            "type": [
-              "number",
-              "null"
             ]
           },
           "currency": {
@@ -7191,13 +7180,10 @@
             ]
           },
           "amount": {
+            "type": "integer",
             "description": "Amount charged each period (unit price × quantity), in kobo.",
             "examples": [
               500000
-            ],
-            "type": [
-              "number",
-              "null"
             ]
           },
           "currency": {
@@ -7447,33 +7433,24 @@
             "description": "The processor's reference for the payment."
           },
           "amount": {
+            "type": "integer",
             "description": "Amount, in kobo. (Dashboard sessions get naira.)",
             "examples": [
               3000000
-            ],
-            "type": [
-              "number",
-              "null"
             ]
           },
           "fee": {
+            "type": "integer",
             "description": "Alajepay's fee, in kobo.",
             "examples": [
               45000
-            ],
-            "type": [
-              "number",
-              "null"
             ]
           },
           "net_amount": {
+            "type": "integer",
             "description": "Amount after fees, in kobo.",
             "examples": [
               2955000
-            ],
-            "type": [
-              "number",
-              "null"
             ]
           },
           "currency": {

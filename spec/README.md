@@ -14,7 +14,7 @@ Every SDK in this repo is built and tested against these files, never against th
 - Spec `info.version`: `1.0.0`
 - Examples recorded at: `2026-12-19T12:57:37.665Z`
 - SHA-256:
-  - `openapi.json` `809df2bb2a6c54e439f65b0107d1de25914d08d37eef84ab699c68a43e747b02`
+  - `openapi.json` `f658ae31ed8b5640efcf9cdf90f45e7d498be72bdb5ce6ab5e87d1ec7f3fcf12`
   - `errors.json` `0dc3cd5361dc7c7bfebb28bc304d98e25cab08aa3fdd04fdadf0496a271f7b58`
   - `examples.json` `17f63a607ab0c791e0e3dc2b7d30a9023ae484486e4990d14cb94f5e573c8757`
 
