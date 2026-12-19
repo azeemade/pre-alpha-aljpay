@@ -69,9 +69,12 @@ Each method returns a request value that implements `IntoFuture`, so per-request
 | `payout_batches()` | `create`, `retrieve(&BatchReference)` |
 | `products()` | `create`, `retrieve`, `update`, `list`, `list_all`, `archive(&ProductId) -> ()` |
 | `prices()` | `create`, `retrieve`, `update`, `list`, `list_all` |
-| `subscriptions()` | `create`, `retrieve`, `update`, `list`, `list_all`, `cancel(&SubscriptionId, CancelSubscription)`, `list_invoices(&SubscriptionId) -> Vec<SubscriptionInvoice>` |
+| `subscriptions()` | `create`, `retrieve`, `update`, `list`, `list_all`, `cancel(&SubscriptionId, CancelSubscription)`, `list_invoices(&SubscriptionId, ListInvoices)`, `list_all_invoices(&SubscriptionId, ListInvoices)` |
 | `payment_links()` | `create`, `retrieve`, `update`, `list`, `list_all` |
-| `webhook::verify(payload: &[u8], headers: &http::HeaderMap, secret: &str, options)` | blocked on G-08 |
+| `customers()` | `create`, `retrieve`, `update`, `list`, `list_all` |
+| `banks()` | `list(BankListType) -> Vec<Bank>`, `resolve(params) -> ResolvedBankAccount` |
+| `virtual_accounts()` | `create`, `retrieve`, `list`, `list_all`, `simulate_payment(params) -> SimulatedPayment` |
+| `webhook::verify(payload: &[u8], headers: &http::HeaderMap, secret: &str, options)` | returns `webhook::Event` |
 
 Builders: `Params::builder(required...)` takes the required fields as arguments, then optional setters, then `build()` (infallible, because required fields can't be missing). Params structs are `#[non_exhaustive]` so new optional fields are additive.
 
@@ -153,7 +156,7 @@ Rustdoc explains pinning in two sentences, since `Stream` users hit it immediate
 
 ## 7. Webhook verification
 
-`webhook::verify` per common.md 7, with HMAC-SHA256 and a constant-time comparison. Needs crypto crates (question 1). Blocked on G-08.
+`webhook::verify` per common.md 7, with HMAC-SHA256 and a constant-time comparison. Needs crypto crates (question 1).
 
 ## 8. Testing
 
@@ -183,9 +186,9 @@ Rustdoc explains pinning in two sentences, since `Stream` users hit it immediate
 | R6 | Products and prices | `feat/rust-products-prices` |
 | R7 | Subscriptions and invoices | `feat/rust-subscriptions` |
 | R8 | Payment links | `feat/rust-payment-links` |
-| R9 | `webhook` module (after G-08) | `feat/rust-webhooks` |
-| R10 | Crate docs, examples, smoke test; ready for `rust/v0.1.0` | `docs/rust-usage-guide` |
-| opt | Customers and banks (if G-12 is accepted) | `feat/rust-customers-banks` |
+| R9 | Customers, banks and virtual accounts | `feat/rust-customers-banks-accounts` |
+| R10 | `webhook` module | `feat/rust-webhooks` |
+| R11 | Crate docs, examples, smoke test; ready for `rust/v0.1.0` | `docs/rust-usage-guide` |
 
 ## 11. Open questions
 
